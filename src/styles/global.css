@@ -84,10 +84,14 @@ button, input, select { font: inherit; color: inherit; }
 /* ── header ───────────────────────────────────────────── */
 .site-header { background: rgb(255 255 255 / 0.92); backdrop-filter: saturate(1.6) blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; }
 .site-header .wrap { display: flex; align-items: center; gap: 32px; height: 72px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; font-size: 1.22rem; letter-spacing: -0.03em; }
+.logo { display: inline-flex; align-items: center; color: var(--ink); --logo-hook: var(--blue); --logo-ink: var(--ink); }
+.logo-lockup { display: inline-flex; align-items: center; gap: 7px; }
+.logo-word { font-weight: 800; font-size: 1.32rem; letter-spacing: -0.045em; line-height: 1; }
+.logo-word span { font-weight: 550; }
+.q-hook, .q-wave { stroke: var(--logo-hook); }
+.q-dot { stroke: var(--logo-ink); }
 .logo:hover { text-decoration: none; }
-.logo b { color: var(--blue); font-weight: 800; }
-.logo-mark { width: 32px; height: 32px; flex: none; }
+.logo-mark { width: 34px; height: 34px; flex: none; margin-left: -4px; overflow: visible; }
 .nav { display: flex; gap: 4px; flex: 1; }
 .nav a { color: var(--ink-2); font-weight: 600; font-size: 0.95rem; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
 .nav a:hover { color: var(--ink); background: var(--bg-2); text-decoration: none; }
@@ -372,8 +376,7 @@ button, input, select { font: inherit; color: inherit; }
 /* ── footer ───────────────────────────────────────────── */
 .site-footer { background: var(--navy); color: #b8c2d0; padding: 56px 0 28px; margin-top: 72px; font-size: 0.93rem; }
 .site-footer a { color: #dfe5ee; }
-.site-footer .logo { color: #fff; }
-.site-footer .logo b { color: #7fa2ff; }
+.site-footer .logo { color: #fff; --logo-hook: #7fa2ff; --logo-ink: var(--navy); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
 .site-footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 0; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -548,7 +551,8 @@ button, input, select { font: inherit; color: inherit; }
   .faq details[open]::details-content { height: auto; }
   :root { interpolate-size: allow-keywords; }
   .st-go { animation: breathe 2.6s ease-in-out infinite; }
-  .site-header .logo:hover .logo-mark rect:nth-child(4) { animation: bar 0.6s ease; }
+  .logo:hover .q-wave { animation: q-wave 0.9s ease; }
+  .logo:hover .q-dot { animation: q-dot 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); transform-origin: 16px 27.3px; }
 }
 
 @keyframes fill { from { transform: scaleX(0); } }
@@ -566,7 +570,8 @@ button, input, select { font: inherit; color: inherit; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 @keyframes tray-up { from { opacity: 0; transform: translate(-50%, 30px); } }
 @keyframes breathe { 0%, 100% { box-shadow: 0 0 0 10px var(--blue-2), var(--sh-3); } 50% { box-shadow: 0 0 0 18px var(--blue-2), var(--sh-3); } }
-@keyframes bar { 50% { transform: translateY(-3px); } }
+@keyframes q-wave { 30% { opacity: 0; } 60% { opacity: 1; } }
+@keyframes q-dot { 50% { transform: scale(1.35); } }
 
 /* page-to-page transitions (Chrome/Edge/Safari 18.2+, others just navigate) */
 @media (prefers-reduced-motion: no-preference) {
