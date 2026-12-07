@@ -7,7 +7,7 @@ const { p } = Astro.props as { p: Provider };
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '').replace(/^eshop\./, '');
 const home = host(p.web);
 // tariff -> landing page on the provider's own site (deep link for eHub desturl)
-const dest = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && host(t.source) === home && !t.source.endsWith('.pdf')).map((t) => [t.id, t.source]));
+const dest = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && host(t.source) === home && !t.source.endsWith('.pdf') && !/cenik/i.test(t.source)).map((t) => [t.id, t.source]));
 const cfg = { aff: p.aff, check: p.check, home, dest };
 ---
 <!doctype html>
