@@ -47,6 +47,11 @@ export function sortTariffs(ts: Tariff[], sort: Sort): Tariff[] {
   return [...ts].sort(cmp[sort]);
 }
 
+/** The one recommended tariff: the first affiliate-partner tariff in the current (filtered, sorted) list, priced, not TV-only. */
+export function pickRecommended(sorted: Tariff[], providers: Record<string, { aff: string | null }>): string {
+  return sorted.find((t) => providers[t.provider]?.aff && t.tech !== 'iptv' && cost24(t) != null)?.id ?? '';
+}
+
 /** Location known to the client: from /data/obec.json or server props. p = [id, name, n, down, up]. */
 export interface Loc { kod: string; nazev: string; v: string; slug?: string; hasPage?: boolean; pop: number; n: number; down: number; p: [string, string, number, number, number][]; x?: number; y?: number; addr?: string }
 

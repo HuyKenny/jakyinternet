@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Tariff } from '../lib/data';
 import TariffCard, { BrandTile, cost24, kc, mbps, type P } from './TariffCard';
-import { nowPrice, plural, sortTariffs, type Sort } from './logic';
+import { nowPrice, pickRecommended, plural, sortTariffs, type Sort } from './logic';
 
 export default function Results({ list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
   list: Tariff[]; providers: Record<string, P>; from: string; sort: Sort; onSort?: (s: Sort) => void; limit?: number; summary?: boolean; empty?: preact.ComponentChildren;
@@ -11,7 +11,10 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
   const [showAll, setShowAll] = useState(false);
   const [rows, setRows] = useState(false);
 
-  const sorted = useMemo(() => sortTariffs(list, sort), [list, sort]);
+  const byRule = useMemo(() => sortTariffs(list, sort), [list, sort]);
+  // one partner tariff pinned on top and labelled; everything else keeps the chosen order
+  const rec = pickRecommended(byRule, providers);
+  const sorted = useMemo(() => (rec ? [byRule.find((t) => t.id === rec)!, ...byRule.filter((t) => t.id !== rec)] : byRule), [byRule, rec]);
   const priced = sorted.filter((t) => cost24(t) != null);
   const cheapest = priced.length ? priced.reduce((a, b) => (cost24(a)! <= cost24(b)! ? a : b)).id : '';
   const fast = priced.filter((t) => (t.down ?? 0) >= 500);
@@ -55,7 +58,8 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
       <div class={`cmp-list${rows ? ' as-rows' : ''}`}>
         {shown.map((t) => (
           <TariffCard t={t} p={providers[t.provider]} from={from} compare={picked.includes(t.id)} onCompare={togglePick}
-            featured={t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
+            partner={t.id === rec}
+            featured={t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
         ))}
       </div>
       {!sorted.length && (empty ?? <div class="note">Zkuste povolit vyšší cenu, nižší rychlost nebo jiný typ připojení.</div>)}

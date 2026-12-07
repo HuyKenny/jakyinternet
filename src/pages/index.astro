@@ -23,7 +23,7 @@ const faq: [string, string][] = [
   ['Jak zjistím, jaký internet je dostupný na mé adrese?', `Napište adresu do vyhledávání. Podle ní najdeme obec a ukážeme, ze kterých sítí lidé ve vašem okolí za poslední rok měřili rychlost (${coverage.meta.tests.toLocaleString('cs-CZ')} měření z ČTÚ NetTest). Přesnou dostupnost na konkrétním čísle domu potvrdí poskytovatel, odkaz na jeho ověření máte u každého tarifu.`],
   ['Odkud berete ceny?', `Z ceníků a webů poskytovatelů. U každého tarifu je odkaz na zdroj a datum ověření, naposledy ${czDate(VERIFIED)}. Ceny procházíme každý měsíc.`],
   ['Co znamená „za 2 roky“?', 'Kolik za tarif zaplatíte za prvních 24 měsíců: akční měsíce i běžnou cenu po skončení akce. Akční cena totiž často platí jen půl roku nebo rok.'],
-  ['Vyděláváte na tom?', 'U některých poskytovatelů dostaneme malou provizi, když přes nás objednáte. Pořadí tarifů tím neovlivňujeme: řadí se podle ceny a rychlosti a vidíte i poskytovatele, se kterými spolupráci nemáme. <a href="/jak-srovnavame/">Jak srovnáváme</a>'],
+  ['Vyděláváte na tom?', 'U některých poskytovatelů dostaneme malou provizi, když přes nás objednáte. Jeden tarif od partnera, který nejlépe odpovídá vašemu výběru, dáváme nahoru a označujeme ho „Doporučujeme“. Ostatní tarify se řadí jen podle ceny a rychlosti a vidíte i poskytovatele, se kterými spolupráci nemáme. <a href="/jak-srovnavame/">Jak srovnáváme</a>'],
 ];
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Jaký internet', url: 'https://jakyinternet.cz/' }, faqLd(faq)];
 const uses = [
