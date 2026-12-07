@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import figtreeUrl from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -9,11 +10,13 @@ interface Props {
   noindex?: boolean;
   jsonld?: object | object[];
   ogImage?: string;
+  brand?: boolean;
+  ogType?: 'website' | 'article';
 }
-const { title, description, noindex = false, jsonld, ogImage = '/og.png' } = Astro.props;
+const { title, description, noindex = false, jsonld, ogImage = '/og.png', brand = true, ogType = 'website' } = Astro.props;
 const site = 'https://jakyinternet.cz';
 const canonical = new URL(Astro.url.pathname, site).toString();
-const fullTitle = title.includes('Jaký internet') ? title : `${title} | Jaký internet`;
+const fullTitle = title.includes('Jaký internet') || !brand || title.length > 48 ? title : `${title} | Jaký internet`;
 const ga = import.meta.env.PUBLIC_GA_ID || '';
 const gtm = import.meta.env.PUBLIC_GTM_ID || 'GTM-M8ZS2MKG';
 const path = Astro.url.pathname;
@@ -26,9 +29,11 @@ const nav = [
   { href: '/mereni-rychlosti-internetu/', label: 'Měření rychlosti' },
   { href: '/poradna/', label: 'Poradna' },
 ];
-import { obcePages } from '../lib/data';
+import { obcePages, clip } from '../lib/data';
+const desc = clip(description, 158);
 const topTowns = obcePages.slice(0, 6);
-const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#org`, name: 'Jaký internet', url: `${site}/`, logo: `${site}/icon-512.png`, email: 'info@jakyinternet.cz' };
+const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(path === '/' ? [org] : [])];
 ---
 <!doctype html>
 <html lang="cs">
@@ -37,18 +42,19 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#ffffff" />
+    <link rel="preload" href={figtreeUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="Jaký internet" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, site).toString()} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -96,7 +102,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
             <p style="margin-top:14px;max-width:32ch">Nezávislé srovnání internetu domů. Tarify si vyberete sami a nikde po vás nechceme e-mail ani telefon.</p>
           </div>
           <div>
-            <h4>Srovnání</h4>
+            <p class="foot-h">Srovnání</p>
             <ul>
               <li><a href="/srovnani/">Všechny tarify</a></li>
               <li><a href="/nejlevnejsi-internet/">Nejlevnější internet</a></li>
@@ -107,7 +113,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
             </ul>
           </div>
           <div>
-            <h4>Technologie</h4>
+            <p class="foot-h">Technologie</p>
             <ul>
               <li><a href="/opticky-internet/">Optický internet</a></li>
               <li><a href="/kabelovy-internet/">Kabelový internet</a></li>
@@ -118,14 +124,25 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
             </ul>
           </div>
           <div>
-            <h4>Města</h4>
+            <p class="foot-h">Rady a nástroje</p>
+            <ul>
+              <li><a href="/wifi-test/">Wi-Fi test</a></li>
+              <li><a href="/ping-test/">Ping test</a></li>
+              <li><a href="/vypadek-internetu/">Výpadek internetu</a></li>
+              <li><a href="/5g-modem-na-sim/">5G modem na SIM</a></li>
+              <li><a href="/poradna/zesilovac-wifi-signalu/">Zesilovač Wi-Fi signálu</a></li>
+              <li><a href="/poradna/jaky-wifi-router-vybrat/">Jaký Wi-Fi router</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="foot-h">Města</p>
             <ul>
               {topTowns.map((o) => <li><a href={`/internet/${o.slug}/`}>Internet {o.v}</a></li>)}
               <li><a href="/internet/">Všechny obce</a></li>
             </ul>
           </div>
           <div>
-            <h4>O webu</h4>
+            <p class="foot-h">O webu</p>
             <ul>
               <li><a href="/srovnani-poskytovatelu/">Poskytovatelé</a></li>
               <li><a href="/mereni-rychlosti-internetu/">Měření rychlosti</a></li>

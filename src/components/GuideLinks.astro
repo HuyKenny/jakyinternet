@@ -1,0 +1,22 @@
+---
+// Links to Poradna articles (internal linking from money pages and between articles).
+import { getCollection } from 'astro:content';
+interface Props { ids: string[]; title?: string }
+const { ids, title = 'Poradna: mohlo by se hodit' } = Astro.props;
+const all = await getCollection('poradna');
+const list = ids.map((id) => all.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
+---
+{list.length > 0 && (
+  <aside class="guides" aria-label={title}>
+    <h2 class="guides-h">{title}</h2>
+    <div class="grid grid-3">
+      {list.map((p) => (
+        <a class="card card-link guide" href={p.id === 'opticky-internet-vs-5g' ? '/opticky-internet-nebo-5g/' : `/poradna/${p.id}/`}>
+          {p.data.image && <img src={p.data.image} alt="" width="400" height="225" loading="lazy" decoding="async" />}
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </aside>
+)}

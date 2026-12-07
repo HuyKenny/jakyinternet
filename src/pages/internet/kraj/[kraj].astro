@@ -1,0 +1,118 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Faq from '../../../components/Faq.astro';
+import PlaceSearch from '../../../islands/PlaceSearch';
+import { obce, obcePages, coverage, providerById, groupMedian, krajSlug, isIndexed, mbps, monthName, nationalStats, faqLd, crumbsLd, clip } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return [...new Set(obce.map((o) => o.kraj))].filter((k) => obcePages.filter((o) => o.kraj === k).length >= 3).map((kraj) => ({ params: { kraj: krajSlug(kraj) }, props: { kraj } }));
+}
+const { kraj } = Astro.props as { kraj: string };
+const short = kraj.replace('Hlavní město ', '');
+const isPraha = kraj.startsWith('Hlavní město');
+const loc = isPraha ? 'v Praze' : kraj.endsWith(' kraj') ? `v kraji ${kraj.replace(' kraj', '')}` : `v kraji ${kraj}`;
+const all = obce.filter((o) => o.kraj === kraj);
+const towns = obcePages.filter((o) => o.kraj === kraj);
+const m = groupMedian(all);
+const nat = groupMedian(obce);
+const months = coverage.meta.months;
+const period = `${monthName(months[0])} – ${monthName(months[months.length - 1])}`;
+// networks across the region (weighted by measurements)
+const acc: Record<string, { name: string; n: number; w: [number, number][] }> = {};
+for (const o of all) {
+  for (const p of coverage.obce[o.kod]?.p || []) {
+    const key = p.id || p.name!;
+    const a = (acc[key] ??= { name: p.id ? providerById[p.id].name : p.name!, n: 0, w: [] });
+    a.n += p.n; a.w.push([p.down, p.n]);
+  }
+}
+const med = (xs: [number, number][]) => { const s = [...xs].sort((a, b) => a[0] - b[0]); const t = s.reduce((x, y) => x + y[1], 0); let r = 0; for (const [v, w] of s) { r += w; if (r >= t / 2) return v; } return 0; };
+const nets = Object.entries(acc).map(([key, a]) => ({ key, name: a.name, n: a.n, down: med(a.w), id: providerById[key]?.id })).sort((a, b) => b.n - a.n);
+const top = nets.slice(0, 10);
+const maxDown = Math.max(...top.map((x) => x.down), 1);
+const ranked = towns.filter(isIndexed).sort((a, b) => coverage.obce[b.kod].down - coverage.obce[a.kod].down);
+const fastest = ranked.slice(0, 10);
+const slowest = ranked.slice(-5).reverse();
+const okresy = [...new Set(all.map((o) => o.okres))].map((ok) => ({ ok, ...groupMedian(all.filter((o) => o.okres === ok)) })).filter((x) => x.n).sort((a, b) => b.down - a.down);
+const diff = nat.down ? Math.round(((m.down - nat.down) / nat.down) * 100) : 0;
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Internet podle obce', url: '/internet/' }, { name: kraj, url: `/internet/kraj/${krajSlug(kraj)}/` }];
+const faq: [string, string][] = [
+  [`Jaký je nejrychlejší internet ${loc}?`, `Podle měření ČTÚ NetTest (${period}) má z velkých sítí nejvyšší medián stahování ${[...nets].filter((x) => x.n >= 300).sort((a, b) => b.down - a.down)[0]?.name ?? nets[0]?.name}. Z obcí, pro které máme dost dat, je nejrychlejší ${fastest[0]?.nazev ?? '—'}${fastest[0] ? ` (${mbps(coverage.obce[fastest[0].kod].down)})` : ''}.`],
+  [`Kolik poskytovatelů internetu je ${loc}?`, `Měření pochází od ${nets.length} různých sítí, z toho ${nets.filter((x) => !x.id).length} jsou menší místní a regionální poskytovatelé. Nejvíc měření má ${nets[0]?.name}.`],
+  [`Je internet ${loc} rychlejší než průměr Česka?`, `Medián stahování ${loc} je ${mbps(m.down)}, celostátně ${mbps(nat.down)}. ${Math.abs(diff) < 5 ? 'Je to tedy zhruba stejné.' : diff > 0 ? `Internet je tu o ${diff} % rychlejší.` : `Internet je tu o ${-diff} % pomalejší.`}`],
+];
+---
+<Base title={`Internet ${loc}: rychlost a poskytovatelé`} brand={false} description={clip(`Internet ${loc}: medián rychlosti ${mbps(m.down)}, ${nets.length} sítí, ${m.n.toLocaleString('cs-CZ')} měření ČTÚ. Nejrychlejší obce, poskytovatelé a srovnání tarifů podle obce.`)} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: kraj } : c))} title={`Internet ${loc}`} lead={`Rychlost a poskytovatelé internetu ve všech obcích ${isPraha ? 'Prahy' : 'kraje'} podle ${m.n.toLocaleString('cs-CZ')} měření ČTÚ NetTest (${period}).`}>
+    <div class="stats" style="margin-top:24px">
+      <div class="stat"><b>{mbps(m.down)}</b><span>medián stahování</span></div>
+      <div class="stat"><b>{nets.length}</b><span>sítí s měřením</span></div>
+      <div class="stat"><b>{towns.length}</b><span>obcí s přehledem</span></div>
+      <div class="stat"><b>{Math.abs(diff) < 5 ? '≈' : diff > 0 ? `+${diff} %` : `${diff} %`}</b><span>proti mediánu Česka</span></div>
+    </div>
+  </PageHead>
+
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="card">
+        <h2 style="font-size:1.35rem">Sítě s nejvíc měřeními</h2>
+        <div class="mbars" style="margin-top:16px">
+          {top.map((x) => (
+            <div class="mbar" style={`--c:${x.id ? providerById[x.id].color : '#1f5eff'}`}>
+              <span class="mbar-name" title={`${x.n} měření`}>{x.id ? <a href={`/poskytovatele/${x.id}/`} style="color:inherit">{x.name}</a> : x.name}</span>
+              <span class="mbar-track"><span style={`width:${Math.max(5, Math.round((x.down / maxDown) * 100))}%`}></span></span>
+              <span class="mbar-val">{mbps(x.down)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.35rem">Nejrychlejší obce</h2>
+        <ol class="stack" style="margin:12px 0 0;padding-left:20px">
+          {fastest.map((o) => <li><a href={`/internet/${o.slug}/`}>{o.nazev}</a> <span class="muted small">· {mbps(coverage.obce[o.kod].down)}</span></li>)}
+        </ol>
+        {slowest.length > 2 && ranked.length > 15 && (
+          <>
+            <h3 style="margin-top:20px">Kde je internet nejpomalejší</h3>
+            <p class="small muted">{slowest.map((o) => `${o.nazev} (${mbps(coverage.obce[o.kod].down)})`).join(', ')}</p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {okresy.length > 1 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <h2 style="font-size:1.35rem">Rychlost podle okresů</h2>
+        <div class="table-wrap" style="margin-top:12px">
+          <table class="table">
+            <thead><tr><th>Okres</th><th class="num">Medián stahování</th><th class="num">Měření</th></tr></thead>
+            <tbody>{okresy.map((x) => <tr><td>{x.ok}</td><td class="num">{mbps(x.down)}</td><td class="num">{x.n.toLocaleString('cs-CZ')}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2 style="font-size:1.35rem">Všechny obce s přehledem ({towns.length})</h2>
+      <div class="cols" style="margin-top:14px">
+        {[...towns].sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs')).map((o) => <a href={`/internet/${o.slug}/`}>{o.nazev} <small>{mbps(coverage.obce[o.kod].down)}</small></a>)}
+      </div>
+      <h2 style="font-size:1.35rem;margin-top:36px">Vaše obec tu není?</h2>
+      <p class="muted">Menší obce mají přehled podle adresy.</p>
+      <PlaceSearch client:idle mode="obec" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+      <p class="small muted" style="margin-top:20px">Zdroj: ČTÚ NetTest, otevřená data (CC BY 4.0). Medián je vážený počtem měření v obcích.</p>
+    </div>
+  </section>
+</Base>

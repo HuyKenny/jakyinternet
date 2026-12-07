@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PlaceSearch from '../../islands/PlaceSearch';
 import PageHead from '../../components/PageHead.astro';
-import { obcePages, coverage } from '../../lib/data';
+import { obcePages, coverage, krajSlug, hasKrajHub } from '../../lib/data';
 
 const byKraj = new Map<string, typeof obcePages>();
 for (const o of [...obcePages].sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'))) {
@@ -19,10 +19,10 @@ const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   </PageHead>
   <section class="section-tight">
     <div class="wrap">
-      <div class="az">{kraje.map((k) => <a href={`#${slug(k)}`}>{k.replace(' kraj', '')}</a>)}</div>
+      <div class="az">{kraje.map((k) => <a href={hasKrajHub(k) ? `/internet/kraj/${krajSlug(k)}/` : `#${slug(k)}`}>{k.replace(' kraj', '').replace('Hlavní město ', '')}</a>)}</div>
       {kraje.map((k) => (
         <section style="margin-top:36px;scroll-margin-top:90px" id={slug(k)}>
-          <h2 style="font-size:1.35rem">{k}</h2>
+          <h2 style="font-size:1.35rem">{hasKrajHub(k) ? <a href={`/internet/kraj/${krajSlug(k)}/`} style="color:inherit">{k}</a> : k}</h2>
           <div class="cols">{byKraj.get(k)!.map((o) => <a href={`/internet/${o.slug}/`}>{o.nazev}</a>)}</div>
         </section>
       ))}

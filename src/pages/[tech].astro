@@ -4,6 +4,7 @@ import Compare from '../islands/Compare';
 import TechIcon from '../components/TechIcon.astro';
 import PageHead from '../components/PageHead.astro';
 import Faq from '../components/Faq.astro';
+import GuideLinks from '../components/GuideLinks.astro';
 import { tariffs, clientProviders, TECH, kc, mbps, coverage, nationalStats, providerById, faqLd, crumbsLd, type Tech } from '../lib/data';
 
 const COPY: Record<string, { title: string; h1: string; intro: string; pros: string[]; cons: string[]; who: string }> = {
@@ -86,4 +87,5 @@ const faq: [string, string][] = [
       {(k === 'optika' || k === '5g') && <p style="margin-top:24px"><a class="btn btn-soft" href="/opticky-internet-nebo-5g/">Optika, nebo 5G? Srovnání →</a></p>}
     </div>
   </section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={({ optika: ['opticky-internet-vs-5g', 'jaky-wifi-router-vybrat', 'wifi-7-vs-wifi-6'], kabel: ['jakou-rychlost-internetu-potrebuji', 'pomala-wifi-doma', 'jaky-wifi-router-vybrat'], dsl: ['internet-na-vesnici', 'jakou-rychlost-internetu-potrebuji', 'jak-zmenit-poskytovatele-internetu'], '5g': ['opticky-internet-vs-5g', 'internet-na-vesnici', 'zesilovac-wifi-signalu'], bezdrat: ['internet-na-vesnici', 'zesilovac-wifi-signalu', 'akcni-cena-internetu'] } as Record<string, string[]>)[k] ?? ['jakou-rychlost-internetu-potrebuji']} /></div></section>
 </Base>

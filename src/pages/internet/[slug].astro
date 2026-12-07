@@ -4,8 +4,9 @@ import Finder from '../../islands/Finder';
 import PlaceSearch from '../../islands/PlaceSearch';
 import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
 import {
-  obcePages, coverage, providerById, providersIn, tariffsIn, localIsps, clientProviders, mbps, kc, cost24, monthName, czDate, VERIFIED, internetTariffs, regional, faqLd, crumbsLd, tariffLabel, type Obec,
+  obcePages, coverage, providerById, providersIn, tariffsIn, localIsps, clientProviders, mbps, kc, cost24, monthName, czDate, VERIFIED, regional, faqLd, crumbsLd, tariffLabel, isIndexed, nearestPages, groupMedian, krajSlug, hasKrajHub, clip, obcePages as all, obce as allObce, type Obec,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -29,10 +30,23 @@ const mostName = most ? (most.id ? providerById[most.id].name : most.name) : '';
 const priced = ts.filter((t) => cost24(t) != null);
 const cheapest = priced.length ? priced.reduce((a, b) => ((a.promo?.price ?? a.price!) <= (b.promo?.price ?? b.price!) ? a : b)) : null;
 const hasFiber = ts.some((t) => t.tech === 'optika');
-const neighbours = obcePages.filter((x) => x.okres === o.okres && x.kod !== o.kod).slice(0, 12);
+const neighbours = nearestPages(o, 10);
+const indexed = isIndexed(o);
+// data-driven comparison text, different for every town
+const okresM = groupMedian(allObce.filter((x) => x.okres === o.okres));
+const krajM = groupMedian(allObce.filter((x) => x.kraj === o.kraj));
+const krajTowns = all.filter((x) => x.kraj === o.kraj).sort((a, b) => coverage.obce[b.kod].down - coverage.obce[a.kod].down);
+const rank = krajTowns.findIndex((x) => x.kod === o.kod) + 1;
+const diff = (a: number, b: number) => (b ? Math.round(((a - b) / b) * 100) : 0);
+const vs = (d: number) => (Math.abs(d) < 5 ? 'zhruba stejně rychlý jako' : d > 0 ? `o ${d} % rychlejší než` : `o ${-d} % pomalejší než`);
+const share = most ? Math.round((most.n / cov.n) * 100) : 0;
+const upMed = (() => { const xs = cov.p.map((p) => [p.up, p.n] as [number, number]).filter((x) => x[0]).sort((a, b) => a[0] - b[0]); const t = xs.reduce((a, x) => a + x[1], 0); let run = 0; for (const [v, w] of xs) { run += w; if (run >= t / 2) return v; } return 0; })();
+const big = cov.p.filter((p) => p.id && ['o2', 'tmobile', 'vodafone'].includes(p.id)).reduce((t, p) => t + p.n, 0);
+const bigShare = Math.round((big / cov.n) * 100);
 const crumbs = [
   { name: 'Úvod', url: '/' },
   { name: 'Internet podle obce', url: '/internet/' },
+  ...(hasKrajHub(o.kraj) ? [{ name: o.kraj, url: `/internet/kraj/${krajSlug(o.kraj)}/` }] : []),
   { name: `Internet ${o.v}`, url: `/internet/${o.slug}/` },
 ];
 const faq: [string, string][] = [
@@ -50,10 +64,10 @@ const faq: [string, string][] = [
 const jsonld = [crumbsLd(crumbs), faqLd(faq)];
 const preset = { kod: o.kod, nazev: o.nazev, v: o.v, slug: o.slug, hasPage: true, pop: o.pop, n: cov.n, down: cov.down, p: cov.p.map((x) => [x.id || '', x.name || '', x.n, x.down, x.up] as [string, string, number, number, number]) };
 const where = o.dup ? `${o.v} (okres ${o.okres})` : o.v;
-const title = `Internet ${where}: srovnání poskytovatelů a tarifů`;
-const desc = `Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} sítí, medián naměřené rychlosti ${mbps(cov.down)}${cheapest ? `, tarify od ${kc(cheapest.promo?.price ?? cheapest.price!)}` : ''}. Srovnání bez vyplňování telefonu.`;
+const title = `Internet ${where}: poskytovatelé a ceny`;
+const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} sítí, medián naměřené rychlosti ${mbps(cov.down)}${cheapest ? `, tarify od ${kc(cheapest.promo?.price ?? cheapest.price!)}` : ''}. Srovnání bez vyplňování telefonu.`);
 ---
-<Base title={title} description={desc} jsonld={jsonld}>
+<Base title={title} description={desc} jsonld={jsonld} noindex={!indexed} brand={title.length <= 45}>
   <PageHead crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: o.nazev } : c))} title={`Internet ${where}`}>
     <p class="lead">
       {o.nazev} ({o.kraj}, okres {o.okres}). Za posledních 12 měsíců tu lidé změřili pevné připojení {cov.n.toLocaleString('cs-CZ')}×, měření pochází od {cov.p.length} různých sítí.
@@ -70,7 +84,7 @@ const desc = `Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} s
   <section class="section-tight">
     <div class="wrap">
       <div class="sec-head"><div><h2>Najděte internet {o.v}</h2><p>Vyberte poskytovatele, rychlost, typ připojení a cenu. Optiku a kabel ukazujeme jen tam, kde je podle měření poskytovatel opravdu má.</p></div></div>
-      <Finder client:load tariffs={internetTariffs} providers={cp} regional={regional} from={`obec-${o.slug}`} preset={preset} limit={6} />
+      <Finder client:visible tariffs={ts} partial providers={cp} regional={regional} from={`obec-${o.slug}`} preset={preset} limit={6} />
     </div>
   </section>
 
@@ -124,8 +138,22 @@ const desc = `Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} s
   </section>
 
   <section class="section">
-    <div class="wrap narrow">
-      <h2>Časté otázky: internet {o.v}</h2>
+    <div class="wrap narrow prose">
+      <h2>Jak je na tom internet {o.v}</h2>
+      <p>
+        Medián naměřeného stahování {o.v} je {mbps(cov.down)}{upMed ? <> a odesílání {mbps(upMed)}</> : null}. Internet je tu {vs(diff(cov.down, okresM.down))} průměr okresu {o.okres} ({mbps(okresM.down)})
+        {o.kraj !== o.okres && <> a {vs(diff(cov.down, krajM.down))} {o.kraj} jako celek ({mbps(krajM.down)})</>}.
+        {rank > 0 && krajTowns.length > 1 && <> Mezi {krajTowns.length} obcemi kraje, pro které máme dost dat, je {o.nazev} na {rank}. místě podle rychlosti.</>}
+      </p>
+      <p>
+        Nejvíc měření ({share} %) pochází ze sítě {mostName}. {bigShare >= 70 ? <>Trhu tu dominují velcí operátoři O2, T-Mobile a Vodafone ({bigShare} % měření).</> : bigShare >= 30 ? <>Velcí operátoři mají {bigShare} % měření, zbytek připadá na menší a regionální sítě.</> : <>Velcí operátoři tu mají jen {bigShare} % měření, většinu internetu dodávají menší a regionální sítě.</>}
+        {locals.length > 0 && <> V obci jsme zachytili {locals.length} {locals.length === 1 ? 'místního poskytovatele' : locals.length < 5 ? 'místní poskytovatele' : 'místních poskytovatelů'}, nejčastěji {locals.slice(0, 3).map((l) => l.name).join(', ')}.</>}
+      </p>
+      <p>
+        {hasFiber ? <>Podle měření tu mají síť poskytovatelé s optikou nebo kabelem, takže v části obce můžete mít stovky Mb/s až gigabit. Ověřte si konkrétní adresu.</> : <>Velkou optickou ani kabelovou síť tu podle dat nevidíme. Nejčastější volbou bývá bezdrát od místní firmy, DSL po telefonní lince nebo <a href="/5g-internet-domu/">5G internet domů</a>.</>}
+        {' '}Když chcete vědět, kolik vám dává vaše současné připojení, použijte <a href="/mereni-rychlosti-internetu/">test rychlosti internetu</a>.
+      </p>
+      <h2 style="margin-top:40px">Časté otázky: internet {o.v}</h2>
       <div style="margin-top:18px"><Faq items={faq} /></div>
     </div>
   </section>
@@ -134,12 +162,14 @@ const desc = `Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} s
     <div class="wrap">
       {neighbours.length > 0 && (
         <>
-          <h2 style="font-size:1.35rem">Další obce v okrese {o.okres}</h2>
+          <h2 style="font-size:1.35rem">Internet v okolí</h2>
           <div class="cols" style="margin:14px 0 32px">
             {neighbours.map((n) => <a href={`/internet/${n.slug}/`}>Internet {n.v}</a>)}
           </div>
         </>
       )}
+      {hasKrajHub(o.kraj) && <p style="margin:-16px 0 32px"><a href={`/internet/kraj/${krajSlug(o.kraj)}/`}>Všechny obce: {o.kraj} →</a></p>}
+      <GuideLinks ids={hasFiber ? ['jakou-rychlost-internetu-potrebuji', 'akcni-cena-internetu', 'zesilovac-wifi-signalu'] : ['internet-na-vesnici', 'jakou-rychlost-internetu-potrebuji', 'jak-zmenit-poskytovatele-internetu']} />
       <h2 style="font-size:1.35rem">Hledáte jinou adresu?</h2>
       <PlaceSearch client:idle />
     </div>

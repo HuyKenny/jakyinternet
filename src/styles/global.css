@@ -377,8 +377,9 @@ button, input, select { font: inherit; color: inherit; }
 .site-footer { background: var(--navy); color: #b8c2d0; padding: 56px 0 28px; margin-top: 72px; font-size: 0.93rem; }
 .site-footer a { color: #dfe5ee; }
 .site-footer .logo { color: #fff; --logo-hook: #7fa2ff; --logo-ink: var(--navy); }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
-.site-footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 12px; letter-spacing: 0; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr repeat(5, 1fr); gap: 28px; }
+@media (max-width: 1180px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+.site-footer .foot-h { color: #fff; font-size: 0.95rem; font-weight: 750; margin: 0 0 12px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 40px; padding-top: 20px; font-size: 0.82rem; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
@@ -582,3 +583,11 @@ button, input, select { font: inherit; color: inherit; }
 }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Poradna link cards */
+.guides { margin: 0 0 40px; }
+.guides-h { font-size: 1.35rem; margin-bottom: 14px; }
+.guide { padding: 0; overflow: hidden; }
+.guide img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.guide h3 { font-size: 1.02rem; margin: 14px 18px 6px; }
+.guide p { font-size: 0.9rem; color: var(--ink-2); margin: 0 18px 18px; }

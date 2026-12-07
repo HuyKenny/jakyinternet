@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
 import Compare from '../../islands/Compare';
 import { internetTariffs, clientProviders, providerById, TECH, kc, mbps, cost24, VERIFIED, czDate, faqLd, crumbsLd, tariffLabel, type Tariff } from '../../lib/data';
 const cp = clientProviders();
@@ -72,4 +73,5 @@ const faq: [string, string][] = [
       <div style="margin-top:18px"><Faq items={faq} /></div>
     </div>
   </section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['akcni-cena-internetu', 'jak-zmenit-poskytovatele-internetu', 'jakou-rychlost-internetu-potrebuji']} /></div></section>
 </Base>

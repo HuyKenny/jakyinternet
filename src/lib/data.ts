@@ -57,7 +57,8 @@ export interface Cov { n: number; down: number; p: CovProvider[] }
 
 export const providers = providersJson as Provider[];
 export const tariffs = tariffsJson as Tariff[];
-export const obce = obceJson as Obec[];
+// RÚIAN sometimes gives alternative locatives ("v Doudlebech/Doudlebách nad Orlicí"): keep the first form
+export const obce = (obceJson as Obec[]).map((o) => (o.v.includes('/') ? { ...o, v: o.v.replace(/\/[^\s/]+/g, '') } : o));
 export const coverage = coverageJson as { meta: { source: string; months: string[]; tests: number; generated: string }; obce: Record<string, Cov> };
 const regional = regionalJson as Record<string, string[]>;
 
@@ -132,6 +133,46 @@ export function localIsps(o: Obec): CovProvider[] {
 
 /** Municipalities that get their own page (enough people and data to say something useful). */
 export const obcePages = obce.filter((o) => o.pop >= 1000 && (coverage.obce[o.kod]?.n ?? 0) >= 10);
+
+/** Pages worth indexing: enough measurements and more than one network, otherwise the page is mostly template. */
+export function isIndexed(o: Obec): boolean {
+  const c = coverage.obce[o.kod];
+  return !!c && c.n >= 50 && c.p.length >= 2;
+}
+export const obceIndexed = obcePages.filter(isIndexed);
+
+export const slugify = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Regions with a hub page (Prague is a single municipality, it has no hub). */
+export const hasKrajHub = (k: string) => obcePages.filter((o) => o.kraj === k).length >= 3;
+export const krajSlug = (k: string) => slugify(k.replace(/^Hlavní město /, ''));
+
+/** Weighted median of town medians for a group of municipalities. */
+export function groupMedian(list: Obec[]): { n: number; down: number } {
+  const xs = list.map((o) => coverage.obce[o.kod]).filter(Boolean).map((c) => [c.down, c.n] as [number, number]).sort((a, b) => a[0] - b[0]);
+  const tot = xs.reduce((t, x) => t + x[1], 0);
+  let run = 0;
+  for (const [v, w] of xs) { run += w; if (run >= tot / 2) return { n: tot, down: v }; }
+  return { n: 0, down: 0 };
+}
+
+/** The k geographically nearest municipalities with a page (S-JTSK coordinates), falling back to the district. */
+export function nearestPages(o: Obec, k = 8): Obec[] {
+  if (o.x == null || o.y == null) return obcePages.filter((x) => x.okres === o.okres && x.kod !== o.kod).slice(0, k);
+  return obcePages
+    .filter((x) => x.kod !== o.kod && x.x != null && x.y != null)
+    .map((x) => [x, (x.x! - o.x!) ** 2 + (x.y! - o.y!) ** 2] as [Obec, number])
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, k)
+    .map(([x]) => x);
+}
+
+/** Trim a meta description to ~155 characters at a word boundary. */
+export function clip(s: string, max = 155): string {
+  const t = s.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s–-]+$/, '') + '…';
+}
 
 export function goUrl(providerId: string, from: string): string {
   return `/go/${providerId}/?f=${encodeURIComponent(from)}`;

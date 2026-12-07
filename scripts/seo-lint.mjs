@@ -6,6 +6,7 @@ const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : f.endsWith('.html') && files.push(p); } })(dist);
 const errs = [];
 const titles = new Map();
+const warns = [];
 for (const f of files) {
   const h = readFileSync(f, 'utf8');
   if (/name="robots" content="noindex/.test(h) || f.includes('/go/')) continue;
@@ -16,6 +17,11 @@ for (const f of files) {
   else if (titles.has(title)) errs.push(`${rel}: duplicate title with ${titles.get(title)}`);
   else titles.set(title, rel);
   if (!desc || desc.length < 50) errs.push(`${rel}: description missing/short`);
+  else if (desc.length > 165) errs.push(`${rel}: description ${desc.length} chars`);
+  if (title && title.length > 70) warns.push(`${rel}: title ${title.length} chars`);
+  for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(m[0])) errs.push(`${rel}: img without alt`);
+  const words = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
+  if (words < 300) warns.push(`${rel}: only ${words} words`);
   if (!/<link rel="canonical"/.test(h)) errs.push(`${rel}: missing canonical`);
   const h1 = (h.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errs.push(`${rel}: ${h1}x h1`);
@@ -41,5 +47,6 @@ for (const f of files) {
 }
 for (const [u, f] of bad) errs.push(`broken/redirected internal link ${u} (e.g. in ${f})`);
 console.log(`seo-lint: ${files.length} html files`);
+if (warns.length) console.log(`warnings (${warns.length}):\n  ` + warns.slice(0, 15).join('\n  '));
 if (errs.length) { console.error(errs.slice(0, 40).join('\n')); console.error(`${errs.length} problems`); process.exit(1); }
 console.log('seo-lint ok');

@@ -10,9 +10,11 @@ import { DEF, SPEEDS, TECHS, applyFilters, loadObec, partnersFirst, nowPrice, pl
 const STEPS = ['Kde', 'Poskytovatel', 'Rychlost', 'Typ internetu', 'Cena'];
 const PRICE_MAX = 1000;
 
-export default function Finder({ tariffs, providers, regional, from, preset, limit = 9, title = true }: {
-  tariffs: Tariff[]; providers: Record<string, P>; regional: Record<string, string[]>; from: string; preset?: Loc; limit?: number; title?: boolean;
+export default function Finder({ tariffs: initial, partial = false, providers, regional, from, preset, limit = 9, title = true }: {
+  tariffs: Tariff[]; partial?: boolean; providers: Record<string, P>; regional: Record<string, string[]>; from: string; preset?: Loc; limit?: number; title?: boolean;
 }) {
+  // town pages ship only the town's tariffs; the full list is fetched once the visitor picks another place
+  const [tariffs, setTariffs] = useState<Tariff[]>(initial);
   const [place, setPlace] = useState<Loc | null>(preset ?? null);
   const [near, setNear] = useState<{ n: number; p: Near[] } | null>(null);
   const [f, setF] = useState<Filters>(DEF);
@@ -42,6 +44,7 @@ export default function Finder({ tariffs, providers, regional, from, preset, lim
   async function onPlace(p: Place) {
     const l = await loadObec(p.kod);
     if (!l) return;
+    if (partial && tariffs === initial) setTariffs(await fetch('/data/tariffs.json').then((r) => r.json()));
     setPlace({ ...l, slug: p.slug, hasPage: p.hasPage, x: p.x, y: p.y, addr: p.address });
     setNear(p.x != null && p.y != null ? await nearby(p.x, p.y) : null);
     setF((o) => ({ ...o, prov: [] }));

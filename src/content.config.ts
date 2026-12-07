@@ -5,11 +5,14 @@ const poradna = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/poradna' }),
   schema: z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    category: z.enum(['wifi', 'rychlost', 'vyber']).default('vyber'),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
-  }),
+  }).refine((d) => !d.image || !!d.imageAlt, { message: 'imageAlt is required when image is set' }),
 });
 export const collections = { poradna };

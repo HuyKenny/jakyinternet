@@ -2,19 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { crumbsLd } from '../../lib/data';
+import GuideLinks from '../../components/GuideLinks.astro';
 export async function getStaticPaths() {
   return (await getCollection('poradna')).filter((p) => p.id !== 'opticky-internet-vs-5g').map((p) => ({ params: { id: p.id }, props: { p } }));
 }
 const { p } = Astro.props;
 const { Content } = await render(p);
-const d = p.data.date;
+const d = p.data.updated ?? p.data.date;
+const related = (await getCollection('poradna')).filter((x) => x.id !== p.id && x.id !== 'opticky-internet-vs-5g').sort((a, b) => Number(b.data.category === p.data.category) - Number(a.data.category === p.data.category)).slice(0, 3).map((x) => x.id);
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Article', headline: p.data.title, description: p.data.description,
-  datePublished: d.toISOString().slice(0, 10), author: { '@type': 'Organization', name: 'Jaký internet' },
+  datePublished: p.data.date.toISOString().slice(0, 10), dateModified: d.toISOString().slice(0, 10), mainEntityOfPage: `https://jakyinternet.cz/poradna/${p.id}/`,
+  author: { '@type': 'Organization', name: 'Jaký internet', url: 'https://jakyinternet.cz/' }, publisher: { '@type': 'Organization', name: 'Jaký internet', logo: { '@type': 'ImageObject', url: 'https://jakyinternet.cz/icon-512.png' } },
   ...(p.data.image ? { image: new URL(p.data.image, 'https://jakyinternet.cz').toString() } : {}),
 };
 ---
-<Base title={p.data.title} description={p.data.description} jsonld={[jsonld, crumbsLd([{ name: 'Úvod', url: '/' }, { name: 'Poradna', url: '/poradna/' }, { name: p.data.title }])]} ogImage={p.data.image}>
+<Base title={p.data.seoTitle ?? p.data.title} description={p.data.description} jsonld={[jsonld, crumbsLd([{ name: 'Úvod', url: '/' }, { name: 'Poradna', url: '/poradna/' }, { name: p.data.title }])]} ogImage={p.data.image} ogType="article">
   <article class="section-tight">
     <div class="wrap prose">
       <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">›</span><a href="/poradna/">Poradna</a></nav>
@@ -22,7 +25,7 @@ const jsonld = {
       <p class="muted small">Aktualizováno {d.getDate()}. {d.getMonth() + 1}. {d.getFullYear()}</p>
       {p.data.image && (
         <figure class="figure">
-          <img src={p.data.image} alt={p.data.imageAlt || ''} width="1200" height="675" />
+          <img src={p.data.image} alt={p.data.imageAlt} width="1200" height="675" fetchpriority="high" />
           {p.data.imageCredit && <figcaption>Foto: {p.data.imageCredit}</figcaption>}
         </figure>
       )}
@@ -31,6 +34,7 @@ const jsonld = {
         <p style="margin:0 0 12px"><b>Chcete vědět, co funguje u vás?</b> Zadejte adresu a uvidíte poskytovatele, naměřené rychlosti i ceny po akci.</p>
         <a class="btn btn-primary btn-sm" href="/dostupnost-internetu/">Zjistit dostupnost</a>
       </div>
+      <div style="margin-top:40px"><GuideLinks ids={related} title="Další články v poradně" /></div>
     </div>
   </article>
 </Base>
