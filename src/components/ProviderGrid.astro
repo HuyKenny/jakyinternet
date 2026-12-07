@@ -4,7 +4,7 @@ import { providers, tariffs, clientProviders, kc } from '../lib/data';
 interface Props { ids?: string[] }
 const { ids } = Astro.props;
 const cp = clientProviders();
-const list = providers.filter((p) => !ids || ids.includes(p.id));
+const list = providers.filter((p) => !ids || ids.includes(p.id)).sort((a, b) => Number(!!b.aff) - Number(!!a.aff));
 ---
 <div class="pgrid reveal-grid">
   {list.map((p) => {

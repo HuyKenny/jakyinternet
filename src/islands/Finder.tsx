@@ -5,7 +5,7 @@ import Results from './Results';
 import PlaceSearch, { type Place } from './PlaceSearch';
 import { nearby, type Near } from './geo';
 import { readUrl, writeUrl } from './Compare';
-import { DEF, SPEEDS, TECHS, applyFilters, loadObec, nowPrice, plural, providersAt, tariffsAt, type Filters, type Loc, type Why } from './logic';
+import { DEF, SPEEDS, TECHS, applyFilters, loadObec, partnersFirst, nowPrice, plural, providersAt, tariffsAt, type Filters, type Loc, type Why } from './logic';
 
 const STEPS = ['Kde', 'Poskytovatel', 'Rychlost', 'Typ internetu', 'Cena'];
 const PRICE_MAX = 1000;
@@ -52,7 +52,7 @@ export default function Finder({ tariffs, providers, regional, from, preset, lim
   const next = () => (step < STEPS.length - 1 ? setStep(step + 1) : showResults());
 
   const nearOf = (key: string) => near?.p.find((x) => x.key === key);
-  const provOrder: { id: string; why?: Why; n?: number; down?: number }[] = avail ?? providerIds.map((id) => ({ id })).sort((a, b) => pool.filter((t) => t.provider === b.id).length - pool.filter((t) => t.provider === a.id).length);
+  const provOrder: { id: string; why?: Why; n?: number; down?: number }[] = partnersFirst(avail ?? providerIds.map((id) => ({ id })).sort((a, b) => pool.filter((t) => t.provider === b.id).length - pool.filter((t) => t.provider === a.id).length), (x) => !!providers[x.id]?.aff);
   const locals = place ? place.p.filter((x) => !x[0]).slice(0, 8) : [];
   const nearLocals = near ? near.p.filter((x) => x.key.startsWith('isp:')).slice(0, 6) : [];
 

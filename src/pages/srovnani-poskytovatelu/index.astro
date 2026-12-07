@@ -13,7 +13,7 @@ const rows = providers.map((p) => {
   const c24 = ts.map(cost24).filter((v): v is number => v != null);
   const speeds = ts.map((t) => t.down).filter((v): v is number => v != null);
   return { p, ts, from: now.length ? Math.min(...now) : null, c24: c24.length ? Math.min(...c24) : null, max: speeds.length ? Math.max(...speeds) : null, noCommit: ts.some((t) => t.commitment === 0), nat: nat[p.id] };
-}).sort((a, b) => (b.nat?.n ?? 0) - (a.nat?.n ?? 0));
+}).sort((a, b) => Number(!!b.p.aff) - Number(!!a.p.aff) || (b.nat?.n ?? 0) - (a.nat?.n ?? 0));
 const big = rows.filter((r) => r.nat).slice(0, 3);
 const fastest = rows.filter((r) => r.nat && r.nat.n > 500).sort((a, b) => b.nat!.down - a.nat!.down)[0];
 const cheapest = rows.filter((r) => r.c24 != null).sort((a, b) => a.c24! - b.c24!)[0];
@@ -35,7 +35,7 @@ const faq: [string, string][] = [
           <tbody>
             {rows.map((r) => (
               <tr>
-                <th><a href={`/poskytovatele/${r.p.id}/`} class="row" style="flex-wrap:nowrap;color:var(--ink)"><BrandTile p={cp[r.p.id]} size="brand-sm" /> {r.p.name}</a></th>
+                <th><a href={`/poskytovatele/${r.p.id}/`} class="row" style="flex-wrap:nowrap;color:var(--ink)"><BrandTile p={cp[r.p.id]} size="brand-sm" /> {r.p.name}</a>{r.p.aff && <span class="chip chip-blue" style="margin-left:8px">partner</span>}</th>
                 <td>{r.p.techs.map((t) => TECH[t].short).join(', ')}</td>
                 <td class="num">{r.from != null ? kc(r.from) : 'dle adresy'}</td>
                 <td class="num">{r.c24 != null ? kc(r.c24) : '—'}</td>

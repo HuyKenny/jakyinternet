@@ -36,8 +36,8 @@ export function BrandTile({ p, size = '' }: { p: P; size?: string }) {
   );
 }
 
-export default function TariffCard({ t, p, from, compare, onCompare, featured, partner }: {
-  t: Tariff; p: P; from: string; compare?: boolean; onCompare?: (id: string) => void; featured?: string; partner?: boolean;
+export default function TariffCard({ t, p, from, compare, onCompare, featured, partner, rec }: {
+  t: Tariff; p: P; from: string; compare?: boolean; onCompare?: (id: string) => void; featured?: string; partner?: boolean; rec?: boolean;
 }) {
   const total = cost24(t);
   const go = `/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from)}`;
@@ -48,7 +48,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
   if (t.tv) facts.push(`${t.tv.name}${t.tv.included ? ' v ceně' : ''} (${t.tv.channels}+ kanálů)`);
   else if (t.install) facts.push(/^instalace/i.test(t.install) ? t.install[0].toUpperCase() + t.install.slice(1) : `Instalace: ${t.install}`);
   return (
-    <article class={`tcard${featured ? ' is-best' : ''}${partner ? ' is-rec' : ''}${compare ? ' is-picked' : ''}`} data-tariff={t.id}>
+    <article class={`tcard${featured ? ' is-best' : ''}${rec ? ' is-rec' : ''}${partner ? ' is-partner' : ''}${compare ? ' is-picked' : ''}`} data-tariff={t.id}>
       {featured && <span class="badge">{featured}</span>}
       <div class="tcard-head">
         <BrandTile p={p} />
@@ -57,7 +57,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
           <div class="small">{p.name} · {TECH_SHORT[t.tech]}</div>
         </div>
       </div>
-      {partner && <p class="tcard-rec">Partnerský tarif · <a href="/jak-srovnavame/#provize">proč doporučujeme</a></p>}
+      {partner && <p class="tcard-rec">Partnerský tarif · <a href="/jak-srovnavame/#provize">{rec ? 'proč doporučujeme' : 'co to znamená'}</a></p>}
       {t.down ? (
         <>
           <div class="tcard-speed">
@@ -86,7 +86,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
       <ul class="checks">{facts.map((f) => <li>{f}</li>)}</ul>
       {t.note && <p class="small muted" style={{ padding: '10px 22px 0', margin: 0 }}>{t.note}</p>}
       <div class="tcard-cta">
-        <a class="btn btn-primary btn-block" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={partner ? '1' : undefined}>
+        <a class="btn btn-primary btn-block" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={rec ? '1' : partner ? 'p' : undefined}>
           {t.price == null ? 'Ověřit cenu na adrese' : 'Ověřit dostupnost'}
         </a>
         {onCompare && (
@@ -97,7 +97,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
       </div>
       <div class="tcard-foot">
         <span>Ceník ověřen {czDate(t.verified)}</span>
-        <a href={`/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from + "-zdroj")}&s=1`} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={partner ? '1' : undefined}>zdroj</a>
+        <a href={`/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from + "-zdroj")}&s=1`} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={rec ? '1' : partner ? 'p' : undefined}>zdroj</a>
       </div>
     </article>
   );
