@@ -15,6 +15,7 @@ const site = 'https://jakyinternet.cz';
 const canonical = new URL(Astro.url.pathname, site).toString();
 const fullTitle = title.includes('Jaký internet') ? title : `${title} | Jaký internet`;
 const ga = import.meta.env.PUBLIC_GA_ID || '';
+const gtm = import.meta.env.PUBLIC_GTM_ID || 'GTM-M8ZS2MKG';
 const path = Astro.url.pathname;
 const nav = [
   { href: '/srovnani/', label: 'Srovnání' },
@@ -51,20 +52,23 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <meta property="og:image" content={new URL(ogImage, site).toString()} />
     <meta name="twitter:card" content="summary_large_image" />
     {ld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
-    {ga && (
-      <script is:inline define:vars={{ ga }}>
+    {(ga || gtm) && (
+      <script is:inline define:vars={{ ga, gtm }}>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         window.gtag = gtag;
         var c = null; try { c = localStorage.getItem('ji-consent'); } catch (e) {}
+        // Consent Mode v2: everything denied until the visitor agrees in our banner
         gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: c === 'yes' ? 'granted' : 'denied', wait_for_update: 500 });
         gtag('js', new Date());
-        gtag('config', ga);
-        var j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(j);
+        if (gtm) { dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(g); }
+        if (ga) { gtag('config', ga); var j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga; document.head.appendChild(j); }
         document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[href^="/go/"]'); if (!a) return;
           var u = new URL(a.href, location.href), m = u.pathname.match(/^\/go\/([a-z0-9-]+)/);
-          gtag('event', 'affiliate_click', { provider: m ? m[1] : '', from: u.searchParams.get('f') || '', tariff: u.searchParams.get('t') || '', link: u.searchParams.get('s') ? 'zdroj' : 'cta', rec: a.getAttribute('data-rec') === '1' ? 1 : 0, partner: a.getAttribute('data-rec') ? 1 : 0, transport_type: 'beacon' });
+          var d = { provider: m ? m[1] : '', from: u.searchParams.get('f') || '', tariff: u.searchParams.get('t') || '', link: u.searchParams.get('s') ? 'zdroj' : 'cta', rec: a.getAttribute('data-rec') === '1' ? 1 : 0, partner: a.getAttribute('data-rec') ? 1 : 0 };
+          dataLayer.push(Object.assign({ event: 'affiliate_click' }, d)); // GTM trigger: custom event affiliate_click
+          if (ga) gtag('event', 'affiliate_click', Object.assign({ transport_type: 'beacon' }, d));
         }, true);
       </script>
     )}
@@ -132,12 +136,12 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© {new Date().getFullYear()} jakyinternet.cz · Některé odkazy jsou partnerské, partnerské tarify řadíme nahoru a označujeme je. <a href="/jak-srovnavame/#provize">Víc o tom</a>.</span>
+          <span>© {new Date().getFullYear()} jakyinternet.cz · Některé odkazy jsou partnerské, nejlepší nabídku každého partnera dáváme nahoru a označujeme ji. <a href="/jak-srovnavame/#provize">Víc o tom</a>.</span>
           <span>Měření rychlosti: ČTÚ NetTest (CC BY 4.0) · Obce: RÚIAN ČÚZK</span>
         </div>
       </div>
     </footer>
-    {ga && (
+    {(ga || gtm) && (
       <div class="consent panel" id="consent" role="dialog" aria-label="Souhlas s měřením návštěvnosti">
         <p>Návštěvnost měříme přes Google Analytics, a to jen když souhlasíte. Reklamní cookies nepoužíváme.</p>
         <button class="btn btn-sm btn-primary" data-consent="yes" type="button">Souhlasím</button>
@@ -190,6 +194,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
             try { localStorage.setItem('ji-consent', v); } catch {}
             const w = window as any;
             if (v === 'yes' && typeof w.gtag === 'function') w.gtag('consent', 'update', { analytics_storage: 'granted' });
+            if (v === 'no' && typeof w.gtag === 'function') w.gtag('consent', 'update', { analytics_storage: 'denied' });
             bar.classList.remove('show');
           }),
         );

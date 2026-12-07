@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Tariff } from '../lib/data';
 import TariffCard, { BrandTile, cost24, kc, mbps, type P } from './TariffCard';
-import { nowPrice, partnersFirst, pickRecommended, plural, sortTariffs, type Sort } from './logic';
+import { nowPrice, plural, topPerPartner, sortTariffs, type Sort } from './logic';
 
 export default function Results({ list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
   list: Tariff[]; providers: Record<string, P>; from: string; sort: Sort; onSort?: (s: Sort) => void; limit?: number; summary?: boolean; empty?: preact.ComponentChildren;
@@ -13,13 +13,11 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
 
   const byRule = useMemo(() => sortTariffs(list, sort), [list, sort]);
   // one partner tariff pinned on top and labelled; everything else keeps the chosen order
-  // partner tariffs first (labelled), the best one on top as "Doporučujeme"; the chosen order holds inside each group
-  const isPartner = (t: Tariff) => !!providers[t.provider]?.aff;
-  const rec = pickRecommended(byRule, providers);
-  const sorted = useMemo(() => {
-    const ps = partnersFirst(byRule, isPartner);
-    return rec ? [ps.find((t) => t.id === rec)!, ...ps.filter((t) => t.id !== rec)] : ps;
-  }, [byRule, rec]);
+  // on top: the best offer of each affiliate partner (labelled, the first one "Doporučujeme"); below it everything else in the chosen order
+  const top = useMemo(() => topPerPartner(byRule, providers), [byRule, providers]);
+  const pinned = new Set(top.map((t) => t.id));
+  const rec = top[0] && cost24(top[0]) != null ? top[0].id : '';
+  const sorted = useMemo(() => [...top, ...byRule.filter((t) => !pinned.has(t.id))], [byRule, top]);
   const priced = sorted.filter((t) => cost24(t) != null);
   const cheapest = priced.length ? priced.reduce((a, b) => (cost24(a)! <= cost24(b)! ? a : b)).id : '';
   const fast = priced.filter((t) => (t.down ?? 0) >= 500);
@@ -63,7 +61,7 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
       <div class={`cmp-list${rows ? ' as-rows' : ''}`}>
         {shown.map((t) => (
           <TariffCard t={t} p={providers[t.provider]} from={from} compare={picked.includes(t.id)} onCompare={togglePick}
-            partner={isPartner(t)} rec={t.id === rec}
+            partner={pinned.has(t.id)} rec={t.id === rec}
             featured={t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
         ))}
       </div>

@@ -47,14 +47,21 @@ export function sortTariffs(ts: Tariff[], sort: Sort): Tariff[] {
   return [...ts].sort(cmp[sort]);
 }
 
-/** Stable partition: affiliate partners first, the chosen order kept inside both groups. */
+/** Stable partition: affiliate partners first, the given order kept inside both groups. */
 export function partnersFirst<T>(xs: T[], isPartner: (x: T) => boolean): T[] {
   return [...xs.filter(isPartner), ...xs.filter((x) => !isPartner(x))];
 }
 
-/** The one recommended tariff: the first affiliate-partner tariff in the current (filtered, sorted) list, priced, not TV-only. */
-export function pickRecommended(sorted: Tariff[], providers: Record<string, { aff: string | null }>): string {
-  return sorted.find((t) => providers[t.provider]?.aff && t.tech !== 'iptv' && cost24(t) != null)?.id ?? '';
+/** Top offer of each affiliate partner in the current (filtered, sorted) list: the first priced tariff, else the first one.
+ *  Priced picks keep the chosen order, unpriced ones (price only per address) go last. */
+export function topPerPartner(sorted: Tariff[], providers: Record<string, { aff: string | null }>): Tariff[] {
+  const ts = sorted.filter((t) => providers[t.provider]?.aff && t.tech !== 'iptv');
+  const out: Tariff[] = [];
+  for (const id of new Set(ts.map((t) => t.provider))) {
+    const mine = ts.filter((t) => t.provider === id);
+    out.push(mine.find((t) => cost24(t) != null) ?? mine[0]);
+  }
+  return [...out.filter((t) => cost24(t) != null), ...out.filter((t) => cost24(t) == null)];
 }
 
 /** Location known to the client: from /data/obec.json or server props. p = [id, name, n, down, up]. */
