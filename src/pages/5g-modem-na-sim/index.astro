@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import Compare from '../../islands/Compare';
+import { tariffs, clientProviders, faqLd, crumbsLd, czDate, VERIFIED } from '../../lib/data';
+const ts = tariffs.filter((t) => t.tech === '5g');
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: '5G internet domů', url: '/5g-internet-domu/' }, { name: '5G modem na SIM' }];
+const faq: [string, string][] = [
+  ['Jaký je rozdíl mezi 5G modemem a 5G routerem?', 'V běžné řeči jde o totéž: krabička se slotem na SIM kartu, která z mobilního signálu udělá Wi-Fi a často i porty pro kabel. Přesněji je modem část, která mluví se sítí, a router rozdává internet doma. Domácí 5G zařízení umí obojí.'],
+  ['Můžu do 5G modemu dát libovolnou SIM?', 'Většinou ano, pokud modem není zamčený na jednoho operátora. Pozor ale na tarif: mobilní tarify mívají datový limit nebo omezení použití v routeru. Na doma potřebujete tarif „internet domů“ s neomezenými daty.'],
+  ['Je lepší modem od operátora, nebo vlastní?', 'Modem od operátora bývá v pronájmu za pár desítek korun měsíčně nebo za zvýhodněnou cenu a operátor ho podporuje. Vlastní modem dává volbu (Wi-Fi 6/7, externí anténa) a můžete ho vzít k jinému operátorovi.'],
+  ['Funguje 5G modem i bez 5G signálu?', 'Ano. Kde 5G není, přepne se na 4G/LTE. Rychlost pak bývá nižší, ale na běžné použití často stačí.'],
+  ['Jak zlepšit signál 5G modemu?', 'Dejte modem k oknu směrem k vysílači, co nejvýš a dál od kovových předmětů. Modemy s konektory pro externí anténu zvládnou i chatu ve špatném signálu.'],
+  ['LTE modem, nebo 5G modem?', 'LTE (4G) modem je levnější a na chatu nebo pro jednoho člověka často stačí. 5G modem zvládne stovky Mb/s a nižší odezvu, má smysl tam, kde je 5G signál dobrý.'],
+];
+---
+<Base title="5G modem na SIM: jak vybrat a tarify 5G internetu domů" description="5G modem nebo router na SIM kartu: jak vybrat, modem od operátora vs vlastní, LTE nebo 5G, tipy na signál. Srovnání tarifů 5G internetu domů s neomezenými daty." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="5G modem na SIM kartu" lead="Internet domů bez kabelu a technika: modem se SIM zapojíte do zásuvky a za pár minut máte Wi-Fi. Jak vybrat modem a tarif, aby to opravdu fungovalo." />
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Jak 5G modem funguje</h2>
+      <p>Do modemu vložíte SIM kartu s datovým tarifem. Modem se připojí k mobilní síti (5G, kde není, tak 4G/LTE) a doma rozdává internet přes Wi-Fi a obvykle i přes 1–2 síťové porty. Nepotřebujete telefonní linku ani kabel, proto je to oblíbené v nájmu, na chatě a na vesnici, kam nevede optika.</p>
+
+      <h2>Na co se při výběru dívat</h2>
+      <ul>
+        <li><b>Podpora 5G pásem v Česku.</b> Čeští operátoři používají pro 5G hlavně pásma n28 (700 MHz), n78 (3,5 GHz) a n1/n3. Levné modemy ze zahraničí je nemusí umět všechny.</li>
+        <li><b>Wi-Fi 6 nebo novější.</b> Jinak vám rychlé 5G zabrzdí Wi-Fi. <a href="/poradna/wifi-7-vs-wifi-6/">Wi-Fi 7, nebo Wi-Fi 6?</a></li>
+        <li><b>Konektory pro externí anténu</b> (TS-9 nebo SMA). Na chatě a ve slabém signálu rozhodují.</li>
+        <li><b>Síťový port 1 Gb/s a víc</b>, pokud chcete připojit počítač nebo mesh kabelem.</li>
+        <li><b>Zamčení na operátora.</b> Modem z akce operátora může fungovat jen s jeho SIM.</li>
+      </ul>
+
+      <h2>Modem od operátora, nebo vlastní?</h2>
+      <p>Operátoři k tarifům internetu domů nabízejí modem v pronájmu nebo za zvýhodněnou cenu. Výhoda: funguje hned a podporu řeší operátor. Vlastní modem dává volbu výkonu a antén a vezmete ho s sebou, když změníte operátora. U tarifů níže vždy vidíte, jaký modem k nim operátor dává a kolik stojí.</p>
+
+      <h2>Pozor na tarif</h2>
+      <p>Mobilní tarif do telefonu není internet domů. Obvykle má datový limit, nebo zakazuje použití v routeru. Na doma vybírejte tarif <a href="/5g-internet-domu/">5G internet domů</a> s neomezenými daty. Ten bývá vázaný na adresu, kde ho používáte. Na chatu se hodí tarif bez závazku. <a href="/internet-na-chatu/">Internet na chatu</a></p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Tarify 5G internetu domů</h2><p>Neomezená data a modem od operátora. Ceny ověřeny {czDate(VERIFIED)}.</p></div><a class="btn" href="/5g-internet-domu/">Vše o 5G internetu</a></div>
+      <Compare client:visible tariffs={ts} providers={clientProviders()} from="5g-modem" syncUrl={false} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky k 5G modemům</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['jaky-wifi-router-vybrat', 'internet-na-vesnici', 'wifi-7-vs-wifi-6']} /></div></section>
+</Base>

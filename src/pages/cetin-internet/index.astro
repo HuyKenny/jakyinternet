@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import Compare from '../../islands/Compare';
+import { tariffs, clientProviders, faqLd, crumbsLd, czDate, VERIFIED } from '../../lib/data';
+// Providers that sell DSL or fibre on the CETIN network, per cetin.cz/domacnosti/seznam-poskytovatelu (checked 8. 12. 2026)
+const onCetin = ['WIA', 'SferiaNET', 'ELDATA', 'QUADRUPLE', 'PE3NY NET', 'INTERCONNECT', 'T-Mobile', 'GITY', 'AVONET', 'TLAPNET', 'MAXICOM', 'Vodafone', 'VIRIDIUM', 'ÚVT Internet', 'FIXNET', 'O2', 'GIGANET', 'PODA', 'PLnet'];
+const ts = tariffs.filter((t) => t.tech === 'dsl');
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'CETIN internet' }];
+const faq: [string, string][] = [
+  ['Co je CETIN?', 'CETIN je firma, která vlastní a provozuje největší pevnou telekomunikační síť v Česku: telefonní (metalické) vedení a stále větší optickou síť. Domácnostem internet přímo neprodává. Na jeho síti ho prodávají poskytovatelé jako O2, T-Mobile, Vodafone nebo menší firmy.'],
+  ['Můžu si objednat internet přímo od CETINu?', 'Ne. CETIN je velkoobchodní síť. Smlouvu, cenu a podporu řešíte s poskytovatelem, kterého si vyberete. Technik, který přijde zapojit linku, ale často bývá od CETINu.'],
+  ['Jak zjistím, jakou rychlost mi CETIN dá?', 'Na webu CETINu je ověření dostupnosti podle adresy. Ukáže technologii (DSL, VDSL, optika) a maximální rychlost linky. Konkrétní tarif a cenu pak vybíráte u poskytovatele.'],
+  ['Kdo prodává internet na síti CETIN?', `Podle seznamu na webu CETINu například ${onCetin.slice(0, 8).join(', ')} a další. Seznam se mění, aktuální verzi má CETIN.`],
+  ['Co je bonding?', 'Bonding spojí dva páry telefonního vedení do jedné linky, takže DSL může být až dvakrát rychlejší (podle CETINu až 250 Mb/s). Potřebujete k tomu zařízení CETIN Terminátor a dostatek volných párů v domě.'],
+  ['Je lepší DSL přes CETIN, nebo 5G internet?', 'DSL má stabilnější odezvu a neomezená data, rychlost ale klesá se vzdáleností od ústředny. 5G internet domů může být rychlejší, ale kolísá podle signálu a vytížení. <a href="/opticky-internet-nebo-5g/">Optika, nebo 5G?</a>'],
+];
+---
+<Base title="CETIN internet: kdo prodává internet na síti CETIN" description="CETIN internet: co je síť CETIN, kdo na ní prodává internet (O2, T-Mobile, Vodafone, PODA, ÚVT a další), jak ověřit dostupnost a bonding. Srovnání DSL tarifů." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="CETIN internet" lead="Síť CETIN vede do většiny domů v Česku. Internet na ní ale neprodává CETIN, nýbrž desítky poskytovatelů. Tady je, jak to funguje a jak vybrat." />
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Co je CETIN a proč na tom záleží</h2>
+      <p>CETIN vznikl v roce 2015 oddělením sítě od O2. Vlastní telefonní vedení, po kterém jde <a href="/dsl-internet/">DSL internet</a>, a buduje optickou síť do domů a bytů. Je to <b>velkoobchodní síť</b>: pronajímá linky poskytovatelům, kteří vám pak prodávají tarify, routery a podporu.</p>
+      <p>Pro vás to znamená dvě věci. Za prvé, na stejné lince si můžete vybrat z mnoha poskytovatelů a porovnat cenu. Za druhé, maximální rychlost určuje linka CETINu, ne poskytovatel. Proto se vyplatí nejdřív <a href="https://www.cetin.cz/domacnosti/overit-dostupnost" rel="noopener" target="_blank">ověřit dostupnost na webu CETINu</a> a teprve pak vybírat tarif.</p>
+
+      <h2>Kdo prodává internet na síti CETIN</h2>
+      <p>Podle seznamu na webu CETINu (ověřeno {czDate('2026-12-08')}) nabízí internet na jeho síti tito poskytovatelé:</p>
+      <p>{onCetin.join(' · ')}</p>
+      <p>Velcí operátoři (<a href="/poskytovatele/o2/">O2</a>, <a href="/poskytovatele/tmobile/">T-Mobile</a>, <a href="/poskytovatele/vodafone/">Vodafone</a>) na CETINu prodávají hlavně DSL tam, kde nemají vlastní kabel nebo optiku. Regionální firmy jako <a href="/poskytovatele/poda/">PODA</a> nebo <a href="/poskytovatele/uvt/">ÚVT</a> ho využívají k doplnění vlastních sítí. Přes zprostředkovatele <a href="/poskytovatele/nejpripojeni/">NejPřipojení</a> si můžete DSL na CETINu objednat bez závazku.</p>
+
+      <h2>Technologie na síti CETIN</h2>
+      <ul>
+        <li><b>ADSL a VDSL</b> po telefonní lince: od jednotek po stovky Mb/s podle vzdálenosti od ústředny nebo rozvaděče.</li>
+        <li><b>Bonding</b>: dva páry vedení najednou, podle CETINu až 250 Mb/s.</li>
+        <li><b>Optika (FTTH)</b>: vlákno až do bytu, gigabitové rychlosti. CETIN ji staví v bytových i rodinných domech.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>DSL tarify ve srovnání</h2><p>Tarify po telefonní lince, většinou na síti CETIN. Ceny ověřeny {czDate(VERIFIED)}.</p></div></div>
+      <Compare client:visible tariffs={ts} providers={clientProviders()} from="cetin" syncUrl={false} limit={6} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky k síti CETIN</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['internet-na-vesnici', 'jakou-rychlost-internetu-potrebuji', 'jak-zmenit-poskytovatele-internetu']} /></div></section>
+</Base>

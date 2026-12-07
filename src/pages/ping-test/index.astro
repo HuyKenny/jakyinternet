@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import SpeedTest from '../../islands/SpeedTest';
+import { faqLd, crumbsLd } from '../../lib/data';
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Měření rychlosti', url: '/mereni-rychlosti-internetu/' }, { name: 'Ping test' }];
+const faq: [string, string][] = [
+  ['Co je ping?', 'Ping (odezva, latence) je doba, za kterou malý paket doputuje na server a zpět. Měří se v milisekundách. Čím nižší, tím rychleji připojení reaguje: ve hrách, při videohovorech i při otevírání webů.'],
+  ['Jaký ping je dobrý?', 'Pod 20 ms je výborný a hodí se i na kompetitivní hry. 20–40 ms je dobrý, 40–80 ms průměrný a nad 100 ms už zpoždění poznáte i při hovoru.'],
+  ['Co je jitter?', 'Jitter je kolísání odezvy mezi jednotlivými pakety. I s nízkým pingem může vysoký jitter (nad 20–30 ms) dělat trhané hovory a „teleportování“ ve hrách.'],
+  ['Jak snížit ping?', 'Připojte se kabelem místo Wi-Fi, zastavte stahování a zálohy na pozadí, restartujte router a ve hře vyberte nejbližší server. Výrazně nižší odezvu mívá optika a kabel než DSL, 5G nebo bezdrát.'],
+  ['Proč mám vysoký ping jen ve hře?', 'Herní servery bývají v zahraničí, takže k odezvě do Česka se připočítá cesta po Evropě. Ping v našem testu měří k nejbližšímu serveru Cloudflare, ve hře bude typicky o 10–40 ms vyšší.'],
+  ['Ovlivňuje ping rychlost stahování?', 'Přímo ne. Můžete mít gigabit a vysoký ping (třeba satelit) i pomalý tarif s nízkým pingem. Pro hraní a hovory je důležitější ping, pro stahování rychlost.'],
+];
+---
+<Base title="Ping test: změřte odezvu internetu zdarma" description="Ping test zdarma: změřte odezvu (latenci) a kolísání (jitter) svého internetu. Jaký ping je dobrý na hry a hovory a jak ho snížit. Bez registrace." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Ping test" lead="Změřte odezvu a kolísání připojení. Na hry, videohovory a vzdálenou práci je ping důležitější než rychlost stahování." />
+  <section class="section-tight">
+    <div class="wrap narrow">
+      <SpeedTest client:visible mode="ping" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap narrow prose">
+      <h2>Jaký ping stačí na co</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Ping</th><th>Hodnocení</th><th>Co to znamená v praxi</th></tr></thead>
+          <tbody>
+            <tr><td>do 20 ms</td><td>výborný</td><td>kompetitivní hry (CS2, Valorant, FIFA), cloudové hraní</td></tr>
+            <tr><td>20–40 ms</td><td>dobrý</td><td>běžné hraní, videohovory, vzdálená plocha</td></tr>
+            <tr><td>40–80 ms</td><td>průměrný</td><td>web a streamování v pohodě, ve rychlých hrách znát</td></tr>
+            <tr><td>80–150 ms</td><td>slabší</td><td>zpoždění při hovorech, hry s občasným lagem</td></tr>
+            <tr><td>nad 150 ms</td><td>vysoký</td><td>přetížená síť, satelit, slabý signál mobilu</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Co ovlivňuje ping</h2>
+      <ul>
+        <li><b>Technologie připojení.</b> Optika a kabelový internet mají typicky jednotky až nízké desítky ms. DSL, bezdrát a <a href="/5g-internet-domu/">5G internet</a> bývají vyšší a víc kolísají, hlavně večer.</li>
+        <li><b>Wi-Fi.</b> Bezdrátové spojení k routeru přidá pár ms a hlavně kolísání. Na hraní používejte kabel. <a href="/wifi-test/">Otestujte Wi-Fi</a></li>
+        <li><b>Vytížení linky.</b> Když někdo doma stahuje nebo zálohuje, ping vyskočí (tzv. bufferbloat). Pomůže router s funkcí QoS nebo SQM.</li>
+        <li><b>Vzdálenost serveru.</b> Server v Praze odpoví rychleji než server v Londýně. Ve hrách vybírejte evropské servery.</li>
+      </ul>
+
+      <h2>Jak ping snížit</h2>
+      <ol>
+        <li>Připojte počítač nebo konzoli kabelem.</li>
+        <li>Zastavte stahování, aktualizace a cloudové zálohy na ostatních zařízeních.</li>
+        <li>Restartujte router a zkontrolujte, jestli nepotřebuje aktualizaci.</li>
+        <li>Zapněte v routeru QoS nebo prioritu pro herní zařízení.</li>
+        <li>Pokud máte DSL, bezdrát nebo 5G a ping je trvale vysoký, zvažte <a href="/opticky-internet/">optický</a> nebo <a href="/kabelovy-internet/">kabelový internet</a>. Co je na vaší adrese, zjistíte v <a href="/dostupnost-internetu/">průvodci podle adresy</a>.</li>
+      </ol>
+      <p>Chcete změřit i rychlost stahování a odesílání? Použijte <a href="/mereni-rychlosti-internetu/">test rychlosti internetu</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky k ping testu</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap"><GuideLinks ids={['jakou-rychlost-internetu-potrebuji', 'jaky-wifi-router-vybrat', 'pomala-wifi-doma']} /></div>
+  </section>
+</Base>

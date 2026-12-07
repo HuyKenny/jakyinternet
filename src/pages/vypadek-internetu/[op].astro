@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { faqLd, crumbsLd, czDate, providerById, nationalStats, mbps } from '../../lib/data';
+import { OUTAGES, type Outage } from '../../lib/outages';
+export function getStaticPaths() {
+  return OUTAGES.map((o) => ({ params: { op: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Outage };
+const p = providerById[o.provider];
+const st = nationalStats()[o.provider];
+const others = OUTAGES.filter((x) => x.slug !== o.slug);
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Výpadek internetu', url: '/vypadek-internetu/' }, { name: o.name }];
+const faq: [string, string][] = [
+  [`Jak zjistím výpadek ${o.name}?`, o.page ? `Na stránce <a href="${o.page.url}" rel="noopener" target="_blank">${o.page.label}</a> a v aplikaci ${o.app}. ${o.extra[0]}` : `V aplikaci ${o.app}.`],
+  [`Jaké je číslo na poruchy ${o.name}?`, `${o.phone} (${o.phoneNote}).${o.abroad ? ` Ze zahraničí ${o.abroad}.` : ''}`],
+  [`Dostanu od ${o.name} peníze za výpadek?`, `Výpadek můžete reklamovat do 2 měsíců ode dne, kdy služba nefungovala (§ 64 zákona o elektronických komunikacích). ${o.name} ji musí vyřídit do 1 měsíce. Když nesouhlasíte, můžete se do 1 měsíce obrátit na ČTÚ.`],
+  [`Nejde mi internet od ${o.name}, ale výpadek nikde nehlásí. Co s tím?`, 'Restartujte router (30 s ze zásuvky), zkuste kabel a jiné zařízení. Když nic nepomůže, poruchu nahlaste: operátor ji pak řeší přímo pro vaši přípojku.'],
+];
+---
+<Base title={`Výpadek ${o.name}: nejde internet, kde ověřit a nahlásit`} description={`Výpadek internetu ${o.name}: kde ověřit poruchu, číslo ${o.phone}, aplikace ${o.app}, co udělat sami a jak výpadek reklamovat a dostat peníze zpět.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title={`Výpadek internetu ${o.name}`} lead={`Nejde vám internet od ${o.name}? Tady je oficiální stránka výpadků, poruchová linka a co zkusit, než zavoláte.`} />
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Kde ověřit a nahlásit výpadek {o.name}</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <tbody>
+            {o.page && <tr><th>Stránka poruch</th><td><a href={o.page.url} rel="noopener" target="_blank">{o.page.label}</a></td></tr>}
+            <tr><th>Poruchová linka</th><td><b>{o.phone}</b>, {o.phoneNote}</td></tr>
+            {o.abroad && <tr><th>Ze zahraničí</th><td>{o.abroad}</td></tr>}
+            <tr><th>Aplikace</th><td>{o.app}: {o.appNote}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>Ověřeno na webu {o.name} {czDate(o.checked)}. Kontakty se mohou změnit, aktuální najdete na stránkách operátora.</small></p>
+      {o.extra.map((e) => <p>{e}</p>)}
+      <p>Živý stav sítě {o.name} tu neukazujeme: nemáme přístup k datům operátora a nechceme vám ukazovat odhad.</p>
+
+      <h2>Než zavoláte: 4 rychlé kroky</h2>
+      <ol>
+        <li>Vytáhněte router {o.name} ze zásuvky na 30 sekund a počkejte 2–5 minut, než naběhne.</li>
+        <li>Zkontrolujte kabely: přívod ze zásuvky a napájení. Kontrolka internetu by neměla svítit červeně.</li>
+        <li>Zkuste internet kabelem a na jiném zařízení. Jde-li kabelem a ne přes Wi-Fi, problém je doma: <a href="/wifi-test/">Wi-Fi test</a>.</li>
+        <li>Když internet jde, ale pomalu, změřte to: <a href="/mereni-rychlosti-internetu/">test rychlosti</a> a <a href="/ping-test/">ping test</a>.</li>
+      </ol>
+
+      <h2>Reklamace výpadku {o.name}</h2>
+      <p>Za dobu, kdy internet nefungoval, můžete chtít vrácení poměrné části ceny. Reklamaci podejte do 2 měsíců od výpadku a uveďte, kdy internet nešel a číslo hlášení poruchy. {o.name} ji musí vyřídit do 1 měsíce. Když nesouhlasíte s vyřízením, máte 1 měsíc na námitku u ČTÚ. <a href="/vypadek-internetu/#reklamace">Podrobný postup reklamace</a></p>
+
+      {st && <>
+        <h2>Jak rychlý je internet {o.name} podle měření</h2>
+        <p>V otevřených datech ČTÚ NetTest má {o.name} medián stahování {mbps(Math.round(st.down))} z {st.n.toLocaleString('cs-CZ')} měření v {st.obce.toLocaleString('cs-CZ')} obcích. Když se vám výpadky opakují, podívejte se, kdo další je ve vaší obci: <a href="/dostupnost-internetu/">dostupnost internetu na adrese</a>.</p>
+      </>}
+      <p><a href={`/poskytovatele/${p.id}/`}>Tarify a ceny {p.name}</a> · {others.map((x, i) => <>{i > 0 && ' · '}<a href={`/vypadek-internetu/${x.slug}/`}>Výpadek {x.name}</a></>)}</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <h2>Časté otázky k výpadkům {o.name}</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

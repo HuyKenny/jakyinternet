@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { faqLd, crumbsLd, czDate } from '../../lib/data';
+import { OUTAGES } from '../../lib/outages';
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Výpadek internetu' }];
+const faq: [string, string][] = [
+  ['Jak zjistím, jestli je výpadek u operátora, nebo u mě?', 'Zkuste internet na jiném zařízení a kabelem přímo v routeru. Když nejde nikde, podívejte se na stránku výpadků svého operátora nebo do jeho aplikace. Když jde kabelem a nejde Wi-Fi, problém je u vás doma (router, signál, zařízení).'],
+  ['Mám nárok na slevu za výpadek internetu?', 'Za nefunkční službu můžete podat reklamaci. Podle § 64 zákona o elektronických komunikacích ji musíte uplatnit bez zbytečného odkladu, nejpozději do 2 měsíců ode dne vadného poskytnutí služby. Pokud jí operátor vyhoví, vrátí vám poměrnou část ceny.'],
+  ['Jak dlouho má operátor na vyřízení reklamace?', 'Poskytovatel internetu musí reklamaci vyřídit do 1 měsíce od jejího doručení (§ 64 odst. 10 zákona č. 127/2005 Sb.).'],
+  ['Co když operátor reklamaci zamítne?', 'Do 1 měsíce od doručení vyřízení (nebo od marného uplynutí lhůty) můžete podat námitku k Českému telekomunikačnímu úřadu (§ 129 odst. 3). Postup popisuje ČTÚ na stránce Reklamace služeb e-komunikací.'],
+  ['Internet jde, ale je pomalý. Je to výpadek?', 'Není, ale i velkou trvalou nebo opakovanou odchylku od rychlosti ve smlouvě můžete reklamovat. Rychlost měřte kabelem, opakovaně a v různou dobu. ČTÚ doporučuje svůj nástroj NetTest. Rychle si ji ověříte i v našem <a href="/mereni-rychlosti-internetu/">testu rychlosti</a>.'],
+  ['Proč na téhle stránce nevidím živý stav sítě?', 'Nemáme přístup k interním datům operátorů a nechceme vám ukazovat odhad. Spolehlivý stav najdete na stránkách výpadků a v aplikacích operátorů, odkazy jsou výše.'],
+];
+---
+<Base title="Výpadek internetu: co dělat a kde ho nahlásit" description="Nejde internet? Postup krok za krokem, kde ověřit výpadek u O2, Vodafonu, T-Mobile a PODA, poruchové linky a jak reklamovat výpadek a získat peníze zpět." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Výpadek internetu: co dělat" lead="Než zavoláte na linku, dvě minuty kontroly často ukážou, kde je problém. Pak vám poradíme, kde výpadek nahlásit a jak dostat peníze zpět." />
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Postup krok za krokem</h2>
+      <ol>
+        <li><b>Zkuste jiné zařízení.</b> Jde internet v mobilu přes Wi-Fi, ale ne v počítači? Problém je v počítači, ne v připojení.</li>
+        <li><b>Podívejte se na router.</b> Svítí kontrolka internetu (WAN, DSL, Internet) červeně nebo vůbec? Zkontrolujte, jestli je zapojený kabel ze zásuvky a napájení.</li>
+        <li><b>Restartujte router.</b> Vytáhněte ho ze zásuvky na 30 sekund. Naběhnutí trvá 2–5 minut, u DSL i déle. Neresetujte ho tlačítkem Reset, smazali byste nastavení.</li>
+        <li><b>Zkuste kabel.</b> Když jde internet kabelem a ne přes Wi-Fi, porucha není u operátora. Poradí <a href="/poradna/pomala-wifi-doma/">pomalá Wi-Fi doma</a> a <a href="/wifi-test/">Wi-Fi test</a>.</li>
+        <li><b>Ověřte výpadek u operátora.</b> Stránka výpadků nebo aplikace operátora ukáže plánované odstávky i poruchy v oblasti. Odkazy máte níže.</li>
+        <li><b>Nahlaste poruchu.</b> Nejrychleji přes aplikaci nebo poruchovou linku. Zapište si datum, čas a číslo hlášení, budete je potřebovat k reklamaci.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Výpadek u operátora</h2><p>Oficiální stránky, linky a aplikace. Ověřeno na webech operátorů {czDate('2026-12-08')}.</p></div></div>
+      <div class="grid grid-4">
+        {OUTAGES.map((o) => (
+          <a class="card card-link tile" href={`/vypadek-internetu/${o.slug}/`}>
+            <h3>Výpadek {o.name}</h3>
+            <p>Porucha: <b>{o.phone}</b><br />Aplikace {o.app}</p>
+            <span class="more">Co dělat při výpadku {o.name} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2 id="reklamace">Reklamace výpadku a peníze zpět</h2>
+      <p>Když internet nefunguje vinou operátora, platíte za službu, kterou nedostáváte. Zákon o elektronických komunikacích (č. 127/2005 Sb.) vám dává tato práva:</p>
+      <ul>
+        <li><b>Lhůta 2 měsíce.</b> Reklamaci vadně poskytnuté služby podejte bez zbytečného odkladu, nejpozději do 2 měsíců ode dne výpadku. Jinak právo zaniká (§ 64 odst. 9).</li>
+        <li><b>Vyřízení do 1 měsíce.</b> Operátor musí reklamaci vyřídit do 1 měsíce od doručení (§ 64 odst. 10).</li>
+        <li><b>Námitka u ČTÚ.</b> Nesouhlasíte s vyřízením? Do 1 měsíce můžete podat námitku k Českému telekomunikačnímu úřadu (§ 129 odst. 3). Návod má ČTÚ na stránce <a href="https://ctu.gov.cz/reklamace-sluzeb-e-komunikaci" rel="noopener" target="_blank">Reklamace služeb e-komunikací</a>.</li>
+      </ul>
+      <p>Do reklamace napište, od kdy do kdy internet nešel, číslo hlášení poruchy a co požadujete (obvykle vrácení poměrné části měsíční ceny). Opakované výpadky dokládejte záznamy nebo screenshoty z aplikace operátora.</p>
+      <h2>Když internet padá pořád</h2>
+      <p>Opakované výpadky nebo trvale nižší rychlost jsou důvod zvážit jiného poskytovatele. V obci často máte na výběr víc sítí: <a href="/dostupnost-internetu/">zjistěte, co funguje na vaší adrese</a>, nebo si přečtěte, <a href="/poradna/jak-zmenit-poskytovatele-internetu/">jak změnit poskytovatele internetu</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky k výpadkům internetu</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

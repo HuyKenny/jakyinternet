@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import SpeedTest from '../../islands/SpeedTest';
+import { coverage, mbps, faqLd, crumbsLd } from '../../lib/data';
+const all = Object.values(coverage.obce);
+const tot = all.reduce((t, c) => t + c.n, 0);
+let run = 0, median = 0;
+for (const c of [...all].sort((a, b) => a.down - b.down)) { run += c.n; if (run >= tot / 2) { median = c.down; break; } }
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Měření rychlosti', url: '/mereni-rychlosti-internetu/' }, { name: 'Wi-Fi test' }];
+const faq: [string, string][] = [
+  ['Jak otestovat rychlost Wi-Fi?', 'Připojte telefon nebo notebook k Wi-Fi, postavte se do místnosti, kde internet používáte, a spusťte test. Pak ho zopakujte kousek od routeru a nakonec kabelem. Z rozdílu poznáte, jestli brzdí Wi-Fi, nebo samotné připojení.'],
+  ['Jaká rychlost Wi-Fi je dobrá?', 'Na streamování v HD stačí kolem 10 Mb/s na jedno zařízení, na 4K asi 25 Mb/s. Když máte doma tarif 250 Mb/s a přes Wi-Fi v obýváku naměříte pod 100 Mb/s, je co zlepšovat.'],
+  ['Proč je Wi-Fi pomalejší než kabel?', 'Signál slábne se vzdáleností a přes zdi, sdílí se mezi všechna zařízení a ruší ho sítě sousedů. Starší zařízení navíc neumí rychlejší standardy Wi-Fi 5, 6 nebo 7.'],
+  ['Je lepší 2,4 GHz, nebo 5 GHz?', 'Pásmo 5 GHz je výrazně rychlejší a méně rušené, ale hůř prochází zdmi. 2,4 GHz dosáhne dál, je ale pomalé a přeplněné. Nejlepší je router, který obě pásma spojí pod jeden název sítě a zařízení přepíná samo.'],
+  ['Co dělat, když je Wi-Fi pomalá?', 'Přesuňte router výš a doprostřed bytu, ne do skříně. Restartujte ho, přepněte zařízení na 5 GHz a v nastavení routeru zvolte méně obsazený kanál. Ve větším bytě nebo domě pomůže mesh systém. <a href="/poradna/zesilovac-wifi-signalu/">Zesilovač, nebo mesh?</a>'],
+  ['Měří test rychlost Wi-Fi, nebo internetu?', 'Obojí najednou: výsledek je rychlost od vašeho zařízení přes Wi-Fi a router až na server na internetu. Proto se vyplatí měřit i kabelem a výsledky porovnat.'],
+];
+---
+<Base title="Wi-Fi test: změřte rychlost Wi-Fi zdarma" description={`Wi-Fi speed test zdarma a bez registrace. Změřte rychlost Wi-Fi, odezvu a kolísání, porovnejte s kabelem a s mediánem Česka (${mbps(median)}). Tipy, jak Wi-Fi zrychlit.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Wi-Fi test rychlosti" lead="Zjistěte, kolik z vašeho internetu dojde přes Wi-Fi až do telefonu nebo notebooku. Test změří stahování, odesílání, odezvu i kolísání." />
+  <section class="section-tight">
+    <div class="wrap narrow">
+      <SpeedTest client:visible median={median} mode="wifi" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap narrow prose">
+      <h2>Jak Wi-Fi test udělat správně</h2>
+      <ol>
+        <li><b>Změřte místo, kde internet opravdu používáte.</b> Obývák, pracovna, dětský pokoj. Rychlost u routeru je jen horní hranice.</li>
+        <li><b>Zopakujte test vedle routeru.</b> Když je tam rychlost výrazně vyšší, brzdí vás vzdálenost a zdi.</li>
+        <li><b>Nakonec změřte kabelem.</b> Kabel ukáže, co doopravdy přichází od poskytovatele. Je-li pomalý i kabel, problém je v tarifu nebo u poskytovatele, ne ve Wi-Fi.</li>
+        <li><b>Během testu nic nestahujte.</b> Zastavte zálohy, aktualizace a streamování na ostatních zařízeních.</li>
+      </ol>
+
+      <h2>Co výsledek znamená</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Naměřeno přes Wi-Fi</th><th>Na co stačí</th></tr></thead>
+          <tbody>
+            <tr><td>do 10 Mb/s</td><td>web, e-mail, hudba; video se může sekat</td></tr>
+            <tr><td>10–50 Mb/s</td><td>HD video a videohovory pro 1–2 lidi</td></tr>
+            <tr><td>50–150 Mb/s</td><td>4K video, home office, víc lidí najednou</td></tr>
+            <tr><td>150–500 Mb/s</td><td>velká domácnost, hry, rychlé stahování</td></tr>
+            <tr><td>nad 500 Mb/s</td><td>Wi-Fi 6/7 blízko routeru, gigabitový tarif</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Medián pevného připojení v Česku je podle {tot.toLocaleString('cs-CZ')} měření ČTÚ NetTest {mbps(median)}. Zahrnuje i měření přes Wi-Fi, proto bývá nižší než rychlost tarifů.</p>
+
+      <h2>Proč je Wi-Fi pomalá a jak ji zrychlit</h2>
+      <ul>
+        <li><b>Router na špatném místě.</b> Skříň, chodba nebo podlaha signál dusí. Dejte router výš a co nejblíž středu bytu.</li>
+        <li><b>Pásmo 2,4 GHz.</b> Je pomalé a ruší ho sousedé, mikrovlnka i Bluetooth. Přepněte zařízení na 5 GHz, nové routery umí i 6 GHz.</li>
+        <li><b>Přeplněný kanál.</b> V paneláku vidíte desítky sítí. V nastavení routeru zkuste automatický výběr kanálu nebo méně obsazený kanál.</li>
+        <li><b>Starý router.</b> Router s Wi-Fi 4 (802.11n) zvládne reálně kolem 100 Mb/s. S tarifem 500 Mb/s a víc potřebujete aspoň Wi-Fi 6. <a href="/poradna/jaky-wifi-router-vybrat/">Jak vybrat router</a></li>
+        <li><b>Velký byt nebo dům.</b> Jeden router nepokryje patro i zahradu. Pomůže mesh systém nebo druhý access point na kabelu. <a href="/poradna/zesilovac-wifi-signalu/">Zesilovač, nebo mesh</a></li>
+      </ul>
+      <p>Když vám i kabel ukazuje výrazně méně, než máte ve smlouvě, podívejte se, <a href="/dostupnost-internetu/">jaký rychlejší internet funguje na vaší adrese</a>, nebo si změřte i <a href="/ping-test/">odezvu (ping)</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky k Wi-Fi testu</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap"><GuideLinks ids={['zesilovac-wifi-signalu', 'jaky-wifi-router-vybrat', 'pomala-wifi-doma']} /></div>
+  </section>
+</Base>

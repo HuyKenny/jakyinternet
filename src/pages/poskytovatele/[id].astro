@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Compare from '../../islands/Compare';
 import { BrandTile } from '../../islands/TariffCard';
 import PageHead from '../../components/PageHead.astro';
-import { providers, tariffs, coverage, obce, obcePages, clientProviders, TECH, mbps, kc, nationalStats, crumbsLd, type Provider } from '../../lib/data';
+import GuideLinks from '../../components/GuideLinks.astro';
+import { OUTAGES } from '../../lib/outages';
+import { providers, tariffs, coverage, obce, obcePages, clientProviders, TECH, mbps, kc, nationalStats, crumbsLd, clip, tariffLabel, type Provider } from '../../lib/data';
 
 export function getStaticPaths() {
   return providers.map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -20,9 +22,17 @@ const towns = Object.entries(coverage.obce)
 const total = Object.values(coverage.obce).filter((c) => c.p.some((x) => x.id === p.id)).length;
 const nat = nationalStats()[p.id];
 const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+const outage = OUTAGES.find((x) => x.provider === p.id);
+const allNat = nationalStats();
+const ranked = Object.entries(allNat).filter(([id, v]) => providers.some((x) => x.id === id) && v.n >= 500).sort((a, b) => b[1].down - a[1].down);
+const rank = ranked.findIndex(([id]) => id === p.id) + 1;
+const internet = ts.filter((t) => t.tech !== 'iptv');
+const speeds = internet.map((t) => t.down).filter((v): v is number => !!v);
+const priced = internet.filter((t) => (t.promo?.price ?? t.price) != null);
+const cheapest = priced.sort((a, b) => (a.promo?.price ?? a.price!) - (b.promo?.price ?? b.price!))[0];
 const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/srovnani-poskytovatelu/' }, { name: p.name }];
 ---
-<Base title={`${p.name}: tarify internetu, ceny a pokrytí`} description={`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`.slice(0, 300)} jsonld={crumbsLd(crumbs)}>
+<Base title={`${p.name} internet na doma: tarify, ceny, rychlost`} description={clip(`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`)} jsonld={crumbsLd(crumbs)}>
   <PageHead crumbs={crumbs} title={`Internet ${p.name}`}>
     <div class="row" style="gap:18px;flex-wrap:nowrap;align-items:flex-start">
       <BrandTile p={cp[p.id]} size="brand-lg" />
@@ -59,4 +69,22 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/sr
       </div>
     </section>
   )}
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Internet {p.name} na doma: co vědět</h2>
+      <p>{p.name} u nás nabízí {p.techs.filter((t) => t !== 'iptv').map((t) => TECH[t].label.toLowerCase()).join(', ')}{p.techs.includes('iptv') ? ' a internetovou televizi' : ''}. Ve srovnání máme {internet.length} {internet.length === 1 ? 'tarif' : internet.length < 5 ? 'tarify' : 'tarifů'} internetu{speeds.length ? <> s rychlostí od {mbps(Math.min(...speeds))} do {mbps(Math.max(...speeds))}</> : ''}.{cheapest && <> Nejlevnější je {tariffLabel(cheapest)} za {kc(cheapest.promo?.price ?? cheapest.price!)} měsíčně{cheapest.promo ? ' v akci' : ''}.</>} Ceny ověřujeme v oficiálním ceníku a u každého tarifu ukazujeme i cenu za 24 měsíců.</p>
+      {nat && <>
+        <h3>Naměřená rychlost {p.name}</h3>
+        <p>Podle otevřených dat ČTÚ NetTest za posledních 12 měsíců je medián stahování v síti {p.name} {mbps(nat.down)} a odesílání {mbps(nat.up)} ({nat.n.toLocaleString('cs-CZ')} měření v {nat.obce.toLocaleString('cs-CZ')} obcích).{rank > 0 && <> Mezi poskytovateli, které sledujeme, je to {rank}. nejvyšší medián z {ranked.length}.</>} Medián je ovlivněný technologií: v síti, kde převažuje DSL nebo mobilní připojení, vychází nižší než u optiky. Svou rychlost si ověříte v <a href="/mereni-rychlosti-internetu/">testu rychlosti internetu</a>.</p>
+      </>}
+      <h3>Dostupnost na vaší adrese</h3>
+      <p>Jestli {p.name} vede do vašeho domu, ukáže až ověření adresy u poskytovatele. Rychlejší orientaci dává naše stránka <a href="/dostupnost-internetu/">dostupnost internetu</a>: podle adresy ukáže, které sítě lidé v okolí skutečně používají a jakou rychlost naměřili.</p>
+      {outage && <>
+        <h3>Výpadky a poruchy {p.name}</h3>
+        <p>Poruchy hlásíte na lince {outage.phone} nebo v aplikaci {outage.app}. Kde ověřit výpadek a jak ho reklamovat, popisujeme na stránce <a href={`/vypadek-internetu/${outage.slug}/`}>výpadek {p.name}</a>.</p>
+      </>}
+      <p>Porovnejte {p.name} s ostatními: <a href="/srovnani-poskytovatelu/">srovnání poskytovatelů</a> · <a href="/srovnani/">všechny tarify</a> · <a href="/nejlevnejsi-internet/">nejlevnější internet</a></p>
+    </div>
+  </section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['jak-zmenit-poskytovatele-internetu', 'akcni-cena-internetu', 'jaky-wifi-router-vybrat']} /></div></section>
 </Base>

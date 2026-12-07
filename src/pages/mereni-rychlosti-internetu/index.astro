@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
 import SpeedTest from '../../islands/SpeedTest';
 import SpeedMap from '../../components/SpeedMap.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
 import { coverage, nationalStats, krajStats, providerById, monthName, mbps, faqLd, crumbsLd } from '../../lib/data';
 const nat = Object.entries(nationalStats()).filter(([, s]) => s.n >= 300).sort((a, b) => b[1].down - a[1].down);
 const kraje = krajStats();
@@ -21,11 +22,13 @@ const faq: [string, string][] = [
   ['Jaká je průměrná rychlost internetu v Česku?', `Medián rychlosti stahování pevného připojení je podle ${tot.toLocaleString('cs-CZ')} měření ČTÚ NetTest (${period}) <b>${mbps(median)}</b>. Nejrychlejší kraj je ${kraje[0].kraj} (${mbps(kraje[0].down)}), nejpomalejší ${kraje[kraje.length - 1].kraj} (${mbps(kraje[kraje.length - 1].down)}).`],
   ['Proč mi test ukazuje méně, než mám ve smlouvě?', 'Nejčastěji kvůli Wi-Fi: zdi, vzdálenost od routeru, starý router nebo zařízení. Změřte rychlost kabelem. Pokud je pomalá i tak, zkontrolujte běžně dostupnou rychlost ve smlouvě. <a href="/poradna/pomala-wifi-doma/">Proč jde Wi-Fi pomalu</a>'],
   ['Kolik Mb/s je dobrá rychlost?', 'Pro 1–2 lidi stačí 50–100 Mb/s, rodina s home office ocení 250 Mb/s a víc. Na hraní je důležitější ping pod 20 ms než samotná rychlost.'],
+  ['Je lepší měřit kabelem, nebo přes Wi-Fi?', 'Kabelem zjistíte, co skutečně přichází od poskytovatele. Přes Wi-Fi změříte, kolik z toho dojde do vašeho zařízení. Pro reklamaci se měří kabelem, pro kontrolu domácí sítě použijte <a href="/wifi-test/">Wi-Fi test</a>.'],
+  ['Kolik je 1 Gb/s v Mb/s?', '1 Gb/s je 1 000 Mb/s. Pozor na rozdíl mezi megabity (Mb/s), ve kterých se uvádí rychlost internetu, a megabajty (MB/s), které ukazuje stahování v prohlížeči: 100 Mb/s je zhruba 12,5 MB/s.'],
   ['Jak reklamovat pomalý internet?', 'Změřte rychlost certifikovaným nástrojem <a href="https://nettest.ctu.gov.cz/" rel="noopener" target="_blank">ČTÚ NetTest</a> podle jeho postupu (víc měření v různých dnech, kabelem). Když je výsledek opakovaně pod běžně dostupnou rychlostí ze smlouvy, máte nárok na reklamaci.'],
 ];
 ---
-<Base title="Měření rychlosti internetu: test rychlosti zdarma" description={`Měření rychlosti internetu zdarma, bez registrace a reklam: stahování, odesílání, ping a jitter. Porovnejte výsledek s mediánem Česka (${mbps(median)}) a se sítěmi poskytovatelů.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
-  <PageHead crumbs={crumbs} title="Měření rychlosti internetu" lead="Kolik vám internet doopravdy dává? Test změří stahování, odesílání, odezvu i kolísání. Pro přesný výsledek se připojte kabelem a zavřete ostatní aplikace." />
+<Base title="Rychlost internetu: test a měření zdarma (speed test)" description={`Test rychlosti internetu zdarma: změřte stahování, odesílání, ping a jitter. Porovnejte výsledek s mediánem Česka (${mbps(median)}) a se sítěmi poskytovatelů.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Test rychlosti internetu" lead="Kolik vám internet doopravdy dává? Test změří stahování, odesílání, odezvu i kolísání. Pro přesný výsledek se připojte kabelem a zavřete ostatní aplikace." />
   <section class="section-tight">
     <div class="wrap" style="max-width:860px">
       <SpeedTest client:visible median={median} />
@@ -78,8 +81,44 @@ const faq: [string, string][] = [
         <li><b>Ping</b> je odezva. Pod 20 ms je výborná pro hry, nad 60 ms už je znát.</li>
         <li><b>Jitter</b> ukazuje, jak odezva kolísá. Vysoký jitter dělá trhané hovory.</li>
       </ul>
+      <h2>Kolik rychlosti potřebujete</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Domácnost</th><th>Doporučená rychlost stahování</th></tr></thead>
+          <tbody>
+            <tr><td>1 člověk, web, sociální sítě, HD video</td><td>30–50 Mb/s</td></tr>
+            <tr><td>2–3 lidé, 4K video, videohovory</td><td>100 Mb/s</td></tr>
+            <tr><td>rodina, home office, víc obrazovek najednou</td><td>250 Mb/s</td></tr>
+            <tr><td>hráči, velké soubory, zálohy do cloudu</td><td>500 Mb/s a víc, nízký ping</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Podrobně v článku <a href="/poradna/jakou-rychlost-internetu-potrebuji/">Jakou rychlost internetu potřebuji</a>. Hráči si můžou zvlášť změřit <a href="/ping-test/">ping</a>.</p>
+
+      <h2>Proč je rychlost nižší, než máte ve smlouvě</h2>
+      <p>Poskytovatel ve smlouvě uvádí několik rychlostí: <b>maximální</b> (jen v ideálních podmínkách), <b>inzerovanou</b>, <b>běžně dostupnou</b> (měli byste ji mít aspoň 95 % času) a <b>minimální</b>. Pro posouzení platí hlavně běžně dostupná rychlost. Naměříte-li méně, nejčastěji za to může:</p>
+      <ul>
+        <li><b>Wi-Fi</b>: vzdálenost a zdi, pásmo 2,4 GHz, starý router. Ověřte to <a href="/wifi-test/">Wi-Fi testem</a> a pak kabelem.</li>
+        <li><b>Zařízení</b>: starší notebook nebo telefon nezvládne gigabit, síťová karta 100 Mb/s ořízne každý rychlejší tarif.</li>
+        <li><b>Večerní špička</b>: u DSL, bezdrátu a 5G se linka sdílí a rychlost kolísá. Měřte v různou denní dobu.</li>
+        <li><b>Technologie na adrese</b>: DSL zpomaluje se vzdáleností od ústředny. Na stejné adrese může být dostupná <a href="/opticky-internet/">optika</a> nebo <a href="/kabelovy-internet/">kabel</a>, zjistíte to <a href="/dostupnost-internetu/">podle adresy</a>.</li>
+      </ul>
+
+      <h2>Rychlost internetu podle poskytovatele</h2>
+      <p>Mediány naměřeného stahování v celé ČR podle ČTÚ NetTest ({period}). Detail najdete na profilech: {nat.slice(0, 6).map(([id, st], i) => <>{i > 0 && ', '}<a href={`/poskytovatele/${id}/`}>{providerById[id].name}</a> {mbps(st.down)}</>)}.</p>
+
       <h2>Časté otázky</h2>
     </div>
     <div class="wrap narrow" style="margin-top:18px"><Faq items={faq} /></div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid grid-3" style="margin-bottom:36px">
+        <a class="card card-link tile" href="/wifi-test/"><h3>Wi-Fi test</h3><p>Kolik internetu dojde přes Wi-Fi do vašeho zařízení a jak to zlepšit.</p><span class="more">Otestovat Wi-Fi →</span></a>
+        <a class="card card-link tile" href="/ping-test/"><h3>Ping test</h3><p>Odezva a kolísání pro hraní, hovory a práci na dálku.</p><span class="more">Změřit ping →</span></a>
+        <a class="card card-link tile" href="/vypadek-internetu/"><h3>Nejde internet?</h3><p>Postup při výpadku a kontakty na poruchy poskytovatelů.</p><span class="more">Co dělat →</span></a>
+      </div>
+      <GuideLinks ids={['jakou-rychlost-internetu-potrebuji', 'pomala-wifi-doma', 'zesilovac-wifi-signalu']} />
+    </div>
   </section>
 </Base>
