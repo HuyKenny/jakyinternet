@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
 import SpeedTest from '../../islands/SpeedTest';
+import SpeedMap from '../../components/SpeedMap.astro';
 import { coverage, nationalStats, krajStats, providerById, monthName, mbps, faqLd, crumbsLd } from '../../lib/data';
 const nat = Object.entries(nationalStats()).filter(([, s]) => s.n >= 300).sort((a, b) => b[1].down - a[1].down);
 const kraje = krajStats();
@@ -63,6 +64,12 @@ const faq: [string, string][] = [
     </div>
   </section>
   <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Mapa</span><h2>Jak rychlý internet mají v obcích</h2><p>Každá tečka je jedna obec, barva ukazuje medián naměřeného stahování.</p></div></div>
+      <SpeedMap />
+    </div>
+  </section>
+  <section class="section alt">
     <div class="wrap narrow prose">
       <h2>Jak výsledek číst</h2>
       <ul>

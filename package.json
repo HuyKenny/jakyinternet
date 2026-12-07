@@ -15,6 +15,7 @@
     "@cloudflare/speedtest": "^1.17.0",
     "@fontsource-variable/bricolage-grotesque": "^5.2.0",
     "@fontsource-variable/figtree": "^5.2.0",
+    "@fontsource/caveat": "^5.3.1",
     "astro": "^7.4.13",
     "preact": "^10.27.0"
   },

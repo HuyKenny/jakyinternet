@@ -1,0 +1,14 @@
+---
+import { providers, clientProviders } from '../lib/data';
+const cp = clientProviders();
+const list = providers.filter((p) => cp[p.id].logo);
+---
+<div class="marquee" aria-label="Poskytovatelé ve srovnání">
+  <div class="marquee-track">
+    {[0, 1].map((k) => (
+      <div class="marquee-set" aria-hidden={k === 1 ? 'true' : undefined}>
+        {list.map((p) => <a href={`/poskytovatele/${p.id}/`} tabindex={k === 1 ? -1 : undefined}><img src={cp[p.id].logo} alt={k === 1 ? '' : p.name} width="40" height="40" loading="lazy" /><span>{p.name}</span></a>)}
+      </div>
+    ))}
+  </div>
+</div>

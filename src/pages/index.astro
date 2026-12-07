@@ -4,9 +4,19 @@ import Finder from '../islands/Finder';
 import TechIcon from '../components/TechIcon.astro';
 import ProviderGrid from '../components/ProviderGrid.astro';
 import Faq from '../components/Faq.astro';
-import { tariffs, internetTariffs, providers, coverage, obcePages, TECH, clientProviders, regional, VERIFIED, czDate, faqLd } from '../lib/data';
+import HeroArt from '../components/HeroArt.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+import SpeedMap from '../components/SpeedMap.astro';
+import { tariffs, internetTariffs, providers, coverage, obcePages, TECH, clientProviders, regional, VERIFIED, czDate, faqLd, nationalStats, monthlyNow } from '../lib/data';
 
 const cp = clientProviders();
+// hero numbers come from the data, not made up
+const ns = Object.values(nationalStats()).sort((a, b) => a.down - b.down);
+const nTot = ns.reduce((t, v) => t + v.n, 0);
+let run = 0, medDown = 0;
+for (const v of ns) { run += v.n; if (run >= nTot / 2) { medDown = v.down; break; } }
+const cheapest = Math.min(...internetTariffs.map(monthlyNow).filter((x): x is number => x != null));
+const scribble = '<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8c40-5 90-7 130-4 20 1 40 2 64-1" /></svg>';
 const top = obcePages.slice(0, 24);
 const faq: [string, string][] = [
   ['Musím někde zadat e-mail nebo telefon?', 'Ne. Adresa, tarify i porovnání jsou otevřené a nikdo vám nebude volat. Kontakt dáváte až poskytovateli, pokud se rozhodnete objednat.'],
@@ -26,29 +36,34 @@ const uses = [
 <Base title="Srovnání internetu na doma podle adresy | Jaký internet" description={`Najděte internet na doma podle adresy. ${internetTariffs.length} tarifů od O2, T-Mobile, Vodafone, PODA a dalších, skutečná cena po akci a naměřené rychlosti ve vašem okolí. Bez zadávání e-mailu a telefonu.`} jsonld={jsonld}>
   <section class="hero">
     <div class="wrap">
-      <div style="max-width:760px;margin-bottom:28px">
-        <span class="eyebrow">Srovnání internetu na doma</span>
-        <h1>Najděte svůj internet. <em>Podle adresy, bez telefonátu.</em></h1>
-        <p class="lead">Zadejte adresu, vyberte poskytovatele, rychlost a typ připojení. Uvidíte, co u vás opravdu funguje a kolik zaplatíte i po skončení akce.</p>
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">Srovnání internetu na doma</span>
+          <h1>Najděte <span class="scribble">svůj internet<Fragment set:html={scribble} /></span>. <em>Podle adresy, bez telefonátu.</em></h1>
+          <p class="lead">Zadejte adresu, vyberte poskytovatele, rychlost a typ připojení. Uvidíte, co u vás opravdu funguje a kolik zaplatíte i po skončení akce.</p>
+        </div>
+        <HeroArt speed={`${Math.round(medDown)} Mb/s`} price={`${cheapest} Kč`} place="medián měření v ČR" />
       </div>
       <Finder client:load tariffs={internetTariffs} providers={cp} regional={regional} from="home" limit={6} />
     </div>
   </section>
 
+  <LogoMarquee />
+
   <div class="trust wrap">
-    <span><b>{internetTariffs.length}</b> tarifů od {providers.length - 1} poskytovatelů</span>
-    <span><b>{Math.round(coverage.meta.tests / 1000)} tis.</b> měření rychlosti ČTÚ</span>
-    <span><b>{Object.keys(coverage.obce).length.toLocaleString('cs-CZ')}</b> obcí s daty</span>
+    <span><b data-count={internetTariffs.length}>{internetTariffs.length}</b> tarifů od {providers.length - 1} poskytovatelů</span>
+    <span><b><span data-count={coverage.meta.tests}>{coverage.meta.tests.toLocaleString('cs-CZ')}</span></b> měření rychlosti ČTÚ</span>
+    <span><b data-count={Object.keys(coverage.obce).length}>{Object.keys(coverage.obce).length.toLocaleString('cs-CZ')}</b> obcí s daty</span>
     <span>ceny ověřeny <b>{czDate(VERIFIED)}</b></span>
   </div>
 
   <section class="section alt">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="eyebrow">Podle typu připojení</span><h2>Optika, kabel, 5G, nebo anténa?</h2><p>V bytě ve městě obvykle vyhraje optika nebo kabel, na vesnici bezdrát nebo 5G.</p></div>
+        <div><span class="eyebrow">Podle typu připojení</span><h2>Optika, kabel, 5G, nebo <span class="mark">anténa</span>?</h2><p>V bytě ve městě obvykle vyhraje optika nebo kabel, na vesnici bezdrát nebo 5G.</p></div>
         <a class="btn" href="/opticky-internet-nebo-5g/">Optika, nebo 5G?</a>
       </div>
-      <div class="grid grid-3">
+      <div class="grid grid-3 reveal-grid">
         {(['optika', 'kabel', '5g', 'bezdrat', 'dsl'] as const).map((k) => (
           <a class="card card-link tile" href={`/${TECH[k].slug}/`}>
             <span class="ico"><TechIcon tech={k} /></span>
@@ -70,26 +85,36 @@ const uses = [
   <section class="section">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="eyebrow">Poskytovatelé</span><h2>Od O2 po regionální optiku</h2><p>Velcí operátoři i menší sítě, které často bývají levnější. Na každém profilu najdete tarify a obce, kde u nich lidé měří.</p></div>
+        <div><span class="eyebrow">Mapa rychlosti</span><h2>Kde je internet <span class="mark">nejrychlejší</span></h2><p>Medián naměřeného stahování v {Object.keys(coverage.obce).length.toLocaleString('cs-CZ')} obcích. Žluté tečky jsou obce, kde lidé měří přes 200 Mb/s.</p></div>
+        <a class="btn" href="/mereni-rychlosti-internetu/">Změřit svůj internet</a>
+      </div>
+      <SpeedMap />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Poskytovatelé</span><h2>Od O2 po <span class="mark">regionální optiku</span></h2><p>Velcí operátoři i menší sítě, které často bývají levnější. Na každém profilu najdete tarify a obce, kde u nich lidé měří.</p></div>
         <a class="btn" href="/srovnani-poskytovatelu/">Srovnání poskytovatelů</a>
       </div>
       <ProviderGrid />
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Podle situace</span><h2>Co hledáte?</h2></div></div>
-      <div class="grid grid-4">
+      <div class="grid grid-4 reveal-grid">
         {uses.map((u) => <a class="card card-link tile" href={u.href}><h3>{u.h}</h3><p>{u.p}</p><span class="more">Zobrazit →</span></a>)}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Jak to funguje</span><h2>Čtyři kroky, žádné čekání na zavolání</h2></div></div>
-      <div class="steps">
+      <div class="sec-head"><div><span class="eyebrow">Jak to funguje</span><h2>Čtyři kroky, <span class="mark">žádné čekání</span> na zavolání</h2></div></div>
+      <div class="steps reveal-grid">
         <div class="step"><h3>Zadáte adresu</h3><p>Ukážeme sítě, ze kterých lidé ve vašem okolí měřili rychlost, i místní firmy, o kterých jste možná nevěděli.</p></div>
         <div class="step"><h3>Vyberete poskytovatele</h3><p>Jednoho, víc, nebo všechny. U každého hned vidíte počet tarifů a nejnižší cenu.</p></div>
         <div class="step"><h3>Rychlost, typ a cena</h3><p>Zúžíte výběr podle toho, co opravdu potřebujete. Až tři tarify porovnáte vedle sebe.</p></div>
@@ -98,7 +123,7 @@ const uses = [
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap">
       <div class="sec-head"><div><span class="eyebrow">Města</span><h2>Internet v největších městech</h2></div><a class="btn" href="/internet/">Všech {obcePages.length.toLocaleString('cs-CZ')} obcí</a></div>
       <div class="cols">
@@ -107,7 +132,7 @@ const uses = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap narrow">
       <span class="eyebrow">Časté otázky</span>
       <h2>Než si vyberete</h2>

@@ -1,0 +1,18 @@
+---
+import { BUCKETS } from '../lib/map';
+import { coverage, monthName } from '../lib/data';
+const months = coverage.meta.months;
+---
+<figure class="speedmap reveal">
+  <img src="/img/mapa-rychlosti.svg" alt="Mapa Česka: tečka za každou obec, barva podle naměřené rychlosti internetu" width="800" height="465" loading="lazy" decoding="async" />
+  <figcaption>
+    <div class="legend">
+      {BUCKETS.map((b) => <span><i style={`background:${b.color}`}></i>{b.label}</span>)}
+      <span><i style="background:#e4e7ec"></i>málo měření</span>
+    </div>
+    <span class="small muted">Medián stahování v obci, ČTÚ NetTest {monthName(months[0])} – {monthName(months[months.length - 1])}</span>
+  </figcaption>
+  <div class="hand hand-map">každá tečka = jedna obec
+    <svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M40 4C30 6 16 14 8 28" /><path d="M6 18l2 11 10-3" /></svg>
+  </div>
+</figure>

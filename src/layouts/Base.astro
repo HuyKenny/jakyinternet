@@ -33,6 +33,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <html lang="cs">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -144,6 +145,34 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
       </div>
     )}
     <script>
+      // scroll reveal + count-up (CSS keeps everything visible without JS or with reduced motion)
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const countUp = (el: HTMLElement) => {
+        const end = Number(el.dataset.count);
+        const fmt = new Intl.NumberFormat('cs-CZ');
+        if (calm || !end || el.dataset.done) return;
+        el.dataset.done = '1';
+        const t0 = performance.now(), dur = 1100;
+        const step = (t: number) => {
+          const k = Math.min(1, (t - t0) / dur);
+          el.textContent = fmt.format(Math.round(end * (1 - (1 - k) ** 3)));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
+        for (const e of es) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.classList.add('in');
+          if (el.dataset.count) countUp(el);
+          io!.unobserve(el);
+        }
+      }, { rootMargin: '0px 0px -8% 0px' }) : null;
+      document.querySelectorAll<HTMLElement>('.reveal, .reveal-grid, .mbars, .mark, [data-count]').forEach((el) =>
+        io ? io.observe(el) : el.classList.add('in'),
+      );
+
       const t = document.querySelector<HTMLButtonElement>('.nav-toggle');
       const n = document.getElementById('nav');
       t?.addEventListener('click', () => {

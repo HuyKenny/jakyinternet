@@ -6,7 +6,7 @@ const { ids } = Astro.props;
 const cp = clientProviders();
 const list = providers.filter((p) => !ids || ids.includes(p.id));
 ---
-<div class="pgrid">
+<div class="pgrid reveal-grid">
   {list.map((p) => {
     const ts = tariffs.filter((t) => t.provider === p.id);
     const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);

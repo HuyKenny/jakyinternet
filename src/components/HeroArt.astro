@@ -1,0 +1,59 @@
+---
+// Hand-made hero illustration: house with a mast sending signal, floating data tickets (real numbers from props).
+interface Props { speed: string; price: string; place: string }
+const { speed, price, place } = Astro.props;
+---
+<div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 460 380" class="hero-svg">
+    <!-- drifting clouds -->
+    <g class="cloud cloud-a"><path d="M52 64c0-10 9-17 19-15 3-9 13-14 23-10 7-8 22-6 25 5 10 0 16 9 13 18H58c-4 0-6-2-6-5z" fill="#fff" stroke="#0d1b2a" stroke-width="2.5" stroke-linejoin="round" /></g>
+    <g class="cloud cloud-b"><path d="M330 44c0-8 7-13 15-11 3-7 11-10 18-7 6-6 17-4 19 4 8 0 13 7 10 14h-57c-3 0-5-1-5-4z" fill="#fff" stroke="#0d1b2a" stroke-width="2.5" stroke-linejoin="round" /></g>
+
+    <!-- ground -->
+    <path d="M20 322h420" stroke="#0d1b2a" stroke-width="3" stroke-linecap="round" />
+    <path d="M60 322l-6-8M70 322l2-9M380 322l-5-8M392 322l3-9M300 322l-3-7" stroke="#0d1b2a" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- tree -->
+    <g class="tree">
+      <path d="M372 322v-58" stroke="#0d1b2a" stroke-width="3" stroke-linecap="round" />
+      <path d="M372 286l14-12" stroke="#0d1b2a" stroke-width="3" stroke-linecap="round" />
+      <circle cx="372" cy="232" r="38" fill="#c9f0dc" stroke="#0d1b2a" stroke-width="3" />
+      <path d="M356 222c4-6 10-9 17-9" stroke="#0d1b2a" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    </g>
+
+    <!-- house -->
+    <rect x="132" y="186" width="176" height="136" rx="6" fill="#fff" stroke="#0d1b2a" stroke-width="3" />
+    <rect x="262" y="118" width="22" height="44" rx="3" fill="#fff" stroke="#0d1b2a" stroke-width="3" />
+    <path d="M116 194l104-86 104 86" fill="#1f5eff" stroke="#0d1b2a" stroke-width="3" stroke-linejoin="round" />
+    <path d="M116 194h208" stroke="#0d1b2a" stroke-width="3" stroke-linecap="round" />
+    <rect x="152" y="214" width="42" height="40" rx="4" class="win" fill="#ffd25e" stroke="#0d1b2a" stroke-width="3" />
+    <path d="M173 214v40M152 234h42" stroke="#0d1b2a" stroke-width="2.5" />
+    <rect x="248" y="214" width="42" height="40" rx="4" fill="#ffd25e" stroke="#0d1b2a" stroke-width="3" />
+    <path d="M269 214v40M248 234h42" stroke="#0d1b2a" stroke-width="2.5" />
+    <rect x="203" y="252" width="36" height="70" rx="4" fill="#dbe5ff" stroke="#0d1b2a" stroke-width="3" />
+    <circle cx="231" cy="289" r="3" fill="#0d1b2a" />
+    <!-- router glowing in the window -->
+    <rect x="160" y="242" width="26" height="8" rx="2" fill="#0d1b2a" />
+    <circle cx="166" cy="246" r="1.6" fill="#5ee39a" class="led" />
+    <circle cx="172" cy="246" r="1.6" fill="#5ee39a" class="led led-2" />
+
+    <!-- mast + signal -->
+    <path d="M220 108V66" stroke="#0d1b2a" stroke-width="3" stroke-linecap="round" />
+    <circle cx="220" cy="62" r="6" fill="#ffd25e" stroke="#0d1b2a" stroke-width="3" />
+    <g fill="none" stroke="#1f5eff" stroke-width="3.5" stroke-linecap="round">
+      <path class="wave w1" d="M204 50a22 22 0 0 1 32 0" />
+      <path class="wave w2" d="M192 38a38 38 0 0 1 56 0" />
+      <path class="wave w3" d="M180 26a54 54 0 0 1 80 0" />
+    </g>
+  </svg>
+
+  <div class="float-ticket ft-speed">
+    <b>{speed}</b>
+    <span>{place}</span>
+  </div>
+  <div class="float-ticket ft-price sticker">od <b>{price}</b> měsíčně</div>
+  <div class="hand hand-hero">
+    <svg width="34" height="44" viewBox="0 0 34 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 41C8 36 6 20 14 5" /><path d="M7 11l7-7 5 9" /></svg>
+    naměřeno, ne odhadnuto
+  </div>
+</div>
