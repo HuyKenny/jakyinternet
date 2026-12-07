@@ -8,7 +8,9 @@ const host = (u: string) => new URL(u).hostname.replace(/^www\./, '').replace(/^
 const home = host(p.web);
 // tariff -> landing page on the provider's own site (deep link for eHub desturl)
 const dest = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && host(t.source) === home && !t.source.endsWith('.pdf') && !/cenik/i.test(t.source)).map((t) => [t.id, t.source]));
-const cfg = { aff: p.aff, check: p.check, home, dest };
+// tariff -> its price source (for the "zdroj" link, s=1): any page incl. PDF price lists
+const src = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && t.source).map((t) => [t.id, t.source]));
+const cfg = { aff: p.aff, check: p.check, home, dest, src };
 ---
 <!doctype html>
 <html lang="cs">
@@ -26,10 +28,15 @@ const cfg = { aff: p.aff, check: p.check, home, dest };
       (function () {
         var q = new URLSearchParams(location.search);
         var f = (q.get('f') || 'web').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
-        var target = cfg.dest[q.get('t') || ''] || cfg.check;
-        try { var h = new URL(target).hostname.replace(/^www\./, '').replace(/^eshop\./, ''); if (h !== cfg.home) target = cfg.check; } catch (e) { target = cfg.check; }
+        var t = q.get('t') || '';
+        var isSrc = q.get('s') === '1' && cfg.src[t];
+        var target = isSrc ? cfg.src[t] : cfg.dest[t] || cfg.check;
+        var own = true;
+        try { var h = new URL(target).hostname.replace(/^www\./, '').replace(/^eshop\./, ''); own = h === cfg.home; } catch (e) { target = cfg.check; }
+        // a deep link through the affiliate network only works on the provider's own domain
+        if (!own && !isSrc) { target = cfg.check; own = true; }
         var url = target;
-        if (cfg.aff) {
+        if (cfg.aff && own) {
           url = 'https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=' + cfg.aff + '&data1=ji-' + encodeURIComponent(f) + '&desturl=' + encodeURIComponent(target);
         }
         document.getElementById('go').href = url;

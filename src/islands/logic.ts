@@ -5,7 +5,8 @@ export type Sort = 'total' | 'now' | 'speed' | 'value';
 export interface Filters { prov: string[]; min: number; max: number; tech: string[]; tv: boolean; priced: boolean; sort: Sort }
 export const DEF: Filters = { prov: [], min: 0, max: 0, tech: [], tv: false, priced: false, sort: 'total' };
 
-export const NATIONAL = ['o2', 'tmobile', 'vodafone'];
+// NejPřipojení resells DSL on the CETIN network, available almost everywhere
+export const NATIONAL = ['o2', 'tmobile', 'vodafone', 'nejpripojeni'];
 
 export const SPEEDS: { v: number; label: string; hint: string }[] = [
   { v: 0, label: 'Je mi to jedno', hint: 'ukážu všechny rychlosti' },
@@ -55,7 +56,6 @@ export type Why = 'mereni' | 'pokryti' | 'celostatni';
 export function providersAt(loc: Loc, providerIds: string[], regional: Record<string, string[]>): { id: string; why: Why; n?: number; down?: number }[] {
   const out: { id: string; why: Why; n?: number; down?: number }[] = [];
   for (const id of providerIds) {
-    if (id === 'nejpripojeni') continue;
     const m = loc.p.find((x) => x[0] === id);
     if (m) out.push({ id, why: 'mereni', n: m[2], down: m[3] });
     else if ((regional[id] || []).includes(loc.nazev)) out.push({ id, why: 'pokryti' });

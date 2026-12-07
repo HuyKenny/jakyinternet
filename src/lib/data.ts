@@ -72,7 +72,8 @@ export const TECH: Record<Tech, { label: string; short: string; slug: string; de
   iptv: { label: 'Internetová televize', short: 'TV', slug: 'internetova-televize', desc: 'Televize přes internet v aplikaci nebo set-top boxu.' },
 };
 
-export const NATIONAL = ['o2', 'tmobile', 'vodafone'];
+// NejPřipojení resells DSL on the CETIN network, available almost everywhere
+export const NATIONAL = ['o2', 'tmobile', 'vodafone', 'nejpripojeni'];
 export const VERIFIED = tariffs.reduce((m, t) => (t.verified > m ? t.verified : m), '');
 
 /** Monthly fees for the first 24 months (tariff only, without modem). */
@@ -105,7 +106,6 @@ export function providersIn(o: Obec): { id: string; measured?: CovProvider; why:
   const cov = coverage.obce[o.kod];
   const out: { id: string; measured?: CovProvider; why: 'mereni' | 'pokryti' | 'celostatni' }[] = [];
   for (const p of providers) {
-    if (p.id === 'nejpripojeni') continue;
     const m = cov?.p.find((x) => x.id === p.id);
     if (m) out.push({ id: p.id, measured: m, why: 'mereni' });
     else if ((regional[p.id] || []).includes(o.nazev)) out.push({ id: p.id, why: 'pokryti' });

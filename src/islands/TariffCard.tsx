@@ -96,7 +96,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured }:
       </div>
       <div class="tcard-foot">
         <span>Ceník ověřen {czDate(t.verified)}</span>
-        <a href={t.source} rel="nofollow noopener" target="_blank">zdroj</a>
+        <a href={`/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from + "-zdroj")}&s=1`} rel="sponsored nofollow noopener" target="_blank" data-go={p.id}>zdroj</a>
       </div>
     </article>
   );

@@ -9,7 +9,8 @@ const list = providers.filter((p) => !ids || ids.includes(p.id));
 <div class="pgrid reveal-grid">
   {list.map((p) => {
     const ts = tariffs.filter((t) => t.provider === p.id);
-    const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+    const net = ts.filter((t) => t.tech !== 'iptv');
+    const prices = (net.length ? net : ts).map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
     return (
       <a class="ptile" href={`/poskytovatele/${p.id}/`}>
         <BrandTile p={cp[p.id]} />

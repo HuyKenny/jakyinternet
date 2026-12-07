@@ -115,10 +115,11 @@
   "ink": "#ffffff",
   "web": "https://nejpripojeni.cz/",
   "check": "https://nejpripojeni.cz/",
-  "pricelist": "https://nejpripojeni.cz/iptv/",
+  "pricelist": "https://nejpripojeni.cz/xdsl/",
   "aff": "7dc84251",
-  "blurb": "Nezávislý zprostředkovatel menších i velkých poskytovatelů a vlastní internetová televize NejPřipojení TV bez závazku.",
+  "blurb": "Nezávislý zprostředkovatel: DSL po síti CETIN bez závazku skoro po celé ČR, internet od menších i velkých poskytovatelů a vlastní internetová televize NejPřipojení TV.",
   "techs": [
+   "dsl",
    "iptv"
   ]
  }

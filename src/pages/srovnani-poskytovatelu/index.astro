@@ -7,7 +7,7 @@ import { BrandTile } from '../../islands/TariffCard';
 import { providers, tariffs, clientProviders, nationalStats, TECH, kc, mbps, cost24, faqLd, crumbsLd } from '../../lib/data';
 const cp = clientProviders();
 const nat = nationalStats();
-const rows = providers.filter((p) => p.id !== 'nejpripojeni').map((p) => {
+const rows = providers.map((p) => {
   const ts = tariffs.filter((t) => t.provider === p.id && t.tech !== 'iptv');
   const now = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
   const c24 = ts.map(cost24).filter((v): v is number => v != null);

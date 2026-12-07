@@ -32,7 +32,7 @@ export default function Finder({ tariffs, providers, regional, from, preset, lim
   }, []);
   useEffect(() => { if (ready) writeUrl(f, DEF, preset ? {} : { obec: place?.kod || '' }); }, [f, place, ready]);
 
-  const providerIds = useMemo(() => Object.keys(providers).filter((id) => id !== 'nejpripojeni'), [providers]);
+  const providerIds = useMemo(() => Object.keys(providers), [providers]);
   const avail = useMemo(() => (place ? providersAt(place, providerIds, regional) : null), [place]);
   const pool = useMemo(() => (place && avail ? tariffsAt(tariffs, place, avail) : tariffs.filter((t) => t.tech !== 'iptv')), [place, avail, tariffs]);
   const list = useMemo(() => applyFilters(pool, f), [pool, f]);
