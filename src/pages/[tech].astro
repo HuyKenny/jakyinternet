@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../islands/Compare';
 import TechIcon from '../components/TechIcon.astro';
-import { tariffs, clientProviders, TECH, kc, type Tech } from '../lib/data';
+import PageHead from '../components/PageHead.astro';
+import Faq from '../components/Faq.astro';
+import { tariffs, clientProviders, TECH, kc, mbps, coverage, nationalStats, providerById, faqLd, crumbsLd, type Tech } from '../lib/data';
 
 const COPY: Record<string, { title: string; h1: string; intro: string; pros: string[]; cons: string[]; who: string }> = {
   optika: {
@@ -44,24 +46,44 @@ const { k } = Astro.props as { k: Tech };
 const c = COPY[k];
 const ts = tariffs.filter((t) => t.tech === k);
 const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+const speeds = ts.map((t) => t.down).filter((v): v is number => v != null);
+const provs = [...new Set(ts.map((t) => t.provider))];
+const nat = nationalStats();
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Srovnání', url: '/srovnani/' }, { name: c.h1 }];
+const faq: [string, string][] = [
+  [`Kolik stojí ${c.h1.toLowerCase()}?`, prices.length ? `Ze srovnávaných tarifů začíná nejnižší měsíční cena na ${kc(Math.min(...prices))} a nejdražší je ${kc(Math.max(...prices))}. Pozor na akční ceny: u každého tarifu ukazujeme i cenu po skončení akce a součet za 2 roky.` : 'Poskytovatelé tohoto typu připojení ukazují cenu až po zadání adresy. Bývá podobná jako u ostatních pevných připojení, 300–600 Kč měsíčně.'],
+  [`Jakou rychlost má ${c.h1.toLowerCase()}?`, speeds.length ? `Tarify nabízejí ${mbps(Math.min(...speeds))} až ${mbps(Math.max(...speeds))} stahování. Skutečná rychlost na adrese závisí na síti v místě. Kolik lidé opravdu naměřili, ukazujeme na stránce každé obce.` : 'Záleží na poskytovateli a místě.'],
+  [`Kdo nabízí ${c.h1.toLowerCase()}?`, `Ve srovnání jsou ${provs.map((id) => providerById[id].name).join(', ')}. ${k === 'bezdrat' ? 'K tomu stovky místních bezdrátových sítí, které najdete na stránce své obce.' : ''}`],
+  ['Jak zjistím, jestli je dostupný na mé adrese?', 'Zadejte adresu ve <a href="/dostupnost-internetu/">vyhledávání dostupnosti</a>. Ukážeme sítě, ze kterých lidé ve vašem okolí měřili. Přesnou dostupnost potvrdí poskytovatel přes tlačítko u tarifu.'],
+];
 ---
-<Base title={c.title} description={`${c.intro.split('. ')[0]}. Srovnání ${ts.length} tarifů${prices.length ? ` od ${kc(Math.min(...prices))} měsíčně` : ''}, ceny po akci a dostupnost podle obce.`}>
+<Base title={c.title} description={`${c.intro.split('. ')[0]}. Srovnání ${ts.length} tarifů${prices.length ? ` od ${kc(Math.min(...prices))} měsíčně` : ''}, ceny po akci a dostupnost podle adresy.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title={c.h1} lead={c.intro}>
+    <div class="stats" style="margin-top:24px">
+      <div class="stat"><b>{ts.length}</b><span>tarifů ve srovnání</span></div>
+      <div class="stat"><b>{prices.length ? kc(Math.min(...prices)) : '—'}</b><span>nejnižší měsíční cena</span></div>
+      <div class="stat"><b>{speeds.length ? mbps(Math.max(...speeds)) : '—'}</b><span>nejvyšší rychlost</span></div>
+      <div class="stat"><b>{provs.length}</b><span>poskytovatelů</span></div>
+    </div>
+  </PageHead>
   <section class="section-tight">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/srovnani/">Srovnání</a><span aria-hidden="true">/</span><span>{c.h1}</span></nav>
-      <div style="display:flex;gap:14px;align-items:center"><span class="tech-ico" style="width:52px;height:52px"><TechIcon tech={k} size={28} /></span><h1 style="margin:0">{c.h1}</h1></div>
-      <p class="lead" style="margin-top:14px">{c.intro}</p>
-      <div class="grid grid-3" style="margin:20px 0 8px">
-        <div class="card"><h3>Výhody</h3><ul style="margin:0;padding-left:18px">{c.pros.map((x) => <li>{x}</li>)}</ul></div>
-        <div class="card"><h3>Nevýhody</h3><ul style="margin:0;padding-left:18px">{c.cons.map((x) => <li>{x}</li>)}</ul></div>
-        <div class="card"><h3>Pro koho</h3><p style="margin:0">{c.who}</p></div>
-      </div>
+    <div class="wrap grid grid-3">
+      <div class="card"><h3>Výhody</h3><ul class="checks">{c.pros.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="card"><h3>Nevýhody</h3><ul class="checks checks-x">{c.cons.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="card"><span class="ico" style="margin-bottom:10px"><TechIcon tech={k} /></span><h3>Pro koho</h3><p style="margin:0;color:var(--ink-2)">{c.who}</p></div>
     </div>
   </section>
   <section class="section-tight">
     <div class="wrap">
-      <h2>Tarify: {c.h1.toLowerCase()}</h2>
+      <div class="sec-head"><div><h2>Tarify: {c.h1.toLowerCase()}</h2><p>Seřazené podle ceny za první 2 roky.</p></div><a class="btn" href="/dostupnost-internetu/">Ověřit moji adresu</a></div>
       <Compare client:visible tariffs={ts} providers={clientProviders()} from={`tech-${k}`} filters={ts.length > 6} syncUrl={false} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+      {(k === 'optika' || k === '5g') && <p style="margin-top:24px"><a class="btn btn-soft" href="/opticky-internet-nebo-5g/">Optika, nebo 5G? Srovnání →</a></p>}
     </div>
   </section>
 </Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import Finder from '../../islands/Finder';
+import { internetTariffs, clientProviders, regional, coverage, providers, faqLd, crumbsLd } from '../../lib/data';
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Dostupnost internetu podle adresy' }];
+const checkers = providers.filter((p) => p.id !== 'nejpripojeni');
+const faq: [string, string][] = [
+  ['Jak zjistím dostupnost internetu na adrese?', 'Napište adresu do vyhledávání výše. Najdeme ji v registru adres RÚIAN, určíme obec a ukážeme, ze kterých sítí lidé v okolí asi 1,5 km za poslední rok měřili rychlost. Pak vyberete poskytovatele, rychlost a cenu a přesnou dostupnost na čísle domu ověříte jedním klikem u poskytovatele.'],
+  ['Proč neukazujete dostupnost přímo na číslo domu?', 'Přesné mapy přípojek mají jen poskytovatelé a neposkytují je veřejně. Měření z okolí ale spolehlivě ukazují, které sítě v ulici opravdu fungují, včetně menších místních firem.'],
+  ['Ukládáte moji adresu?', 'Ne. Adresa se posílá jen do veřejné vyhledávací služby ČÚZK, aby se našla na mapě. My ji neukládáme a nepotřebujeme e-mail ani telefon.'],
+  ['Odkud jsou data o měření?', `Z otevřených dat ČTÚ NetTest (licence CC BY 4.0). Za posledních 12 měsíců je to ${coverage.meta.tests.toLocaleString('cs-CZ')} měření pevného připojení s polohou. Zveřejňujeme jen souhrny za čtverce 1 × 1 km, ne jednotlivá měření.`],
+  ['Co když u mě nikdo neměřil?', 'Pak zkuste 5G internet domů nebo DSL po telefonní lince, které fungují skoro všude, nebo místního bezdrátového poskytovatele. <a href="/internet-na-chatu/">Internet na chatu a samotě</a>'],
+];
+---
+<Base title="Dostupnost internetu podle adresy: co u vás funguje" description="Zjistěte dostupnost internetu na vaší adrese. Ukážeme sítě, ze kterých lidé ve vašem okolí měří rychlost, a tarify, které u vás dávají smysl. Bez registrace, e-mailu a telefonu." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Dostupnost internetu podle adresy" lead="Napište ulici a číslo domu. Podle měření ČTÚ z vašeho okolí ukážeme, kteří poskytovatelé u vás opravdu fungují a jakou rychlost tam lidé mají. Bez registrace, e-mailu a telefonu." />
+  <section class="section-tight">
+    <div class="wrap">
+      <Finder client:load tariffs={internetTariffs} providers={clientProviders()} regional={regional} from="dostupnost" limit={6} />
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Ověření přímo u poskytovatele</h2><p>Přesnou dostupnost na čísle domu potvrdí jen poskytovatel. Tady jsou jejich ověřovací stránky.</p></div></div>
+      <div class="pgrid">
+        {checkers.map((p) => <a class="ptile" href={`/go/${p.id}/?f=dostupnost-overeni`} rel="sponsored nofollow noopener" target="_blank"><b>{p.name}</b><small>ověřit adresu →</small></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Jak kontrola dostupnosti funguje</h2>
+      <div class="steps" style="margin-top:20px">
+        <div class="step"><h3>Adresa → mapa</h3><p>Adresu najdeme v registru RÚIAN přes veřejnou službu ČÚZK.</p></div>
+        <div class="step"><h3>Měření v okolí</h3><p>Sečteme měření ČTÚ NetTest ve čtvercích 1 km kolem adresy.</p></div>
+        <div class="step"><h3>Tarify pro vás</h3><p>Ukážeme tarify sítí, které u vás fungují, s cenou po akci.</p></div>
+      </div>
+      <h2 style="margin-top:48px">Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

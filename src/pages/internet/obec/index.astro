@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import ObecSearch from '../../../islands/ObecSearch';
+import PlaceSearch from '../../../islands/PlaceSearch';
+import Finder from '../../../islands/Finder';
+import { internetTariffs, clientProviders, regional } from '../../../lib/data';
 import { providers, coverage, monthName } from '../../../lib/data';
 const pmap = Object.fromEntries(providers.map((p) => [p.id, { name: p.name, color: p.color }]));
 const months = coverage.meta.months;
@@ -9,11 +11,11 @@ const period = `${monthName(months[0])} – ${monthName(months[months.length - 1
 <Base title="Internet ve vaší obci" description="Poskytovatelé internetu a naměřené rychlosti ve vaší obci podle otevřených dat ČTÚ." noindex>
   <section class="section-tight">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/internet/">Internet podle obce</a></nav>
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">›</span><a href="/internet/">Internet podle obce</a></nav>
       <h1 id="ob-h">Internet ve vaší obci</h1>
       <p class="lead" id="ob-lead">Načítám data…</p>
       <div class="grid grid-2" style="align-items:start;margin-top:18px">
-        <div class="panel" style="padding:20px">
+        <div class="card">
           <h2 style="font-size:1.3rem">Naměřené rychlosti podle sítě</h2>
           <p class="small muted">Medián rychlosti stahování z měření ČTÚ NetTest, {period}.</p>
           <div class="mbars" id="ob-bars" style="margin-top:14px"></div>
@@ -29,8 +31,11 @@ const period = `${monthName(months[0])} – ${monthName(months[months.length - 1
           <p class="small muted">Chcete, aby vám nabídky menších poskytovatelů na adrese prověřil někdo za vás? <a href="/go/nejpripojeni/?f=obec-mala" rel="sponsored nofollow noopener" target="_blank">NejPřipojení.cz</a> to udělá zdarma. Kontakt dáváte až jim, ne nám.</p>
         </div>
       </div>
-      <h2 style="font-size:1.3rem;margin-top:32px">Jiná obec</h2>
-      <ObecSearch client:idle />
+      <h2 style="margin-top:40px">Tarify, které tu dávají smysl</h2>
+      <p class="muted">V kroku „Kde“ je obec z adresy už vybraná, pokračujte poskytovatelem, rychlostí a cenou.</p>
+      <Finder client:load tariffs={internetTariffs} providers={clientProviders()} regional={regional} from="obec-mala" limit={6} />
+      <h2 style="font-size:1.3rem;margin-top:40px">Jiná adresa nebo obec</h2>
+      <PlaceSearch client:idle />
     </div>
   </section>
   <script define:vars={{ pmap }}>
@@ -50,7 +55,7 @@ const period = `${monthName(months[0])} – ${monthName(months[months.length - 1
       const max = Math.max(1, ...ps.map((p) => p[3]));
       document.getElementById('ob-bars').innerHTML = ps.length ? ps.slice(0, 10).map((p) => {
         const pr = p[0] ? pmap[p[0]] : null;
-        return '<div class="mbar" style="--c:' + (pr ? pr.color : '#0b5563') + '"><span class="mbar-name" title="' + p[2] + ' měření">' + esc(pr ? pr.name : p[1]) + '</span><span class="mbar-track"><span style="width:' + Math.max(5, Math.round(p[3] / max * 100)) + '%"></span></span><span class="mbar-val">' + mb(p[3]) + '</span></div>';
+        return '<div class="mbar" style="--c:' + (pr ? pr.color : '#1f5eff') + '"><span class="mbar-name" title="' + p[2] + ' měření">' + esc(pr ? pr.name : p[1]) + '</span><span class="mbar-track"><span style="width:' + Math.max(5, Math.round(p[3] / max * 100)) + '%"></span></span><span class="mbar-val">' + mb(p[3]) + '</span></div>';
       }).join('') : '<p class="muted">Málo měření pro spolehlivý údaj.</p>';
     });
   </script>

@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import TariffCard from '../../islands/TariffCard';
+import { internetTariffs, clientProviders, providerById, nationalStats, kc, mbps, cost24, VERIFIED, czDate, faqLd, crumbsLd, type Tariff } from '../../lib/data';
+const cp = clientProviders();
+const nat = nationalStats();
+const priced = internetTariffs.filter((t) => cost24(t) != null && t.down);
+const best = (f: (t: Tariff) => boolean, score: (t: Tariff) => number = (t) => cost24(t)!) => priced.filter(f).sort((a, b) => score(a) - score(b))[0];
+const perMb = (t: Tariff) => cost24(t)! / t.down!;
+const picks = [
+  { h: 'Byt ve městě', why: 'Optika nebo kabel do bytu, aspoň 250 Mb/s. Vybrali jsme tarif s nejnižší cenou za 2 roky.', t: best((t) => (t.tech === 'optika' || t.tech === 'kabel') && t.down! >= 250) },
+  { h: 'Rodina a home office', why: 'Víc lidí najednou a videohovory potřebují rychlé odesílání. Optika aspoň 500 Mb/s se stejně rychlým uploadem.', t: best((t) => t.tech === 'optika' && t.down! >= 500 && (t.up ?? 0) >= t.down! / 2) },
+  { h: 'Hraní a streamování', why: 'Rozhoduje nízká odezva a gigabit. Optika má nejnižší ping, vybrali jsme nejvýhodnější gigabitový tarif.', t: best((t) => t.tech === 'optika' && t.down! >= 1000) },
+  { h: 'Nejvíc rychlosti za korunu', why: 'Nejnižší cena za megabit za první 2 roky.', t: best(() => true, perMb) },
+  { h: 'Rodinný dům a vesnice', why: 'Kam nevede optika, funguje 5G modem nebo bezdrát. Vybrali jsme nejlevnější rozumně rychlou variantu.', t: best((t) => (t.tech === '5g' || t.tech === 'bezdrat') && t.down! >= 100) ?? best((t) => t.tech === 'dsl') },
+  { h: 'Nenáročné použití', why: 'E-maily, zprávy, filmy pro 1–2 lidi. Nejlevnější tarif bez závazku.', t: best((t) => t.commitment === 0) },
+].filter((x) => x.t);
+const top = Object.entries(nat).filter(([, s]) => s.n > 1000).sort((a, b) => b[1].down - a[1].down);
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Nejlepší internet na doma' }];
+const faq: [string, string][] = [
+  ['Jaký je nejlepší internet na doma?', `Nejlepší je optika až do bytu: nejvyšší rychlost, nízká odezva a stejně rychlé odesílání. Kde není, vyhraje kabel, pak bezdrát nebo 5G. Z velkých sítí naměřili zákazníci nejvyšší medián stahování u ${top[0] ? `${providerById[top[0][0]].name} (${mbps(top[0][1].down)})` : '—'}.`],
+  ['Jakou rychlost internetu potřebuji?', 'Pro 1–2 lidi stačí 100 Mb/s, rodina s home office ocení 250–500 Mb/s a gigabit má smysl pro hráče a velké zálohy. Víc v článku <a href="/poradna/jakou-rychlost-internetu-potrebuji/">Jakou rychlost potřebuji</a>.'],
+  ['Jak vybíráte doporučené tarify?', `Ze všech ${internetTariffs.length} tarifů ve srovnání vybíráme podle pravidel uvedených u každé situace (technologie, minimální rychlost, upload) ten s nejnižší cenou za 24 měsíců. Provize na výběr nemá vliv. <a href="/jak-srovnavame/">Metodika</a>`],
+  ['Je lepší optika, nebo 5G?', 'Optika je stabilnější a rychlejší, 5G se hodí tam, kam kabel nevede, nebo když se často stěhujete. <a href="/opticky-internet-nebo-5g/">Srovnání optiky a 5G</a>'],
+];
+---
+<Base title="Nejlepší internet na doma: doporučení podle situace" description="Jaký internet na doma je nejlepší? Doporučení pro byt, rodinu s home office, hraní, vesnici i nenáročné použití. Vybráno podle ceny za 2 roky a naměřených rychlostí ČTÚ." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Nejlepší internet na doma" lead={`Nejlepší internet je ten, který u vás funguje a sedí na vaši domácnost. Níže je doporučení pro šest typických situací, vybrané podle pravidel, ne podle provize. Ceny ověřeny ${czDate(VERIFIED)}.`} />
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cmp-list">
+        {picks.map((x) => (
+          <div>
+            <h2 style="font-size:1.25rem;margin-bottom:4px">{x.h}</h2>
+            <p class="small muted" style="min-height:3em">{x.why}</p>
+            <TariffCard t={x.t!} p={cp[x.t!.provider]} from={`nejlepsi-${x.h.toLowerCase().replace(/[^a-z]+/g, '-')}`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Kdo má nejrychlejší síť podle měření</h2><p>Vážený medián rychlosti stahování ze všech měření ČTÚ NetTest za posledních 12 měsíců (sítě s víc než 1 000 měřeními).</p></div></div>
+      <div class="card"><div class="mbars">
+        {top.map(([id, s]) => (
+          <div class="mbar" style={`--c:${providerById[id].color}`}>
+            <span class="mbar-name">{providerById[id].name}</span>
+            <span class="mbar-track"><span style={`width:${Math.round((s.down / top[0][1].down) * 100)}%`}></span></span>
+            <span class="mbar-val">{mbps(s.down)}</span>
+          </div>
+        ))}
+      </div></div>
+      <p class="small muted" style="margin-top:10px">Lidé měří i přes Wi-Fi a s levnějšími tarify, proto jsou hodnoty nižší než rychlost tarifů. Pro porovnání sítí mezi sebou je to ale férové měřítko.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+      <p style="margin-top:24px"><a class="btn btn-primary" href="/dostupnost-internetu/">Zjistit, co funguje na mé adrese</a></p>
+    </div>
+  </section>
+</Base>

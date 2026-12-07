@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import Compare from '../../islands/Compare';
+import { tariffs, clientProviders, providerById, kc, faqLd, crumbsLd } from '../../lib/data';
+const withTv = tariffs.filter((t) => t.tv && t.tech !== 'iptv');
+const iptv = tariffs.filter((t) => t.tech === 'iptv');
+const cp = clientProviders();
+const now = (t: (typeof tariffs)[number]) => t.promo?.price ?? t.price;
+const cheapTv = iptv.filter((t) => now(t) != null).sort((a, b) => now(a)! - now(b)!)[0];
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Internet a televize' }];
+const faq: [string, string][] = [
+  ['Vyplatí se internet s televizí v balíčku?', `Někdy. U O2 dostanete Oneplay Mini ke každému tarifu bez příplatku, PODA prodává balíček s TV levněji než zvlášť. Jinak je internetová televize nezávislá na poskytovateli internetu a pustíte ji na jakémkoli připojení${cheapTv ? `, třeba od ${kc(now(cheapTv)!)} měsíčně (${providerById[cheapTv.provider].name})` : ''}.`],
+  ['Jakou rychlost internetu potřebuji na televizi?', 'Na jeden HD program stačí 5–8 Mb/s, na 4K asi 25 Mb/s. Když se doma dívá na víc obrazovek a zároveň se pracuje, vezměte aspoň 100–250 Mb/s.'],
+  ['Potřebuji set-top box?', 'Na chytré televizi stačí aplikace. Set-top box se hodí ke starší televizi nebo když chcete ovládání jako u klasické TV. Poskytovatelé ho většinou pronajímají za pár desítek korun.'],
+  ['Můžu mít televizi od jiné firmy než internet?', 'Ano. Internetová televize (IPTV) funguje přes jakékoli připojení, takže si internet a televizi můžete vybrat zvlášť podle ceny.'],
+];
+---
+<Base title="Internet a televize: balíčky s TV a internetová televize" description="Internet s televizí v ceně od O2, PODA a dalších a samostatné internetové televize bez závazku. Srovnání cen včetně konce akce a rady, kdy se balíček vyplatí." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Internet a televize" lead="Televizi dnes nepotřebujete od stejné firmy jako internet. Ke každému tarifu O2 dostanete Oneplay Mini zdarma, PODA prodává balíček s TV a internetovou televizi pustíte na jakémkoli připojení." />
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Internet s televizí v ceně</h2><p>{withTv.length} tarifů, u kterých je televize součástí měsíční ceny.</p></div></div>
+      <Compare client:visible tariffs={withTv} providers={cp} from="tv-balicky" syncUrl={false} limit={6} />
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Samostatná internetová televize</h2><p>Funguje s internetem od kohokoli. Sledujete v aplikaci na televizi, mobilu nebo přes set-top box.</p></div></div>
+      <Compare client:visible tariffs={iptv} providers={cp} from="tv-iptv" filters={false} syncUrl={false} init={{ sort: 'now' }} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

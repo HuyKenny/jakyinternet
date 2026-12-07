@@ -1,0 +1,21 @@
+---
+import { BrandTile } from '../islands/TariffCard';
+import { providers, tariffs, clientProviders, kc } from '../lib/data';
+interface Props { ids?: string[] }
+const { ids } = Astro.props;
+const cp = clientProviders();
+const list = providers.filter((p) => !ids || ids.includes(p.id));
+---
+<div class="pgrid">
+  {list.map((p) => {
+    const ts = tariffs.filter((t) => t.provider === p.id);
+    const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+    return (
+      <a class="ptile" href={`/poskytovatele/${p.id}/`}>
+        <BrandTile p={cp[p.id]} />
+        <b>{p.name}</b>
+        <small>{ts.length ? `${ts.length} ${ts.length === 1 ? 'tarif' : ts.length < 5 ? 'tarify' : 'tarifů'}${prices.length ? ` · od ${kc(Math.min(...prices))}` : ''}` : 'cena podle adresy'}</small>
+      </a>
+    );
+  })}
+</div>

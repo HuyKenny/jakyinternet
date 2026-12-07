@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Compare from '../../islands/Compare';
 import { BrandTile } from '../../islands/TariffCard';
-import { providers, tariffs, coverage, obce, clientProviders, TECH, mbps, type Provider } from '../../lib/data';
+import PageHead from '../../components/PageHead.astro';
+import { providers, tariffs, coverage, obce, obcePages, clientProviders, TECH, mbps, kc, nationalStats, crumbsLd, type Provider } from '../../lib/data';
 
 export function getStaticPaths() {
   return providers.map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -10,27 +11,35 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: Provider };
 const cp = clientProviders();
 const ts = tariffs.filter((t) => t.provider === p.id);
-const byKod = Object.fromEntries(obce.map((o) => [o.kod, o]));
+const byKod = Object.fromEntries(obcePages.map((o) => [o.kod, o]));
 const towns = Object.entries(coverage.obce)
   .map(([kod, c]) => ({ o: byKod[kod], m: c.p.find((x) => x.id === p.id) }))
   .filter((x) => x.o && x.m && x.m.n >= 10)
   .sort((a, b) => b.o.pop - a.o.pop)
   .slice(0, 30);
 const total = Object.values(coverage.obce).filter((c) => c.p.some((x) => x.id === p.id)).length;
+const nat = nationalStats()[p.id];
+const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/srovnani-poskytovatelu/' }, { name: p.name }];
 ---
-<Base title={`${p.name}: tarify internetu, ceny a pokrytí`} description={`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`.slice(0, 300)}>
-  <section class="section-tight">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/poskytovatele/">Poskytovatelé</a><span aria-hidden="true">/</span><span>{p.name}</span></nav>
-      <div style="display:flex;gap:18px;align-items:center;margin-bottom:12px"><BrandTile p={cp[p.id]} size="brand-lg" /><h1 style="margin:0">Internet {p.name}</h1></div>
-      <p class="lead">{p.blurb}</p>
-      <p style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary" href={`/go/${p.id}/?f=poskytovatel`} rel="sponsored nofollow noopener" target="_blank">Ověřit dostupnost u {p.name} →</a>
-        <a class="btn btn-ghost" href={p.pricelist} rel="nofollow noopener" target="_blank">Oficiální ceník</a>
-      </p>
-      <div class="ticket-meta" style="margin-top:6px">{p.techs.map((t) => <span class="chip">{TECH[t].label}</span>)}</div>
+<Base title={`${p.name}: tarify internetu, ceny a pokrytí`} description={`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`.slice(0, 300)} jsonld={crumbsLd(crumbs)}>
+  <PageHead crumbs={crumbs} title={`Internet ${p.name}`}>
+    <div class="row" style="gap:18px;flex-wrap:nowrap;align-items:flex-start">
+      <BrandTile p={cp[p.id]} size="brand-lg" />
+      <p class="lead" style="margin:0">{p.blurb}</p>
     </div>
-  </section>
+    <div class="row" style="margin-top:18px">
+      <a class="btn btn-primary" href={`/go/${p.id}/?f=poskytovatel`} rel="sponsored nofollow noopener" target="_blank">Ověřit dostupnost u {p.name}</a>
+      <a class="btn" href={p.pricelist} rel="nofollow noopener" target="_blank">Oficiální ceník</a>
+      {p.techs.map((t) => <span class="chip">{TECH[t].label}</span>)}
+    </div>
+    <div class="stats" style="margin-top:24px">
+      <div class="stat"><b>{ts.length}</b><span>tarifů ve srovnání</span></div>
+      <div class="stat"><b>{prices.length ? kc(Math.min(...prices)) : 'dle adresy'}</b><span>cena od</span></div>
+      <div class="stat"><b>{nat ? mbps(nat.down) : '—'}</b><span>medián naměřeného stahování</span></div>
+      <div class="stat"><b>{total.toLocaleString('cs-CZ')}</b><span>obcí s měřením za rok</span></div>
+    </div>
+  </PageHead>
   {ts.length > 0 && (
     <section class="section-tight">
       <div class="wrap">
@@ -40,7 +49,7 @@ const total = Object.values(coverage.obce).filter((c) => c.p.some((x) => x.id ==
     </section>
   )}
   {towns.length > 0 && (
-    <section class="section-tight">
+    <section class="section alt">
       <div class="wrap">
         <h2>Kde u {p.name} lidé měří</h2>
         <p class="muted">V {total.toLocaleString('cs-CZ')} obcích jsou za posledních 12 měsíců měření ze sítě {p.name} (ČTÚ NetTest). Tady jsou největší z nich, s mediánem naměřeného stahování.</p>

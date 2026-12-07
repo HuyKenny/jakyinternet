@@ -1,9 +1,10 @@
 import { useRef, useState } from 'preact/hooks';
 
 type Sum = { download?: number; upload?: number; latency?: number; jitter?: number };
-const fmt = (bps?: number) => (bps == null ? '—' : bps >= 1e9 ? `${(bps / 1e9).toFixed(2).replace('.', ',')} Gb/s` : `${Math.round(bps / 1e6)} Mb/s`);
+const mb = (bps?: number) => (bps == null ? '—' : bps >= 1e9 ? (bps / 1e9).toFixed(2).replace('.', ',') : String(Math.round(bps / 1e6)));
+const unit = (bps?: number) => (bps == null ? '' : bps >= 1e9 ? 'Gb/s' : 'Mb/s');
 
-export default function SpeedTest() {
+export default function SpeedTest({ median }: { median?: number }) {
   const [state, setState] = useState<'idle' | 'run' | 'done' | 'err'>('idle');
   const [sum, setSum] = useState<Sum>({});
   const eng = useRef<any>(null);
@@ -25,45 +26,43 @@ export default function SpeedTest() {
   }
 
   const down = sum.download ? sum.download / 1e6 : 0;
+  const phase = state !== 'run' ? '' : sum.upload ? 'Měřím odesílání…' : sum.download ? 'Měřím stahování…' : 'Měřím odezvu…';
   const advice = state !== 'done' ? null
-    : down < 30 ? { t: 'Pomalé připojení.', d: 'Na videohovory a streamování ve více lidech to stačit nebude. Podívejte se, co je ve vaší obci dostupné.', min: 100 }
+    : down < 30 ? { t: 'Pomalé připojení.', d: 'Na videohovory a streamování ve více lidech to stačit nebude. Podívejte se, co funguje na vaší adrese.', min: 100 }
     : down < 100 ? { t: 'Průměr.', d: 'Na běžné použití to stačí. Pokud doma víc lidí streamuje a pracuje, vyplatí se rychlejší tarif, často za stejné peníze.', min: 250 }
     : down < 400 ? { t: 'Rychlý internet.', d: 'Na všechno běžné máte rezervu. Zkontrolujte ale, jestli za tuhle rychlost neplatíte víc, než je dnes obvyklé.', min: 0 }
     : { t: 'Velmi rychlý internet.', d: 'Gigabitové tarify dnes stojí kolem 400–600 Kč. Porovnejte, kolik platíte vy.', min: 0 };
 
   return (
-    <div class="panel" style={{ padding: 24 }}>
-      <div class="grid grid-4" style={{ gap: 12 }}>
-        <Metric label="Stahování" value={fmt(sum.download)} big />
-        <Metric label="Odesílání" value={fmt(sum.upload)} big />
-        <Metric label="Odezva (ping)" value={sum.latency != null ? `${Math.round(sum.latency)} ms` : '—'} />
-        <Metric label="Kolísání (jitter)" value={sum.jitter != null ? `${Math.round(sum.jitter)} ms` : '—'} />
+    <div class="panel st">
+      {state === 'idle' ? (
+        <button type="button" class="st-go" onClick={start}>Spustit test</button>
+      ) : (
+        <>
+          <div class="small muted" style={{ fontWeight: 700 }}>{state === 'run' ? phase : 'Stahování'}</div>
+          <div class="st-dial">{mb(sum.download)}<small>{unit(sum.download)}</small></div>
+        </>
+      )}
+      <div class="st-metrics">
+        <div><span>Stahování</span><b>{mb(sum.download)} <small>{unit(sum.download)}</small></b></div>
+        <div><span>Odesílání</span><b>{mb(sum.upload)} <small>{unit(sum.upload)}</small></b></div>
+        <div><span>Odezva (ping)</span><b>{sum.latency != null ? `${Math.round(sum.latency)} ms` : '—'}</b></div>
+        <div><span>Kolísání (jitter)</span><b>{sum.jitter != null ? `${Math.round(sum.jitter)} ms` : '—'}</b></div>
       </div>
-      <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 20, flexWrap: 'wrap' }}>
-        <button type="button" class="btn btn-primary" onClick={start} disabled={state === 'run'}>
-          {state === 'run' ? 'Měřím…' : state === 'done' ? 'Změřit znovu' : 'Spustit test'}
-        </button>
-        <span class="small muted">{state === 'run' ? 'Test trvá asi 20–40 sekund. Mezitím nic nestahujte.' : 'Měří se proti nejbližšímu serveru Cloudflare. Nic neukládáme.'}</span>
+      <div class="row" style={{ justifyContent: 'center', marginTop: 18 }}>
+        {state !== 'idle' && <button type="button" class="btn btn-primary" onClick={start} disabled={state === 'run'}>{state === 'run' ? <><span class="spin" /> Měřím</> : 'Změřit znovu'}</button>}
+        <span class="small muted">{state === 'run' ? 'Test trvá asi 20–40 sekund. Mezitím nic nestahujte.' : 'Měří se proti nejbližšímu serveru Cloudflare. Výsledek nikam neukládáme.'}</span>
       </div>
       {state === 'err' && <p style={{ marginTop: 14 }}>Test se nepodařilo dokončit. Zkuste vypnout blokování reklam, nebo to zkuste znovu.</p>}
       {advice && (
-        <div class="card" style={{ marginTop: 18, borderColor: 'var(--ink)' }}>
-          <p style={{ margin: 0 }}><b>{advice.t}</b> {advice.d}</p>
-          <p style={{ margin: '10px 0 0', display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <a class="btn btn-sm btn-petrol" href="/internet/">Co je dostupné v mé obci</a>
+        <div class="note" style={{ marginTop: 20, textAlign: 'left' }}>
+          <p style={{ margin: 0 }}><b>{advice.t}</b> {advice.d}{median ? ` Medián pevného připojení v Česku je podle ČTÚ ${median} Mb/s, vy máte ${down > median ? 'víc' : 'méně'}.` : ''}</p>
+          <p class="row" style={{ margin: '12px 0 0' }}>
+            <a class="btn btn-sm btn-primary" href="/dostupnost-internetu/">Co funguje na mé adrese</a>
             <a class="btn btn-sm" href={advice.min ? `/srovnani/?min=${advice.min}` : '/srovnani/'}>Rychlejší tarify</a>
           </p>
         </div>
       )}
-    </div>
-  );
-}
-
-function Metric({ label, value, big }: { label: string; value: string; big?: boolean }) {
-  return (
-    <div>
-      <div class="small muted" style={{ fontWeight: 700 }}>{label}</div>
-      <div style={{ font: `800 ${big ? '2rem' : '1.4rem'}/1.1 var(--display)`, letterSpacing: '-0.02em', marginTop: 4 }}>{value}</div>
     </div>
   );
 }

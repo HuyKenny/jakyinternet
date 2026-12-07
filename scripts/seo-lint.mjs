@@ -20,6 +20,26 @@ for (const f of files) {
   const h1 = (h.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errs.push(`${rel}: ${h1}x h1`);
 }
+// every redirect target must exist, every internal link must not point at a redirected or missing page
+const redirects = new Map();
+try {
+  for (const l of readFileSync(join(dist, '_redirects'), 'utf8').split('\n')) {
+    const [from, to] = l.trim().split(/\s+/);
+    if (from && to) redirects.set(from, to);
+  }
+} catch {}
+const exists = (u) => { try { return statSync(join(dist, u, u.endsWith('/') ? 'index.html' : '')).isFile(); } catch { return false; } };
+for (const to of new Set(redirects.values())) if (!exists(to)) errs.push(`_redirects target missing: ${to}`);
+const bad = new Map();
+for (const f of files) {
+  if (f.includes('/go/')) continue;
+  for (const m of readFileSync(f, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) {
+    const u = m[1];
+    if (u.startsWith('/go/') || u.startsWith('/data/') || /\.[a-z0-9]+$/i.test(u)) continue;
+    if (redirects.has(u) || !exists(u)) bad.set(u, f.slice(dist.length - 1));
+  }
+}
+for (const [u, f] of bad) errs.push(`broken/redirected internal link ${u} (e.g. in ${f})`);
 console.log(`seo-lint: ${files.length} html files`);
 if (errs.length) { console.error(errs.slice(0, 40).join('\n')); console.error(`${errs.length} problems`); process.exit(1); }
 console.log('seo-lint ok');

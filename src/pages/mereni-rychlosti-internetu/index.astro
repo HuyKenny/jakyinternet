@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import SpeedTest from '../../islands/SpeedTest';
+import { coverage, nationalStats, krajStats, providerById, monthName, mbps, faqLd, crumbsLd } from '../../lib/data';
+const nat = Object.entries(nationalStats()).filter(([, s]) => s.n >= 300).sort((a, b) => b[1].down - a[1].down);
+const kraje = krajStats();
+const all = Object.values(coverage.obce);
+const tot = all.reduce((t, c) => t + c.n, 0);
+const sorted = [...all].sort((a, b) => a.down - b.down);
+let run = 0, median = 0;
+for (const c of sorted) { run += c.n; if (run >= tot / 2) { median = c.down; break; } }
+const months = coverage.meta.months;
+const period = `${monthName(months[0])} – ${monthName(months[months.length - 1])}`;
+const maxK = Math.max(...kraje.map((k) => k.down));
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Měření rychlosti internetu' }];
+const faq: [string, string][] = [
+  ['Jak změřit rychlost internetu?', 'Klikněte na Spustit test. Pro přesný výsledek se připojte kabelem, nebo si sedněte blízko k routeru, zavřete ostatní aplikace a nechte test doběhnout. Měří se stahování, odesílání, odezva (ping) a kolísání (jitter).'],
+  ['Jaká je průměrná rychlost internetu v Česku?', `Medián rychlosti stahování pevného připojení je podle ${tot.toLocaleString('cs-CZ')} měření ČTÚ NetTest (${period}) <b>${mbps(median)}</b>. Nejrychlejší kraj je ${kraje[0].kraj} (${mbps(kraje[0].down)}), nejpomalejší ${kraje[kraje.length - 1].kraj} (${mbps(kraje[kraje.length - 1].down)}).`],
+  ['Proč mi test ukazuje méně, než mám ve smlouvě?', 'Nejčastěji kvůli Wi-Fi: zdi, vzdálenost od routeru, starý router nebo zařízení. Změřte rychlost kabelem. Pokud je pomalá i tak, zkontrolujte běžně dostupnou rychlost ve smlouvě. <a href="/poradna/pomala-wifi-doma/">Proč jde Wi-Fi pomalu</a>'],
+  ['Kolik Mb/s je dobrá rychlost?', 'Pro 1–2 lidi stačí 50–100 Mb/s, rodina s home office ocení 250 Mb/s a víc. Na hraní je důležitější ping pod 20 ms než samotná rychlost.'],
+  ['Jak reklamovat pomalý internet?', 'Změřte rychlost certifikovaným nástrojem <a href="https://nettest.ctu.gov.cz/" rel="noopener" target="_blank">ČTÚ NetTest</a> podle jeho postupu (víc měření v různých dnech, kabelem). Když je výsledek opakovaně pod běžně dostupnou rychlostí ze smlouvy, máte nárok na reklamaci.'],
+];
+---
+<Base title="Měření rychlosti internetu: test rychlosti zdarma" description={`Měření rychlosti internetu zdarma, bez registrace a reklam: stahování, odesílání, ping a jitter. Porovnejte výsledek s mediánem Česka (${mbps(median)}) a se sítěmi poskytovatelů.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Měření rychlosti internetu" lead="Kolik vám internet doopravdy dává? Test změří stahování, odesílání, odezvu i kolísání. Pro přesný výsledek se připojte kabelem a zavřete ostatní aplikace." />
+  <section class="section-tight">
+    <div class="wrap" style="max-width:860px">
+      <SpeedTest client:visible median={median} />
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Jak rychlý je internet v Česku</h2><p>Medián rychlosti stahování pevného připojení z {tot.toLocaleString('cs-CZ')} měření ČTÚ NetTest, {period}.</p></div></div>
+      <div class="split">
+        <div class="card">
+          <h3>Podle poskytovatele</h3>
+          <div class="mbars" style="margin-top:14px">
+            {nat.map(([id, s]) => (
+              <div class="mbar" style={`--c:${providerById[id].color}`}>
+                <a class="mbar-name" href={`/poskytovatele/${id}/`} style="color:var(--ink)">{providerById[id].name}</a>
+                <span class="mbar-track"><span style={`width:${Math.round((s.down / nat[0][1].down) * 100)}%`}></span></span>
+                <span class="mbar-val">{mbps(s.down)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="card">
+          <h3>Podle kraje</h3>
+          <div class="mbars" style="margin-top:14px">
+            {kraje.map((k) => (
+              <div class="mbar">
+                <span class="mbar-name" title={k.kraj}>{k.kraj.replace(' kraj', '').replace('Hlavní město ', '')}</span>
+                <span class="mbar-track"><span style={`width:${Math.round((k.down / maxK) * 100)}%`}></span></span>
+                <span class="mbar-val">{mbps(k.down)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Zdroj: ČTÚ NetTest, otevřená data (CC BY 4.0). Lidé měří i přes Wi-Fi a s levnějšími tarify, proto jsou hodnoty nižší než rychlost tarifů. Rychlost ve své obci najdete na <a href="/internet/">stránce obce</a>.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow prose">
+      <h2>Jak výsledek číst</h2>
+      <ul>
+        <li><b>Stahování</b> rozhoduje o streamování, aktualizacích a stahování souborů. Na jedno 4K video stačí asi 25 Mb/s.</li>
+        <li><b>Odesílání</b> potřebujete na videohovory, zálohy do cloudu a posílání velkých souborů. Optika ho mívá stejně rychlé jako stahování.</li>
+        <li><b>Ping</b> je odezva. Pod 20 ms je výborná pro hry, nad 60 ms už je znát.</li>
+        <li><b>Jitter</b> ukazuje, jak odezva kolísá. Vysoký jitter dělá trhané hovory.</li>
+      </ul>
+      <h2>Časté otázky</h2>
+    </div>
+    <div class="wrap narrow" style="margin-top:18px"><Faq items={faq} /></div>
+  </section>
+</Base>

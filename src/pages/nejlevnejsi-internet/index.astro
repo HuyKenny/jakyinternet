@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import Compare from '../../islands/Compare';
+import { internetTariffs, clientProviders, providerById, TECH, kc, mbps, cost24, VERIFIED, czDate, faqLd, crumbsLd, tariffLabel, type Tariff } from '../../lib/data';
+const cp = clientProviders();
+const priced = internetTariffs.filter((t) => cost24(t) != null);
+const by24 = [...priced].sort((a, b) => cost24(a)! - cost24(b)!);
+const now = (t: Tariff) => t.promo?.price ?? t.price!;
+const cheapest = by24[0];
+const cheapestNow = [...priced].sort((a, b) => now(a) - now(b))[0];
+const tiers = [100, 250, 500, 1000].map((min) => ({ min, t: by24.find((t) => (t.down ?? 0) >= min) })).filter((x) => x.t);
+const techs = (['optika', 'kabel', 'dsl', '5g', 'bezdrat'] as const).map((k) => ({ k, t: by24.find((t) => t.tech === k) })).filter((x) => x.t);
+const noCommit = by24.filter((t) => t.commitment === 0).slice(0, 3);
+const trap = [...priced].filter((t) => t.promo).sort((a, b) => (b.price! - b.promo!.price) - (a.price! - a.promo!.price))[0];
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Nejlevnější internet' }];
+const name = tariffLabel;
+const faq: [string, string][] = [
+  ['Jaký je nejlevnější internet na doma?', `Za první 2 roky vychází nejlevněji ${name(cheapest)}: ${kc(now(cheapest))} měsíčně${cheapest.promo ? ` po dobu ${cheapest.promo.months} měsíců, pak ${kc(cheapest.price!)}` : ''}, celkem ${kc(cost24(cheapest)!)}. Ceny jsme ověřili ${czDate(VERIFIED)}.`],
+  ['Proč neřadíte podle akční ceny?', `Akční cena platí jen pár měsíců. Například ${name(trap)} stojí ${kc(trap.promo!.price)} jen ${trap.promo!.months} měsíců, potom ${kc(trap.price!)}. Proto řadíme podle součtu za 24 měsíců.`],
+  ['Je nejlevnější internet i bez závazku?', noCommit.length ? `Ano. Nejlevnější tarify bez závazku jsou ${noCommit.map((t) => `${name(t)} (${kc(now(t))})`).join(', ')}.` : 'Většina levných tarifů má závazek.'],
+  ['Kde najdu levný internet na vesnici?', 'Tam, kam nevede optika, bývá nejlevnější místní bezdrátový poskytovatel nebo 5G internet domů. Místní firmy uvidíte na stránce své obce nebo po zadání <a href="/dostupnost-internetu/">adresy</a>.'],
+];
+---
+<Base title={`Nejlevnější internet na doma (${czDate(VERIFIED)})`} description={`Nejlevnější internet na doma od ${kc(now(cheapestNow))} měsíčně. Žebříček podle toho, kolik zaplatíte za 2 roky včetně konce akce, nejlevnější tarif pro každou rychlost a technologii.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Nejlevnější internet na doma" lead={`Nejnižší měsíční cena teď začíná na <b>${kc(now(cheapestNow))}</b>. Jenže akce končí, a tak řadíme podle toho, kolik zaplatíte za první 2 roky. Ceny ověřeny ${czDate(VERIFIED)}.`} />
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Nejlevnější podle rychlosti</h2><p>Pro každou rychlostní třídu tarif s nejnižší cenou za 24 měsíců.</p></div></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Rychlost aspoň</th><th>Tarif</th><th class="num">Měsíčně</th><th class="num">Po akci</th><th class="num">Za 2 roky</th><th></th></tr></thead>
+          <tbody>
+            {tiers.map(({ min, t }) => (
+              <tr><th>{mbps(min)}</th><td>{name(t!)} · {mbps(t!.down!)}</td><td class="num">{kc(now(t!))}</td><td class="num">{kc(t!.price!)}</td><td class="num"><b>{kc(cost24(t!)!)}</b></td>
+                <td><a class="btn btn-sm btn-soft" href={`/go/${t!.provider}/?t=${t!.id}&f=nejlevnejsi`} rel="sponsored nofollow noopener" target="_blank">Ověřit</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Nejlevnější podle typu připojení</h2></div></div>
+      <div class="grid grid-3">
+        {techs.map(({ k, t }) => (
+          <a class="card card-link tile" href={`/${TECH[k].slug}/`}>
+            <span class="chip chip-blue" style="justify-self:start">{TECH[k].label}</span>
+            <h3>{name(t!)}</h3>
+            <p><b style="color:var(--ink);font-size:1.3rem">{kc(now(t!))}</b> /měs. · {mbps(t!.down!)}<br />za 2 roky {kc(cost24(t!)!)}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="note note-warn"><b>Pozor na akční cenu.</b> {name(trap)} stojí {kc(trap.promo!.price)} jen {trap.promo!.months} měsíců, potom {kc(trap.price!)} měsíčně. Za 2 roky to dělá {kc(cost24(trap)!)}. Vždy se dívejte na cenu po akci a na délku závazku.</div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Všechny tarify od nejlevnějšího</h2><p>Zúžit můžete podle poskytovatele, rychlosti a ceny.</p></div><a class="btn" href="/dostupnost-internetu/">Co funguje na mé adrese</a></div>
+      <Compare client:visible tariffs={priced} providers={cp} from="nejlevnejsi" syncUrl={false} limit={9} init={{ sort: 'total' }} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

@@ -30,4 +30,4 @@ Na videohovory, zálohy fotek do cloudu a posílání velkých souborů potřebu
 
 ## Jak zjistit, kolik máte teď
 
-Spusťte náš [test rychlosti](/test-rychlosti/). Ideálně kabelem, nebo aspoň v místnosti s routerem. Pokud dostáváte výrazně méně, než máte ve smlouvě, změřte to certifikovaným ČTÚ NetTestem a reklamujte.
+Spusťte náš [test rychlosti](/mereni-rychlosti-internetu/). Ideálně kabelem, nebo aspoň v místnosti s routerem. Pokud dostáváte výrazně méně, než máte ve smlouvě, změřte to certifikovaným ČTÚ NetTestem a reklamujte.

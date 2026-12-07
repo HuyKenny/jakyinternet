@@ -164,6 +164,8 @@ def main() -> None:
             "v": f"{preposition(pad6)} {pad6}",
             "pop": pop.get(o["kod"], 0),
             "lat": round(lat, 5) if lat else None, "lon": round(lon, 5) if lon else None,
+            "x": round(o["pt"][0]) if o["pt"][0] is not None else None,
+            "y": round(o["pt"][1]) if o["pt"][0] is not None else None,
         })
         geo.append({"kod": o["kod"], "polys": o["polys"]})
 

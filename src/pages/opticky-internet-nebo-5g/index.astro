@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Compare from '../../islands/Compare';
+import { getEntry, render } from 'astro:content';
+import { tariffs, clientProviders, kc, mbps, coverage, crumbsLd } from '../../lib/data';
+const entry = (await getEntry('poradna', 'opticky-internet-vs-5g'))!;
+const { Content } = await render(entry);
+const pick = (k: string) => tariffs.filter((t) => t.tech === k);
+const stat = (k: string) => {
+  const ts = pick(k);
+  const p = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+  const s = ts.map((t) => t.down).filter((v): v is number => v != null);
+  return { n: ts.length, from: p.length ? Math.min(...p) : null, max: s.length ? Math.max(...s) : null };
+};
+const o = stat('optika'), g = stat('5g');
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Optický internet', url: '/opticky-internet/' }, { name: 'Optika, nebo 5G?' }];
+const ld = [crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'Article', headline: entry.data.title, description: entry.data.description, datePublished: entry.data.date.toISOString().slice(0, 10), image: entry.data.image ? `https://jakyinternet.cz${entry.data.image}` : undefined, author: { '@type': 'Organization', name: 'Jaký internet' } }];
+---
+<Base title="Optický internet, nebo 5G internet domů? Srovnání" description={entry.data.description} jsonld={ld} ogImage={entry.data.image}>
+  <PageHead crumbs={crumbs} title="Optický internet, nebo 5G internet domů?" lead={entry.data.description}>
+    <div class="split" style="margin-top:24px">
+      <div class="card"><span class="chip chip-blue">Optika</span><h3 style="margin-top:10px">{o.n} tarifů od {o.from ? kc(o.from) : '—'}</h3><p class="small muted" style="margin:0">až {o.max ? mbps(o.max) : '—'}, stabilní, nízký ping</p><p style="margin:12px 0 0"><a href="/opticky-internet/">Tarify optiky →</a></p></div>
+      <div class="card"><span class="chip chip-blue">5G domů</span><h3 style="margin-top:10px">{g.n} tarifů od {g.from ? kc(g.from) : '—'}</h3><p class="small muted" style="margin:0">bez technika, rychlost podle signálu</p><p style="margin:12px 0 0"><a href="/5g-internet-domu/">Tarify 5G →</a></p></div>
+    </div>
+  </PageHead>
+  <article class="section-tight">
+    <div class="wrap prose">
+      {entry.data.image && <figure class="figure"><img src={entry.data.image} alt={entry.data.imageAlt || ''} width="1200" height="675" />{entry.data.imageCredit && <figcaption>Foto: {entry.data.imageCredit}</figcaption>}</figure>}
+      <Content />
+    </div>
+  </article>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Optika a 5G vedle sebe</h2><p>Všechny tarify obou technologií, seřazené podle ceny za 2 roky.</p></div></div>
+      <Compare client:visible tariffs={[...pick('optika'), ...pick('5g')]} providers={clientProviders()} from="optika-vs-5g" syncUrl={false} limit={6} />
+    </div>
+  </section>
+</Base>

@@ -48,6 +48,8 @@ export interface Obec {
   pop: number;
   lat: number | null;
   lon: number | null;
+  x?: number | null;
+  y?: number | null;
 }
 
 export interface CovProvider { id?: string; name?: string; n: number; down: number; up: number }
@@ -150,4 +152,57 @@ export function clientProviders(): Record<string, Pick<Provider, 'id' | 'name' |
     out[p.id] = { id: p.id, name: p.name, color: p.color, ink: p.ink, aff: p.aff, check: p.check, logo };
   }
   return out;
+}
+
+export { regional };
+
+/** Weighted national stats per provider from municipality medians (no new data, just aggregation). */
+export function nationalStats(): Record<string, { n: number; down: number; up: number; obce: number }> {
+  const acc: Record<string, { w: [number, number][]; u: [number, number][]; obce: number }> = {};
+  for (const c of Object.values(coverage.obce)) {
+    for (const p of c.p) {
+      if (!p.id) continue;
+      const a = (acc[p.id] ??= { w: [], u: [], obce: 0 });
+      a.w.push([p.down, p.n]); a.u.push([p.up, p.n]); a.obce++;
+    }
+  }
+  const wmed = (xs: [number, number][]) => {
+    const s = [...xs].sort((a, b) => a[0] - b[0]);
+    const half = s.reduce((t, x) => t + x[1], 0) / 2;
+    let run = 0;
+    for (const [v, w] of s) { run += w; if (run >= half) return v; }
+    return 0;
+  };
+  return Object.fromEntries(Object.entries(acc).map(([id, a]) => [id, { n: a.w.reduce((t, x) => t + x[1], 0), down: wmed(a.w), up: wmed(a.u), obce: a.obce }]));
+}
+
+/** Median download per kraj (weighted by tests). */
+export function krajStats(): { kraj: string; n: number; down: number }[] {
+  const byKod = Object.fromEntries(obce.map((o) => [o.kod, o]));
+  const acc: Record<string, [number, number][]> = {};
+  for (const [kod, c] of Object.entries(coverage.obce)) {
+    const k = byKod[kod]?.kraj;
+    if (k) (acc[k] ??= []).push([c.down, c.n]);
+  }
+  return Object.entries(acc).map(([kraj, xs]) => {
+    const s = xs.sort((a, b) => a[0] - b[0]);
+    const tot = s.reduce((t, x) => t + x[1], 0);
+    let run = 0, med = 0;
+    for (const [v, w] of s) { run += w; if (run >= tot / 2) { med = v; break; } }
+    return { kraj, n: tot, down: med };
+  }).sort((a, b) => b.down - a.down);
+}
+
+const strip = (s: string) => s.replace(/<[^>]+>/g, '');
+export function faqLd(items: [string, string][]) {
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
+}
+export function crumbsLd(items: { name: string; url?: string }[]) {
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, ...(c.url ? { item: `https://jakyinternet.cz${c.url}` } : {}) })) };
+}
+export const internetTariffs = tariffs.filter((t) => t.tech !== 'iptv');
+/** "Provider Tariff" without doubling the brand when the tariff name already starts with it. */
+export function tariffLabel(t: Tariff): string {
+  const n = providerById[t.provider]?.name || '';
+  return t.name.toLowerCase().startsWith(n.toLowerCase()) ? t.name : `${n} ${t.name}`;
 }

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import Compare from '../../islands/Compare';
+import { tariffs, clientProviders, providerById, kc, mbps, faqLd, crumbsLd, tariffLabel } from '../../lib/data';
+const ts = tariffs.filter((t) => t.tech === '5g' || t.tech === 'bezdrat' || t.tech === 'dsl');
+const g5 = tariffs.filter((t) => t.tech === '5g');
+const free = ts.filter((t) => t.commitment === 0);
+const now = (t: (typeof ts)[number]) => t.promo?.price ?? t.price;
+const cheapest5g = g5.filter((t) => now(t) != null).sort((a, b) => now(a)! - now(b)!)[0];
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Internet na chatu' }];
+const faq: [string, string][] = [
+  ['Jaký internet na chatu?', `Nejjednodušší je 5G (nebo LTE) internet domů: modem se SIM kartou zapojíte do zásuvky a odvezete ho s sebou. ${cheapest5g ? `Ve srovnání začíná na ${kc(now(cheapest5g)!)} měsíčně (${tariffLabel(cheapest5g)}).` : ''} Pokud na chatě trávíte hodně času, vyplatí se bezdrátový internet s anténou od místního poskytovatele.`],
+  ['Dá se mít internet na chatu jen na léto?', `Ano, hledejte tarify bez závazku a měsíčně je zapínejte a vypínejte. Bez závazku je ve výběru ${free.length} tarifů. Alternativou jsou předplacená data v mobilu se sdílením.`],
+  ['Funguje 5G internet na chatě bez signálu?', 'Ne, potřebuje signál mobilní sítě. Před objednávkou se podívejte na mapu pokrytí operátora a vyzkoušejte rychlost v mobilu přímo na místě. Pomůže venkovní anténa na modem.'],
+  ['Kolik dat spotřebuji na chatě?', 'Víkend s filmy a videohovory snadno spotřebuje 20–50 GB. Proto doporučujeme tarify s neomezenými daty, které nabízí 5G internet domů.'],
+  ['Můžu si vzít internet z domova s sebou?', 'Pevné připojení (optika, kabel, DSL) ne, 5G modem ano. Někteří operátoři ale v podmínkách vyžadují používání na adrese uvedené ve smlouvě, přečtěte si je.'],
+];
+---
+<Base title="Internet na chatu: 5G modem, bezdrát a tarify bez závazku" description="Jaký internet na chatu nebo chalupu? Srovnání 5G internetu domů, bezdrátového připojení a DSL, tarify bez závazku, rady k signálu a anténě." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Internet na chatu a chalupu" lead="Na chatu většinou nevede optika ani kabel. Nejlépe tam funguje 5G modem do zásuvky, bezdrátový internet s anténou, nebo DSL po telefonní lince. Hlavně bez závazku, pokud jezdíte jen v sezóně." />
+  <section class="section-tight">
+    <div class="wrap grid grid-3">
+      <div class="card"><h3>5G / LTE modem</h3><ul class="checks"><li>zapojíte sami za pár minut</li><li>neomezená data</li><li>odvezete ho domů</li></ul><p class="small muted" style="margin:10px 0 0">Potřebuje dobrý signál mobilní sítě.</p></div>
+      <div class="card"><h3>Bezdrát s anténou</h3><ul class="checks"><li>stabilnější než mobilní signál</li><li>místní poskytovatelé, často levní</li><li>dobré pro celoroční chalupu</li></ul><p class="small muted" style="margin:10px 0 0">Anténu montuje technik, bývá závazek.</p></div>
+      <div class="card"><h3>DSL po telefonní lince</h3><ul class="checks"><li>dostupné skoro v každé obci</li><li>nezávislé na počasí</li></ul><p class="small muted" style="margin:10px 0 0">Na chatě musí být telefonní přípojka, rychlost záleží na vzdálenosti.</p></div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Tarify vhodné na chatu</h2><p>5G internet domů, bezdrát a DSL. Zaškrtněte „bez závazku“ přes filtr ceny a poskytovatele.</p></div><a class="btn" href="/dostupnost-internetu/">Co funguje na adrese chaty</a></div>
+      <Compare client:visible tariffs={ts} providers={clientProviders()} from="chata" syncUrl={false} init={{ sort: 'now' }} />
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <h2>Pět rad, než objednáte</h2>
+      <ol class="prose" style="padding-left:20px">
+        <li><b>Změřte signál na místě.</b> Pusťte <a href="/mereni-rychlosti-internetu/">měření rychlosti</a> v mobilu přímo na chatě, na každém operátorovi zvlášť.</li>
+        <li><b>Modem dejte k oknu nebo výš.</b> Rozdíl mezi přízemím a podkrovím bývá desítky Mb/s.</li>
+        <li><b>Venkovní anténa</b> pro 5G/LTE modem stojí pár stovek a dokáže zachránit slabý signál.</li>
+        <li><b>Bez závazku, nebo s pauzou.</b> Na sezónní provoz hledejte tarify, které jdou měsíčně vypnout.</li>
+        <li><b>Zeptejte se sousedů.</b> Místní bezdrátový poskytovatel bývá nejlepší volba, a na stránce obce ho najdete.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

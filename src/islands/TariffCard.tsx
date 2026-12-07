@@ -2,9 +2,9 @@ import type { Provider, Tariff } from '../lib/data';
 
 export type P = Pick<Provider, 'id' | 'name' | 'color' | 'ink' | 'aff' | 'check'> & { logo?: string };
 
-const TECH_SHORT: Record<string, string> = { optika: 'Optika', kabel: 'Kabel', dsl: 'DSL', '5g': '5G domů', bezdrat: 'Bezdrát', iptv: 'TV' };
+export const TECH_SHORT: Record<string, string> = { optika: 'Optika', kabel: 'Kabel', dsl: 'DSL', '5g': '5G domů', bezdrat: 'Bezdrát', iptv: 'Televize' };
 
-export const kc = (n: number) => n.toLocaleString('cs-CZ').replace(/ /g, ' ') + ' Kč';
+export const kc = (n: number) => n.toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč';
 export const mbps = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString('cs-CZ')} Gb/s` : `${n} Mb/s`);
 
 export function cost24(t: Tariff): number | null {
@@ -24,6 +24,10 @@ function speedPct(v: number) {
   return Math.max(6, Math.min(100, Math.round(p * 100)));
 }
 
+function speedParts(n: number): [string, string] {
+  return n >= 1000 ? [(n / 1000).toLocaleString('cs-CZ'), 'Gb/s'] : [String(n), 'Mb/s'];
+}
+
 export function BrandTile({ p, size = '' }: { p: P; size?: string }) {
   return (
     <span class={`brand ${size}${p.logo ? ' brand-logo' : ''}`} style={{ '--c': p.color, '--i': p.ink } as any} title={p.name}>
@@ -37,70 +41,62 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured }:
 }) {
   const total = cost24(t);
   const go = `/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from)}`;
+  const [sv, su] = t.down ? speedParts(t.down) : ['', ''];
+  const facts: string[] = [];
+  facts.push(t.commitment === 0 ? 'Bez závazku' : `Závazek ${t.commitment} měsíců`);
+  if (t.router) facts.push(/^(modem|router)/i.test(t.router) ? t.router[0].toUpperCase() + t.router.slice(1) : `Modem: ${t.router}`);
+  if (t.tv) facts.push(`${t.tv.name}${t.tv.included ? ' v ceně' : ''} (${t.tv.channels}+ kanálů)`);
+  else if (t.install) facts.push(/^instalace/i.test(t.install) ? t.install[0].toUpperCase() + t.install.slice(1) : `Instalace: ${t.install}`);
   return (
-    <article class="ticket" style={{ '--c': p.color } as any} data-tariff={t.id}>
-      <div class="ticket-bar" aria-hidden="true" />
-      <div class="ticket-body">
-        <div class="ticket-head">
-          <BrandTile p={p} />
-          <div style={{ minWidth: 0 }}>
-            <h3 class="ticket-name">{t.name}</h3>
-            <div class="ticket-meta">
-              {featured && <span class="chip chip-signal">{featured}</span>}
-              <span class="chip">{TECH_SHORT[t.tech]}</span>
-              {t.commitment === 0 ? <span class="chip chip-good">Bez závazku</span> : <span class="chip chip-plain">Závazek {t.commitment} měs.</span>}
-              {t.tv && <span class="chip chip-plain">TV {t.tv.channels}+ kanálů</span>}
-            </div>
-          </div>
-        </div>
-        <div>
-          {t.down ? (
-            <>
-              <div class="speed">{mbps(t.down)}<small>stahování</small></div>
-              <div class="small muted" style={{ marginTop: 4 }}>{t.up ? `odesílání ${mbps(t.up)}` : 'odesílání neuvádí'}</div>
-              <div class="speedbar" aria-hidden="true"><span style={{ width: `${speedPct(t.down)}%` }} /></div>
-            </>
-          ) : (
-            <div class="small muted">{t.tv ? `${t.tv.channels} kanálů` : '—'}</div>
-          )}
-        </div>
-        <div>
-          {t.price == null && !t.promo ? (
-            <>
-              <div class="price" style={{ fontSize: '1.15rem' }}>Cena podle adresy</div>
-              <div class="price-after">Poskytovatel ji ukáže po zadání adresy.</div>
-            </>
-          ) : (
-            <>
-              <div class="price">{kc(t.promo ? t.promo.price : t.price!)}<small> /měs.</small></div>
-              {t.promo && (
-                <div class="price-after">
-                  {t.promo.months} měs., pak <b>{t.price != null ? kc(t.price) : 'běžná cena dle adresy'}</b>
-                </div>
-              )}
-              {total != null && <div class="price-total">za 2 roky {kc(total)}</div>}
-            </>
-          )}
-        </div>
-        <div class="ticket-actions">
-          <a class="btn btn-primary btn-sm" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id}>
-            {t.price == null ? 'Ověřit adresu' : 'K nabídce'} →
-          </a>
-          {onCompare && (
-            <label class="btn btn-sm btn-ghost" style={{ cursor: 'pointer' }}>
-              <input type="checkbox" checked={compare} onChange={() => onCompare(t.id)} style={{ accentColor: 'var(--petrol)' }} /> Porovnat
-            </label>
-          )}
+    <article class={`tcard${featured ? ' is-best' : ''}${compare ? ' is-picked' : ''}`} data-tariff={t.id}>
+      {featured && <span class="badge">{featured}</span>}
+      <div class="tcard-head">
+        <BrandTile p={p} />
+        <div style={{ minWidth: 0 }}>
+          <h3>{t.name}</h3>
+          <div class="small">{p.name} · {TECH_SHORT[t.tech]}</div>
         </div>
       </div>
-      <div class="ticket-foot">
-        <span><b>Modem:</b> {t.router}</span>
-        <span><b>Instalace:</b> {t.install}</span>
-        {t.tv && <span><b>Televize:</b> {t.tv.name}{t.tv.included ? ' v ceně' : ''}</span>}
-        {t.note && <span>{t.note}</span>}
-        <span class="muted">
-          Ceník ověřen {czDate(t.verified)} · <a href={t.source} rel="nofollow noopener" target="_blank">zdroj</a>
-        </span>
+      {t.down ? (
+        <>
+          <div class="tcard-speed">
+            <strong>{sv}<small>{su}</small></strong>
+            <span>↓ stahování{t.up ? ` · ↑ ${mbps(t.up)}` : ''}</span>
+          </div>
+          <div class="speedbar" aria-hidden="true"><span style={{ width: `${speedPct(t.down)}%` }} /></div>
+        </>
+      ) : t.tv ? (
+        <div class="tcard-speed"><strong>{t.tv.channels}<small>kanálů</small></strong></div>
+      ) : null}
+      <div class="tcard-price">
+        {t.price == null && !t.promo ? (
+          <>
+            <div class="ask">Cena podle adresy</div>
+            <div class="after">Poskytovatel ji ukáže po zadání adresy.</div>
+          </>
+        ) : (
+          <>
+            <div class="price">{kc(t.promo ? t.promo.price : t.price!)}<small> /měs.</small></div>
+            {t.promo && <div class="after">prvních {t.promo.months} měs., pak <b>{t.price != null ? kc(t.price) : 'cena dle adresy'}</b></div>}
+            {total != null && <span class="total">za 2 roky {kc(total)}</span>}
+          </>
+        )}
+      </div>
+      <ul class="checks">{facts.map((f) => <li>{f}</li>)}</ul>
+      {t.note && <p class="small muted" style={{ padding: '10px 22px 0', margin: 0 }}>{t.note}</p>}
+      <div class="tcard-cta">
+        <a class="btn btn-primary btn-block" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id}>
+          {t.price == null ? 'Ověřit cenu na adrese' : 'Ověřit dostupnost'}
+        </a>
+        {onCompare && (
+          <label class="tcard-pick">
+            <input type="checkbox" checked={compare} onChange={() => onCompare(t.id)} /> Porovnat
+          </label>
+        )}
+      </div>
+      <div class="tcard-foot">
+        <span>Ceník ověřen {czDate(t.verified)}</span>
+        <a href={t.source} rel="nofollow noopener" target="_blank">zdroj</a>
       </div>
     </article>
   );

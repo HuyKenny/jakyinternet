@@ -29,6 +29,8 @@ CACHE = ROOT / "cache"
 UA = {"User-Agent": "jakyinternet-data/1.0 (+https://jakyinternet.cz)"}
 FIXED = {"LAN", "WLAN", "Ethernet"}
 CELL = 2000.0  # grid cell (m) for the polygon index
+GRID = 1000     # public measurement grid (m): address lookups aggregate the 3x3 cells around a point
+TILE = 20       # grid cells per tile side -> public/data/grid/<tx>_<ty>.json
 MIN_TESTS_PROVIDER = 3
 
 
@@ -82,6 +84,28 @@ def locate(x, y, idx, boxes):
     return None
 
 
+def write_grid(grid) -> None:
+    """Tiles of 1 km cells: {"cx_cy": [[provider id or "isp:Name", n, median down Mb/s], ...]}.
+    Only cells with >= 3 tests and providers with >= 2 tests (no single measurements are published)."""
+    out_dir = ROOT / "public/data/grid"
+    if out_dir.exists():
+        for f in out_dir.glob("*.json"):
+            f.unlink()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tiles: dict[tuple[int, int], dict[str, list]] = defaultdict(dict)
+    for (cx, cy), keys in grid.items():
+        if sum(len(v) for v in keys.values()) < 3:
+            continue
+        rows = [[k, len(v), round(statistics.median(v) / 1000)] for k, v in keys.items() if len(v) >= 2]
+        if not rows:
+            continue
+        rows.sort(key=lambda r: -r[1])
+        tiles[(cx // TILE, cy // TILE)][f"{cx}_{cy}"] = rows
+    for (tx, ty), cells in tiles.items():
+        (out_dir / f"{tx}_{ty}.json").write_text(json.dumps(cells, ensure_ascii=False, separators=(",", ":")))
+    print(f"grid tiles {len(tiles)} cells {sum(len(c) for c in tiles.values())}", file=sys.stderr)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--months", type=int, default=12)
@@ -97,6 +121,7 @@ def main() -> None:
 
     # (obec, key) -> list of (down, up)
     samples: dict[tuple[str, str], list[tuple[int, int]]] = defaultdict(list)
+    grid: dict[tuple[int, int], dict[str, list[int]]] = defaultdict(lambda: defaultdict(list))
     unknown_asn: dict[str, int] = defaultdict(int)
     used_months = []
     total = located = 0
@@ -135,6 +160,8 @@ def main() -> None:
                         unknown_asn[a] += 1
                         key = "jiny"
                     samples[(kod, key)].append((down, up))
+                    if key != "jiny":
+                        grid[(int(x // GRID), int(y // GRID))][key].append(down)
 
     per_obec: dict[str, dict] = defaultdict(lambda: {"n": 0, "p": [], "_d": []})
     for (kod, key), vals in samples.items():
@@ -167,6 +194,7 @@ def main() -> None:
         "generated": dt.date.today().isoformat(),
     }
     (ROOT / "data/coverage.json").write_text(json.dumps({"meta": meta, "obce": out}, ensure_ascii=False, separators=(",", ":")))
+    write_grid(grid)
     top_unknown = sorted(unknown_asn.items(), key=lambda kv: -kv[1])[:30]
     added = 0
     for a, c in unknown_asn.items():

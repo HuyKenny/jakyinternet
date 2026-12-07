@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import ObecSearch from '../islands/ObecSearch';
+import PlaceSearch from '../islands/PlaceSearch';
 ---
 <Base title="Stránka nenalezena" description="Tato stránka neexistuje." noindex>
   <section class="section">
     <div class="wrap" style="max-width:720px">
       <h1>Tady nic není</h1>
-      <p class="lead">Stránka se přesunula nebo nikdy neexistovala. Zkuste najít svou obec:</p>
-      <ObecSearch client:load />
+      <p class="lead">Stránka se přesunula nebo nikdy neexistovala. Zkuste najít internet podle adresy:</p>
+      <PlaceSearch client:load />
       <p style="margin-top:24px"><a href="/srovnani/">Nebo rovnou všechny tarify →</a></p>
     </div>
   </section>

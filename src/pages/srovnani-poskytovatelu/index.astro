@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProviderGrid from '../../components/ProviderGrid.astro';
+import Faq from '../../components/Faq.astro';
+import { BrandTile } from '../../islands/TariffCard';
+import { providers, tariffs, clientProviders, nationalStats, TECH, kc, mbps, cost24, faqLd, crumbsLd } from '../../lib/data';
+const cp = clientProviders();
+const nat = nationalStats();
+const rows = providers.filter((p) => p.id !== 'nejpripojeni').map((p) => {
+  const ts = tariffs.filter((t) => t.provider === p.id && t.tech !== 'iptv');
+  const now = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+  const c24 = ts.map(cost24).filter((v): v is number => v != null);
+  const speeds = ts.map((t) => t.down).filter((v): v is number => v != null);
+  return { p, ts, from: now.length ? Math.min(...now) : null, c24: c24.length ? Math.min(...c24) : null, max: speeds.length ? Math.max(...speeds) : null, noCommit: ts.some((t) => t.commitment === 0), nat: nat[p.id] };
+}).sort((a, b) => (b.nat?.n ?? 0) - (a.nat?.n ?? 0));
+const big = rows.filter((r) => r.nat).slice(0, 3);
+const fastest = rows.filter((r) => r.nat && r.nat.n > 500).sort((a, b) => b.nat!.down - a.nat!.down)[0];
+const cheapest = rows.filter((r) => r.c24 != null).sort((a, b) => a.c24! - b.c24!)[0];
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Srovnání poskytovatelů' }];
+const faq: [string, string][] = [
+  ['Který poskytovatel internetu je nejlepší?', `Záleží na tom, co u vás funguje. Podle počtu měření ČTÚ NetTest jsou největší ${big.map((r) => r.p.name).join(', ')}. Nejvyšší medián naměřeného stahování z velkých sítí má ${fastest ? `${fastest.p.name} (${mbps(fastest.nat!.down)})` : '—'}. Nejlevněji za 2 roky vychází ${cheapest ? `${cheapest.p.name} (od ${kc(cheapest.c24!)})` : '—'}.`],
+  ['Proč je naměřená rychlost nižší než rychlost tarifu?', 'Lidé měří i přes Wi-Fi, na starších zařízeních a s levnějšími tarify. Medián proto ukazuje, co zákazníci sítě typicky opravdu mají, ne strop tarifu. Pro srovnání sítí mezi sebou je to ale férové měřítko.'],
+  ['Jak poznám, kdo funguje na mé adrese?', 'Zadejte adresu v <a href="/dostupnost-internetu/">kontrole dostupnosti</a>. Ukážeme sítě, ze kterých lidé ve vašem okolí měřili, a odkazy na ověření přímo u poskytovatelů.'],
+  ['Vyplatí se menší regionální poskytovatel?', 'Často ano. Regionální sítě jako PODA, ÚVT nebo STARNET staví vlastní optiku a bývají levnější než velcí operátoři. Na stránce obce uvidíte i místní bezdrátové firmy.'],
+];
+---
+<Base title="Srovnání poskytovatelů internetu: ceny, rychlosti, pokrytí" description="Srovnání poskytovatelů internetu v Česku: O2, T-Mobile, Vodafone, PODA, ÚVT, STARNET a další. Ceny od, rychlosti tarifů, naměřená rychlost podle ČTÚ a počet obcí s pokrytím." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Srovnání poskytovatelů internetu" lead="Velcí operátoři i regionální sítě vedle sebe: od kolika stojí, jak rychlé tarify mají a hlavně kolik jejich zákazníci opravdu naměří. Naměřené hodnoty jsou mediány z otevřených dat ČTÚ NetTest za posledních 12 měsíců." />
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Poskytovatel</th><th>Technologie</th><th class="num">Cena od</th><th class="num">Za 2 roky od</th><th class="num">Nejrychlejší tarif</th><th class="num">Naměřený medián</th><th class="num">Obcí s měřením</th><th></th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th><a href={`/poskytovatele/${r.p.id}/`} class="row" style="flex-wrap:nowrap;color:var(--ink)"><BrandTile p={cp[r.p.id]} size="brand-sm" /> {r.p.name}</a></th>
+                <td>{r.p.techs.map((t) => TECH[t].short).join(', ')}</td>
+                <td class="num">{r.from != null ? kc(r.from) : 'dle adresy'}</td>
+                <td class="num">{r.c24 != null ? kc(r.c24) : '—'}</td>
+                <td class="num">{r.max ? mbps(r.max) : '—'}</td>
+                <td class="num">{r.nat ? mbps(r.nat.down) : '—'}</td>
+                <td class="num">{r.nat ? r.nat.obce.toLocaleString('cs-CZ') : '—'}</td>
+                <td><a class="btn btn-sm btn-soft" href={`/go/${r.p.id}/?f=srovnani-poskytovatelu`} rel="sponsored nofollow noopener" target="_blank">Ověřit</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">Ceny podle ceníků poskytovatelů, „za 2 roky“ = součet měsíčních plateb za 24 měsíců včetně konce akce. Naměřený medián = vážený medián stahování ze všech obcí, kde má síť aspoň 3 měření.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Profily poskytovatelů</h2><p>Tarify, ceny a seznam obcí, kde u poskytovatele lidé měří.</p></div></div>
+      <ProviderGrid />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

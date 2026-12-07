@@ -27,4 +27,4 @@ Jeden router na tři patra nestačí. Pomůže mesh systém, tedy několik jedno
 
 ## 5. Měříte špatně
 
-Změřte rychlost kabelem přímo u routeru. Když je kabelem v pořádku a přes Wi-Fi ne, je problém doma. Když je pomalé i kabelem, ozvěte se poskytovateli a změřte to [testem rychlosti](/test-rychlosti/) nebo ČTÚ NetTestem.
+Změřte rychlost kabelem přímo u routeru. Když je kabelem v pořádku a přes Wi-Fi ne, je problém doma. Když je pomalé i kabelem, ozvěte se poskytovateli a změřte to [testem rychlosti](/mereni-rychlosti-internetu/) nebo ČTÚ NetTestem.
