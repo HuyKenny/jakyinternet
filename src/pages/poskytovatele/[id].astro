@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compare from '../../islands/Compare';
+import { BrandTile } from '../../islands/TariffCard';
+import { providers, tariffs, coverage, obce, clientProviders, TECH, mbps, type Provider } from '../../lib/data';
+
+export function getStaticPaths() {
+  return providers.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: Provider };
+const cp = clientProviders();
+const ts = tariffs.filter((t) => t.provider === p.id);
+const byKod = Object.fromEntries(obce.map((o) => [o.kod, o]));
+const towns = Object.entries(coverage.obce)
+  .map(([kod, c]) => ({ o: byKod[kod], m: c.p.find((x) => x.id === p.id) }))
+  .filter((x) => x.o && x.m && x.m.n >= 10)
+  .sort((a, b) => b.o.pop - a.o.pop)
+  .slice(0, 30);
+const total = Object.values(coverage.obce).filter((c) => c.p.some((x) => x.id === p.id)).length;
+---
+<Base title={`${p.name}: tarify internetu, ceny a pokrytí`} description={`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`.slice(0, 300)}>
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/poskytovatele/">Poskytovatelé</a><span aria-hidden="true">/</span><span>{p.name}</span></nav>
+      <div style="display:flex;gap:18px;align-items:center;margin-bottom:12px"><BrandTile p={cp[p.id]} size="brand-lg" /><h1 style="margin:0">Internet {p.name}</h1></div>
+      <p class="lead">{p.blurb}</p>
+      <p style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href={`/go/${p.id}/?f=poskytovatel`} rel="sponsored nofollow noopener" target="_blank">Ověřit dostupnost u {p.name} →</a>
+        <a class="btn btn-ghost" href={p.pricelist} rel="nofollow noopener" target="_blank">Oficiální ceník</a>
+      </p>
+      <div class="ticket-meta" style="margin-top:6px">{p.techs.map((t) => <span class="chip">{TECH[t].label}</span>)}</div>
+    </div>
+  </section>
+  {ts.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <h2>Tarify {p.name}</h2>
+        <Compare client:visible tariffs={ts} providers={cp} from={`poskytovatel-${p.id}`} filters={ts.length > 6} syncUrl={false} init={{ sort: 'speed' }} />
+      </div>
+    </section>
+  )}
+  {towns.length > 0 && (
+    <section class="section-tight">
+      <div class="wrap">
+        <h2>Kde u {p.name} lidé měří</h2>
+        <p class="muted">V {total.toLocaleString('cs-CZ')} obcích jsou za posledních 12 měsíců měření ze sítě {p.name} (ČTÚ NetTest). Tady jsou největší z nich, s mediánem naměřeného stahování.</p>
+        <div class="cols" style="margin-top:12px">
+          {towns.map(({ o, m }) => <a href={`/internet/${o.slug}/`}>{o.nazev} <small>{mbps(m!.down)}</small></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

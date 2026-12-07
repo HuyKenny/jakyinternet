@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compare from '../../islands/Compare';
+import ObecSearch from '../../islands/ObecSearch';
+import { BrandTile } from '../../islands/TariffCard';
+import {
+  obcePages, coverage, providerById, providersIn, tariffsIn, localIsps, clientProviders, mbps, kc, cost24, monthName, czDate, VERIFIED, type Obec,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return obcePages.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Obec };
+const cov = coverage.obce[o.kod];
+const cp = clientProviders();
+const ps = providersIn(o);
+const ts = tariffsIn(o);
+const locals = localIsps(o);
+const months = coverage.meta.months;
+const period = `${monthName(months[0])} – ${monthName(months[months.length - 1])}`;
+const bars = cov.p.slice(0, 10);
+const maxDown = Math.max(...bars.map((b) => b.down), 1);
+const solid = cov.p.filter((p) => p.n >= 10);
+const fastest = (solid.length ? solid : cov.p).reduce((a, b) => (b.down > a.down ? b : a), cov.p[0]);
+const fastestName = fastest ? (fastest.id ? providerById[fastest.id].name : fastest.name) : '';
+const most = cov.p[0];
+const mostName = most ? (most.id ? providerById[most.id].name : most.name) : '';
+const priced = ts.filter((t) => cost24(t) != null);
+const cheapest = priced.length ? priced.reduce((a, b) => ((a.promo?.price ?? a.price!) <= (b.promo?.price ?? b.price!) ? a : b)) : null;
+const hasFiber = ts.some((t) => t.tech === 'optika');
+const neighbours = obcePages.filter((x) => x.okres === o.okres && x.kod !== o.kod).slice(0, 12);
+const crumbs = [
+  { name: 'Úvod', url: '/' },
+  { name: 'Internet podle obce', url: '/internet/' },
+  { name: `Internet ${o.v}`, url: `/internet/${o.slug}/` },
+];
+const faq: [string, string][] = [
+  [`Jaký internet je ${o.v} nejrychlejší?`, fastest
+    ? `Podle měření ČTÚ NetTest (${period}) naměřili lidé nejvyšší medián stahování u sítě ${fastestName}: ${mbps(fastest.down)} (${fastest.n} měření). Výsledky ovlivňuje i Wi-Fi a tarif, který si kdo platí. Nejrychlejší dostupnou technologii na adrese vždy potvrdí poskytovatel.`
+    : `Za poslední rok tu nemáme dost měření. Ověřte dostupnost u poskytovatelů níže.`],
+  [`Kolik stojí nejlevnější internet ${o.v}?`, cheapest
+    ? `Z tarifů, které tu dávají smysl, začíná nejnižší měsíční cena na ${kc(cheapest.promo?.price ?? cheapest.price!)} (${providerById[cheapest.provider].name} ${cheapest.name}${cheapest.promo ? `, akce na ${cheapest.promo.months} měsíců, pak ${cheapest.price != null ? kc(cheapest.price) : 'běžná cena'}` : ''}). Ceny jsme ověřili ${czDate(VERIFIED)}.`
+    : 'Ceny tu poskytovatelé ukazují až po zadání adresy.'],
+  [`Je ${o.v} dostupná optika?`, hasFiber
+    ? `Ano, v obci měří zákazníci poskytovatelů, kteří tu mají optickou nebo kabelovou síť. Optika ale nevede do každé ulice, proto si adresu ověřte přes tlačítko u tarifu.`
+    : `Podle dostupných dat tu velká optická síť není. Zkuste bezdrátový internet od místních poskytovatelů, DSL po telefonní lince nebo 5G internet domů.`],
+  [`Kolik poskytovatelů internetu ${o.v} funguje?`, `Měření rychlosti za posledních 12 měsíců pochází od ${cov.p.length} různých sítí${locals.length ? `, z toho ${locals.length} jsou menší místní a regionální poskytovatelé` : ''}. Celkem jde o ${cov.n.toLocaleString('cs-CZ')} měření z pevného připojení.`],
+];
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `https://jakyinternet.cz${c.url}` })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const where = o.dup ? `${o.v} (okres ${o.okres})` : o.v;
+const title = `Internet ${where}: srovnání poskytovatelů a tarifů`;
+const desc = `Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} sítí, medián naměřené rychlosti ${mbps(cov.down)}${cheapest ? `, tarify od ${kc(cheapest.promo?.price ?? cheapest.price!)}` : ''}. Srovnání bez vyplňování telefonu.`;
+---
+<Base title={title} description={desc} jsonld={jsonld}>
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace">
+        <a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/internet/">Internet podle obce</a><span aria-hidden="true">/</span><span>{o.nazev}</span>
+      </nav>
+      <h1>Internet {o.v}{o.dup && <span class="muted" style="font-size:0.55em;font-weight:600"> okres {o.okres}</span>}</h1>
+      <p class="lead">
+        {o.nazev} ({o.kraj}, okres {o.okres}). Za posledních 12 měsíců tu lidé změřili pevné připojení {cov.n.toLocaleString('cs-CZ')}×. Měření pochází od {cov.p.length} různých sítí.
+        Nejčastěji u {mostName}{fastest && fastestName !== mostName ? <>, nejvyšší medián měli zákazníci sítě {fastestName} ({mbps(fastest.down)})</> : null}.
+      </p>
+      <div class="panel stats" style="margin-top:18px">
+        <div class="stat"><b>{mbps(cov.down)}</b><span>medián stahování v obci</span></div>
+        <div class="stat"><b>{cov.p.length}</b><span>sítí s měřením</span></div>
+        <div class="stat"><b>{ts.length}</b><span>tarifů, které tu dávají smysl</span></div>
+        <div class="stat"><b>{cheapest ? kc(cheapest.promo?.price ?? cheapest.price!) : '—'}</b><span>nejnižší měsíční cena</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap grid grid-2" style="align-items:start">
+      <div class="panel" style="padding:20px">
+        <h2 style="font-size:1.3rem">Naměřené rychlosti podle sítě</h2>
+        <p class="small muted">Medián rychlosti stahování z měření ČTÚ NetTest, {period}. Měří se i přes Wi-Fi a s levnějšími tarify, takže tarif umí víc.</p>
+        <div class="mbars" style="margin-top:14px">
+          {bars.map((b) => {
+            const pr = b.id ? providerById[b.id] : null;
+            return (
+              <div class="mbar" style={`--c:${pr ? pr.color : '#0b5563'}`}>
+                <span class="mbar-name" title={`${b.n} měření`}>{pr ? pr.name : b.name}</span>
+                <span class="mbar-track"><span style={`width:${Math.max(5, Math.round((b.down / maxDown) * 100))}%`}></span></span>
+                <span class="mbar-val">{mbps(b.down)}</span>
+              </div>
+            );
+          })}
+        </div>
+        <p class="small muted" style="margin:14px 0 0">Počet měření u jednotlivých sítí: {bars.map((b) => `${b.id ? providerById[b.id].name : b.name} ${b.n}`).join(', ')}.</p>
+      </div>
+      <div>
+        <h2 style="font-size:1.3rem">Poskytovatelé {o.v}</h2>
+        <div class="grid" style="gap:10px;margin-top:12px">
+          {ps.map((x) => {
+            const p = providerById[x.id];
+            return (
+              <div class="card" style="display:flex;gap:14px;align-items:center;padding:14px">
+                <BrandTile p={cp[x.id]} />
+                <div style="flex:1;min-width:0">
+                  <strong><a href={`/poskytovatele/${p.id}/`} style="color:var(--ink)">{p.name}</a></strong>
+                  <div class="small muted">
+                    {x.why === 'mereni' ? `${x.measured!.n} měření, medián ${mbps(x.measured!.down)}` : x.why === 'pokryti' ? 'obec je v seznamu pokrytí poskytovatele' : 'celostátní nabídka (DSL, bezdrát nebo 5G)'}
+                  </div>
+                </div>
+                <a class="btn btn-sm" href={`/go/${p.id}/?f=obec-${o.slug}`} rel="sponsored nofollow noopener" target="_blank">Ověřit adresu</a>
+              </div>
+            );
+          })}
+        </div>
+        {locals.length > 0 && (
+          <div style="margin-top:18px">
+            <h3>Místní a regionální sítě</h3>
+            <p class="small muted" style="margin-bottom:8px">Menší poskytovatelé, ze kterých tu lidé měřili. Bývají levnější a pružnější, ceník mají na svém webu.</p>
+            <p>{locals.map((l, i) => <><span class="chip chip-plain" title={`${l.n} měření, medián ${mbps(l.down)}`}>{l.name} · {mbps(l.down)}</span>{i < locals.length - 1 ? ' ' : ''}</>)}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>Tarify, které {o.v} dávají smysl</h2>
+      <p class="muted">Celostátní DSL, 5G a bezdrát fungují skoro všude. Optiku a kabel ukazujeme tam, kde je podle měření poskytovatel opravdu má. Dostupnost na konkrétní adrese ověří až poskytovatel.</p>
+      <div style="margin-top:16px">
+        <Compare client:visible tariffs={ts} providers={cp} from={`obec-${o.slug}`} syncUrl={false} limit={8} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap" style="max-width:860px">
+      <h2>Časté otázky: internet {o.v}</h2>
+      <div class="faq" style="margin-top:14px">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      {neighbours.length > 0 && (
+        <>
+          <h2 style="font-size:1.3rem">Další obce v okrese {o.okres}</h2>
+          <div class="cols" style="margin:12px 0 24px">
+            {neighbours.map((n) => <a href={`/internet/${n.slug}/`}>Internet {n.v}</a>)}
+          </div>
+        </>
+      )}
+      <h2 style="font-size:1.3rem">Hledáte jinou obec?</h2>
+      <ObecSearch client:idle />
+    </div>
+  </section>
+</Base>

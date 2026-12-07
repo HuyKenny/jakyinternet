@@ -1,0 +1,125 @@
+[
+ {
+  "id": "o2",
+  "name": "O2",
+  "color": "#0050FF",
+  "ink": "#ffffff",
+  "web": "https://www.o2.cz/osobni/internet",
+  "check": "https://www.o2.cz/osobni/internet",
+  "pricelist": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "aff": null,
+  "blurb": "Největší síť v Česku: DSL přes síť CETIN, optika, kabel a 5G internet. Ke každému tarifu dostanete Oneplay Mini (50+ kanálů). Všechny tarify jsou bez závazku.",
+  "techs": [
+   "dsl",
+   "5g",
+   "optika",
+   "kabel"
+  ]
+ },
+ {
+  "id": "tmobile",
+  "name": "T-Mobile",
+  "color": "#E20074",
+  "ink": "#ffffff",
+  "web": "https://www.t-mobile.cz/internet-na-doma",
+  "check": "https://eshop.t-mobile.cz/tarify/internet",
+  "pricelist": "https://www.t-mobile.cz/dcpublic/Cenik_sluzeb_T-Mobile-II.pdf",
+  "aff": null,
+  "blurb": "Vlastní optická a kabelová síť ve městech, mimo ně DSL a bezdrátový internet přes LTE/5G s venkovní anténou.",
+  "techs": [
+   "optika",
+   "kabel",
+   "dsl",
+   "bezdrat"
+  ]
+ },
+ {
+  "id": "vodafone",
+  "name": "Vodafone",
+  "color": "#E60000",
+  "ink": "#ffffff",
+  "web": "https://www.vodafone.cz/internet/",
+  "check": "https://www.vodafone.cz/internet/",
+  "pricelist": "https://www.vodafone.cz/internet/",
+  "aff": "aface625",
+  "blurb": "Nejrozšířenější kabelová síť (bývalé UPC) až do 2 Gb/s, mimo kabel internet bez kabelu přes 5G modem GigaCube.",
+  "techs": [
+   "kabel",
+   "5g"
+  ]
+ },
+ {
+  "id": "poda",
+  "name": "PODA",
+  "color": "#34348C",
+  "ink": "#ffffff",
+  "web": "https://www.poda.cz/",
+  "check": "https://www.poda.cz/dostupnost/",
+  "pricelist": "https://www.poda.cz/internet/opticky-internet-do-bytu/",
+  "aff": "a86d04cf",
+  "blurb": "Regionální optika s rychlostí až 2 Gb/s a symetrickým uploadem, hlavně na Moravě, ve Slezsku, na Vysočině a v jižních Čechách. Bez závazku.",
+  "techs": [
+   "optika",
+   "bezdrat"
+  ]
+ },
+ {
+  "id": "uvt",
+  "name": "ÚVTnet",
+  "color": "#1D4E89",
+  "ink": "#ffffff",
+  "web": "https://uvtnet.cz/",
+  "check": "https://uvtnet.cz/dostupnost-pokryti/",
+  "pricelist": "https://uvtnet.cz/internet/",
+  "aff": "51dbb2b9",
+  "blurb": "Optika až 2,5 Gb/s, metalika a bezdrát v Praze a v 500+ obcích Středočeského kraje. Zařízení zapůjčí zdarma, bez závazku.",
+  "techs": [
+   "optika",
+   "bezdrat"
+  ]
+ },
+ {
+  "id": "starnet",
+  "name": "STARNET",
+  "color": "#E2183D",
+  "ink": "#ffffff",
+  "web": "https://www.starnet.cz/",
+  "check": "https://www.starnet.cz/dostupnost",
+  "pricelist": "https://www.starnet.cz/internet",
+  "aff": null,
+  "blurb": "Optická a bezdrátová síť po velké části Česka, silná hlavně v menších obcích.",
+  "techs": [
+   "optika",
+   "bezdrat"
+  ]
+ },
+ {
+  "id": "faster",
+  "name": "FASTER",
+  "color": "#6E1E25",
+  "ink": "#ffffff",
+  "web": "https://www.faster.cz/",
+  "check": "https://www.faster.cz/",
+  "pricelist": "https://www.faster.cz/",
+  "aff": null,
+  "blurb": "Brněnský poskytovatel optického a bezdrátového internetu pro Brno a okolí.",
+  "techs": [
+   "optika",
+   "bezdrat"
+  ]
+ },
+ {
+  "id": "nejpripojeni",
+  "name": "NejPřipojení",
+  "color": "#3E95F0",
+  "ink": "#ffffff",
+  "web": "https://nejpripojeni.cz/",
+  "check": "https://nejpripojeni.cz/",
+  "pricelist": "https://nejpripojeni.cz/iptv/",
+  "aff": "7dc84251",
+  "blurb": "Nezávislý zprostředkovatel menších i velkých poskytovatelů a vlastní internetová televize NejPřipojení TV bez závazku.",
+  "techs": [
+   "iptv"
+  ]
+ }
+]

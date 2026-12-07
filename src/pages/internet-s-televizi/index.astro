@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compare from '../../islands/Compare';
+import { tariffs, clientProviders } from '../../lib/data';
+const withTv = tariffs.filter((t) => t.tv && t.tech !== 'iptv');
+const iptv = tariffs.filter((t) => t.tech === 'iptv');
+const cp = clientProviders();
+---
+<Base title="Internet s televizí: balíčky a internetová TV" description="Internet s televizí v ceně od O2, PODA a dalších a samostatné internetové televize bez závazku. Srovnání cen včetně konce akce.">
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><span>Internet s televizí</span></nav>
+      <h1>Internet s televizí</h1>
+      <p class="lead">Televizi dnes nepotřebujete od stejné firmy jako internet. Ke každému tarifu O2 dostanete Oneplay Mini zdarma, PODA prodává balíček s TV a internetovou televizi pustíte na jakémkoli připojení.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>Internet, ke kterému je televize v ceně</h2>
+      <Compare client:visible tariffs={withTv} providers={cp} from="tv-balicky" syncUrl={false} limit={6} />
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>Samostatná internetová televize</h2>
+      <p class="muted">Funguje s internetem od kohokoli. Sledujete v aplikaci na televizi, mobilu nebo přes set-top box.</p>
+      <Compare client:visible tariffs={iptv} providers={cp} from="tv-iptv" filters={false} syncUrl={false} init={{ sort: 'now' }} />
+    </div>
+  </section>
+</Base>

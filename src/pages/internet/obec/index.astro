@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ObecSearch from '../../../islands/ObecSearch';
+import { providers, coverage, monthName } from '../../../lib/data';
+const pmap = Object.fromEntries(providers.map((p) => [p.id, { name: p.name, color: p.color }]));
+const months = coverage.meta.months;
+const period = `${monthName(months[0])} – ${monthName(months[months.length - 1])}`;
+---
+<Base title="Internet ve vaší obci" description="Poskytovatelé internetu a naměřené rychlosti ve vaší obci podle otevřených dat ČTÚ." noindex>
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/internet/">Internet podle obce</a></nav>
+      <h1 id="ob-h">Internet ve vaší obci</h1>
+      <p class="lead" id="ob-lead">Načítám data…</p>
+      <div class="grid grid-2" style="align-items:start;margin-top:18px">
+        <div class="panel" style="padding:20px">
+          <h2 style="font-size:1.3rem">Naměřené rychlosti podle sítě</h2>
+          <p class="small muted">Medián rychlosti stahování z měření ČTÚ NetTest, {period}.</p>
+          <div class="mbars" id="ob-bars" style="margin-top:14px"></div>
+        </div>
+        <div class="card">
+          <h2 style="font-size:1.3rem">Co dál</h2>
+          <p>V malých obcích bývá nejlepší volbou místní bezdrátový poskytovatel, DSL po telefonní lince, nebo 5G internet domů. Projděte si tarify:</p>
+          <p style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-sm" href="/bezdratovy-internet/">Bezdrátový internet</a>
+            <a class="btn btn-sm" href="/5g-internet-domu/">5G internet domů</a>
+            <a class="btn btn-sm" href="/dsl-internet/">DSL</a>
+          </p>
+          <p class="small muted">Chcete, aby vám nabídky menších poskytovatelů na adrese prověřil někdo za vás? <a href="/go/nejpripojeni/?f=obec-mala" rel="sponsored nofollow noopener" target="_blank">NejPřipojení.cz</a> to udělá zdarma. Kontakt dáváte až jim, ne nám.</p>
+        </div>
+      </div>
+      <h2 style="font-size:1.3rem;margin-top:32px">Jiná obec</h2>
+      <ObecSearch client:idle />
+    </div>
+  </section>
+  <script define:vars={{ pmap }}>
+    const kod = new URLSearchParams(location.search).get('kod');
+    const mb = (n) => (n >= 1000 ? (n / 1000).toLocaleString('cs-CZ') + ' Gb/s' : n + ' Mb/s');
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    fetch('/data/obec.json').then((r) => r.json()).then((d) => {
+      const o = d.obce[kod];
+      const lead = document.getElementById('ob-lead');
+      if (!o) { lead.textContent = 'Obec jsme nenašli. Zkuste ji vyhledat znovu.'; return; }
+      const [nazev, okres, kraj, v, pop, n, down, ps] = o;
+      document.title = 'Internet ' + v + ' | Jaký internet';
+      document.getElementById('ob-h').textContent = 'Internet ' + v;
+      lead.textContent = n
+        ? nazev + ' (okres ' + okres + ', ' + kraj + '): za posledních 12 měsíců ' + n + ' měření pevného připojení, medián stahování ' + mb(down) + '.'
+        : nazev + ' (okres ' + okres + '): za poslední rok tu nemáme dost měření. Celostátní DSL, bezdrát a 5G ale fungují skoro všude.';
+      const max = Math.max(1, ...ps.map((p) => p[3]));
+      document.getElementById('ob-bars').innerHTML = ps.length ? ps.slice(0, 10).map((p) => {
+        const pr = p[0] ? pmap[p[0]] : null;
+        return '<div class="mbar" style="--c:' + (pr ? pr.color : '#0b5563') + '"><span class="mbar-name" title="' + p[2] + ' měření">' + esc(pr ? pr.name : p[1]) + '</span><span class="mbar-track"><span style="width:' + Math.max(5, Math.round(p[3] / max * 100)) + '%"></span></span><span class="mbar-val">' + mb(p[3]) + '</span></div>';
+      }).join('') : '<p class="muted">Málo měření pro spolehlivý údaj.</p>';
+    });
+  </script>
+</Base>

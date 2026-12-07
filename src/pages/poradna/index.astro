@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('poradna')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Base title="Poradna: jak vybrat internet na doma" description="Návody a srovnání: optika vs. 5G, jak přejít k jinému poskytovateli, jakou rychlost potřebujete a na co si dát pozor ve smlouvě.">
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><span>Poradna</span></nav>
+      <h1>Poradna</h1>
+      <p class="lead">Krátké a praktické návody bez technického žargonu.</p>
+      <div class="grid grid-3" style="margin-top:22px">
+        {posts.map((p) => (
+          <a class="tech-card" href={`/poradna/${p.id}/`} style="padding:0;overflow:hidden">
+            {p.data.image && <img src={p.data.image} alt={p.data.imageAlt || ''} width="600" height="340" loading="lazy" style="width:100%;height:180px;object-fit:cover;border-bottom:2px solid var(--ink)" />}
+            <div style="padding:16px 18px 18px;display:grid;gap:8px"><h3>{p.data.title}</h3><p>{p.data.description}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

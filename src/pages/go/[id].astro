@@ -1,0 +1,41 @@
+---
+import { providers, tariffs, type Provider } from '../../lib/data';
+export function getStaticPaths() {
+  return providers.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: Provider };
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '').replace(/^eshop\./, '');
+const home = host(p.web);
+// tariff -> landing page on the provider's own site (deep link for eHub desturl)
+const dest = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && host(t.source) === home && !t.source.endsWith('.pdf')).map((t) => [t.id, t.source]));
+const cfg = { aff: p.aff, check: p.check, home, dest };
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer-when-downgrade" />
+    <title>Přesměrování na {p.name}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#12252c;background:#eef0ea}a{color:#0b5563}</style>
+  </head>
+  <body>
+    <p>Přesměrováváme vás na <a id="go" href={p.check} rel="sponsored nofollow">{p.name}</a>…</p>
+    <script is:inline define:vars={{ cfg }}>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var f = (q.get('f') || 'web').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
+        var target = cfg.dest[q.get('t') || ''] || cfg.check;
+        try { var h = new URL(target).hostname.replace(/^www\./, '').replace(/^eshop\./, ''); if (h !== cfg.home) target = cfg.check; } catch (e) { target = cfg.check; }
+        var url = target;
+        if (cfg.aff) {
+          url = 'https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=' + cfg.aff + '&data1=ji-' + encodeURIComponent(f) + '&desturl=' + encodeURIComponent(target);
+        }
+        document.getElementById('go').href = url;
+        try { window.dataLayer && window.dataLayer.push({ event: 'affiliate_click', provider: cfg.home, from: f }); } catch (e) {}
+        location.replace(url);
+      })();
+    </script>
+  </body>
+</html>

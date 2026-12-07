@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compare from '../../islands/Compare';
+import { tariffs, clientProviders, VERIFIED, czDate } from '../../lib/data';
+const internet = tariffs.filter((t) => t.tech !== 'iptv');
+---
+<Base title="Srovnání tarifů internetu na doma" description={`Všech ${internet.length} tarifů internetu na doma na jednom místě. Filtr podle rychlosti, ceny a technologie, porovnání vedle sebe a cena za 2 roky včetně konce akce.`}>
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><span>Srovnání tarifů</span></nav>
+      <h1>Srovnání tarifů internetu na doma</h1>
+      <p class="lead">{internet.length} tarifů od velkých operátorů i regionálních sítí. Výchozí řazení je podle toho, kolik zaplatíte za první dva roky, protože akční cena obvykle po půl roce nebo roce skončí. Ceníky jsme naposledy ověřili {czDate(VERIFIED)}.</p>
+      <p class="small muted">Kde máte který tarif dostupný, zjistíte na stránce <a href="/internet/">vaší obce</a>. Optika a kabel nejsou všude.</p>
+      <div style="margin-top:22px">
+        <Compare client:load tariffs={internet} providers={clientProviders()} from="srovnani" />
+      </div>
+    </div>
+  </section>
+</Base>

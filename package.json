@@ -1,0 +1,24 @@
+{
+  "name": "jakyinternet",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Jaký internet – nezávislé srovnání internetu domů podle obce, bez vyplňování e-mailu a telefonu",
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && astro build && node scripts/seo-lint.mjs",
+    "preview": "astro preview --port 4321"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "@cloudflare/speedtest": "^1.17.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/figtree": "^5.2.0",
+    "astro": "^7.4.13",
+    "preact": "^10.27.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.160.0"
+  }
+}

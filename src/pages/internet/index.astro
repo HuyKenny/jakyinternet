@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import ObecSearch from '../../islands/ObecSearch';
+import { obcePages, coverage } from '../../lib/data';
+
+const byKraj = new Map<string, typeof obcePages>();
+for (const o of [...obcePages].sort((a, b) => a.nazev.localeCompare(b.nazev, 'cs'))) {
+  const k = o.kraj || 'Ostatní';
+  if (!byKraj.has(k)) byKraj.set(k, []);
+  byKraj.get(k)!.push(o);
+}
+const kraje = [...byKraj.keys()].sort((a, b) => a.localeCompare(b, 'cs'));
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="Internet podle obce: kdo u vás nabízí připojení" description={`Přehled internetu pro ${obcePages.length.toLocaleString('cs-CZ')} obcí v Česku: poskytovatelé, naměřené rychlosti a tarify. Najděte svou obec, bez zadávání telefonu.`}>
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><span>Internet podle obce</span></nav>
+      <h1>Internet podle obce</h1>
+      <p class="lead">Napište obec a uvidíte, ze kterých sítí tam lidé měří rychlost a které tarify tam dávají smysl. Najdete tu všech {Object.keys(coverage.obce).length.toLocaleString('cs-CZ')} obcí s měřením. Větší obce mají vlastní přehled a jsou v seznamu níže.</p>
+      <div style="margin:22px 0 10px"><ObecSearch client:load /></div>
+      <div class="az">{kraje.map((k) => <a href={`#${slug(k)}`}>{k.replace(' kraj', '')}</a>)}</div>
+      {kraje.map((k) => (
+        <section style="margin-top:28px" id={slug(k)}>
+          <h2 style="font-size:1.35rem">{k}</h2>
+          <div class="cols">{byKraj.get(k)!.map((o) => <a href={`/internet/${o.slug}/`}>{o.nazev}</a>)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

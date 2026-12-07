@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BrandTile } from '../../islands/TariffCard';
+import { providers, tariffs, coverage, clientProviders, TECH, kc } from '../../lib/data';
+const cp = clientProviders();
+const reach = (id: string) => Object.values(coverage.obce).filter((c) => c.p.some((p) => p.id === id)).length;
+---
+<Base title="Poskytovatelé internetu v Česku" description="O2, T-Mobile, Vodafone, PODA, ÚVTnet, STARNET a další: technologie, tarify, ceny a v kolika obcích u nich lidé měří rychlost.">
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><span>Poskytovatelé</span></nav>
+      <h1>Poskytovatelé internetu</h1>
+      <p class="lead">Velcí operátoři i regionální sítě, které v Česku stavějí optiku. U každého uvádíme, v kolika obcích u něj lidé za poslední rok měřili rychlost.</p>
+      <div class="grid grid-2" style="margin-top:22px">
+        {providers.map((p) => {
+          const ts = tariffs.filter((t) => t.provider === p.id);
+          const from = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+          const r = reach(p.id);
+          return (
+            <a class="tech-card" href={`/poskytovatele/${p.id}/`}>
+              <div style="display:flex;gap:14px;align-items:center"><BrandTile p={cp[p.id]} /><h3>{p.name}</h3></div>
+              <p>{p.blurb}</p>
+              <div class="ticket-meta">
+                {p.techs.map((t) => <span class="chip">{TECH[t].short}</span>)}
+                {from.length > 0 && <span class="chip chip-signal">od {kc(Math.min(...from))}</span>}
+                {r > 0 && <span class="chip chip-plain">měření v {r.toLocaleString('cs-CZ')} obcích</span>}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Base>

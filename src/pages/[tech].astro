@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Compare from '../islands/Compare';
+import TechIcon from '../components/TechIcon.astro';
+import { tariffs, clientProviders, TECH, kc, type Tech } from '../lib/data';
+
+const COPY: Record<string, { title: string; h1: string; intro: string; pros: string[]; cons: string[]; who: string }> = {
+  optika: {
+    title: 'Optický internet: srovnání tarifů a cen', h1: 'Optický internet',
+    intro: 'Optika vede světlo skleněným vláknem až k vám do bytu. Je nejrychlejší a nejstabilnější, nevadí jí počasí ani vzdálenost od ústředny a upload bývá stejně rychlý jako download.',
+    pros: ['rychlost až 2 Gb/s, symetrický upload', 'nízká odezva (ping) pro hry a videohovory', 'rychlost večer nekolísá'],
+    cons: ['nevede všude, hlavně ve městech a sídlištích', 'do rodinného domu může být nutný výkop přípojky'],
+    who: 'Pro domácnosti, kde se streamuje, hraje a pracuje z domova zároveň, a pro každého, kdo nahrává velké soubory.',
+  },
+  kabel: {
+    title: 'Kabelový internet: srovnání tarifů', h1: 'Kabelový internet',
+    intro: 'Kabelový internet jde koaxiálním rozvodem kabelové televize, typicky v panelových a bytových domech. Download je srovnatelný s optikou, upload bývá výrazně pomalejší.',
+    pros: ['vysoké rychlosti stahování až 2 Gb/s', 'v domech s rozvodem jednoduchá instalace'], cons: ['pomalejší odesílání', 'jen v domech napojených na kabelovou síť'],
+    who: 'Pro byty v domech s rozvodem kabelové televize (Vodafone, dřív UPC).',
+  },
+  dsl: {
+    title: 'DSL internet po telefonní lince: tarify a ceny', h1: 'DSL internet',
+    intro: 'DSL využívá měděnou telefonní linku sítě CETIN. Je dostupné skoro v každé obci, ale rychlost závisí na vzdálenosti od rozvaděče: někde dostanete 250 Mb/s, jinde 20 Mb/s.',
+    pros: ['dostupné téměř všude', 'stabilní, nezávislé na signálu'], cons: ['rychlost se liší adresu od adresy', 'upload bývá nízký'],
+    who: 'Tam, kde není optika ani kabel a chcete pevné připojení bez antény.',
+  },
+  '5g': {
+    title: '5G internet domů: srovnání tarifů', h1: '5G internet domů',
+    intro: 'Modem se SIM kartou zapojíte do zásuvky a internet jede přes mobilní síť. Bez technika, bez vrtání, s neomezenými daty. Rychlost záleží na signálu v místě a na vytížení vysílače.',
+    pros: ['zapojíte sami za pár minut', 'můžete ho vzít s sebou na chatu', 'dostupné i tam, kam nevede kabel'], cons: ['rychlost kolísá podle signálu a večerního vytížení', 'vyšší odezva než u optiky'],
+    who: 'Pro podnájmy, chaty a místa, kam se nevyplatí natahovat kabel.',
+  },
+  bezdrat: {
+    title: 'Bezdrátový internet (anténa): tarify a poskytovatelé', h1: 'Bezdrátový internet',
+    intro: 'Na střeše nebo fasádě je malá anténa, která míří na vysílač poskytovatele. V Česku tak funguje stovky místních firem a pro vesnice je to často nejrychlejší dostupná volba.',
+    pros: ['dostupné i na vesnicích a samotách', 'místní poskytovatel bývá levnější a ochotný'], cons: ['potřebuje přímou viditelnost na vysílač', 'instalace antény technikem'],
+    who: 'Pro rodinné domy mimo dosah optiky. Na stránce vaší obce uvidíte i místní bezdrátové poskytovatele.',
+  },
+};
+export function getStaticPaths() {
+  return (['optika', 'kabel', 'dsl', '5g', 'bezdrat'] as Tech[]).map((k) => ({ params: { tech: TECH[k].slug }, props: { k } }));
+}
+const { k } = Astro.props as { k: Tech };
+const c = COPY[k];
+const ts = tariffs.filter((t) => t.tech === k);
+const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+---
+<Base title={c.title} description={`${c.intro.split('. ')[0]}. Srovnání ${ts.length} tarifů${prices.length ? ` od ${kc(Math.min(...prices))} měsíčně` : ''}, ceny po akci a dostupnost podle obce.`}>
+  <section class="section-tight">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/srovnani/">Srovnání</a><span aria-hidden="true">/</span><span>{c.h1}</span></nav>
+      <div style="display:flex;gap:14px;align-items:center"><span class="tech-ico" style="width:52px;height:52px"><TechIcon tech={k} size={28} /></span><h1 style="margin:0">{c.h1}</h1></div>
+      <p class="lead" style="margin-top:14px">{c.intro}</p>
+      <div class="grid grid-3" style="margin:20px 0 8px">
+        <div class="card"><h3>Výhody</h3><ul style="margin:0;padding-left:18px">{c.pros.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card"><h3>Nevýhody</h3><ul style="margin:0;padding-left:18px">{c.cons.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card"><h3>Pro koho</h3><p style="margin:0">{c.who}</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>Tarify: {c.h1.toLowerCase()}</h2>
+      <Compare client:visible tariffs={ts} providers={clientProviders()} from={`tech-${k}`} filters={ts.length > 6} syncUrl={false} />
+    </div>
+  </section>
+</Base>

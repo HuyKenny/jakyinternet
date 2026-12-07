@@ -1,0 +1,67 @@
+name: build-deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'pipeline/**']
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: 'Rychlá oprava: jen build + deploy (bez kontroly SEO a stáří cen)'
+        type: boolean
+        default: true
+      target:
+        description: 'Kam nasadit'
+        type: choice
+        options: [production, staging]
+        default: production
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0
+      - name: Secret scan (gitleaks)
+        if: ${{ !inputs.quick }}
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build
+        env:
+          PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
+          PUBLIC_ENV: ${{ inputs.target == 'staging' && 'staging' || 'production' }}
+          QUICK: ${{ inputs.quick && '1' || '' }}
+        run: |
+          if [ -n "$QUICK" ]; then npx astro build; else npm run build; fi
+          echo "files: $(find dist -type f | wc -l)"
+          test "$(find dist -type f | wc -l)" -lt 19000
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          BRANCH=main
+          [ "${{ inputs.target }}" = "staging" ] && BRANCH=staging
+          npx wrangler pages deploy dist --project-name=jakyinternet --branch=$BRANCH --commit-hash=$(git rev-parse HEAD) --commit-dirty=true

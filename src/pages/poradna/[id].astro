@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('poradna')).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const d = p.data.date;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: p.data.title, description: p.data.description,
+  datePublished: d.toISOString().slice(0, 10), author: { '@type': 'Organization', name: 'Jaký internet' },
+  ...(p.data.image ? { image: new URL(p.data.image, 'https://jakyinternet.cz').toString() } : {}),
+};
+---
+<Base title={p.data.title} description={p.data.description} jsonld={jsonld} ogImage={p.data.image}>
+  <article class="section-tight">
+    <div class="wrap prose">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><a href="/poradna/">Poradna</a></nav>
+      <h1>{p.data.title}</h1>
+      <p class="muted small">Aktualizováno {d.getDate()}. {d.getMonth() + 1}. {d.getFullYear()}</p>
+      {p.data.image && (
+        <figure style="margin:20px 0">
+          <img src={p.data.image} alt={p.data.imageAlt || ''} width="1200" height="675" style="width:100%;height:auto" />
+          {p.data.imageCredit && <figcaption class="small muted" style="margin-top:6px">Foto: {p.data.imageCredit}</figcaption>}
+        </figure>
+      )}
+      <Content />
+      <div class="card" style="margin-top:32px;border-color:var(--ink)">
+        <p style="margin:0 0 10px"><b>Chcete vědět, co je dostupné u vás?</b> Najděte svou obec a uvidíte poskytovatele i naměřené rychlosti.</p>
+        <a class="btn btn-primary btn-sm" href="/internet/">Najít obec</a>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { providers, coverage, VERIFIED, czDate, monthName } from '../../lib/data';
+const aff = providers.filter((p) => p.aff).map((p) => p.name);
+const months = coverage.meta.months;
+---
+<Base title="Jak srovnáváme internet" description="Odkud bereme ceny a rychlosti, jak počítáme cenu za 2 roky a jak na webu vyděláváme. Metodika srovnání internetu Jaký internet.">
+  <section class="section-tight">
+    <div class="wrap prose">
+      <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Úvod</a><span aria-hidden="true">/</span><span>Jak srovnáváme</span></nav>
+      <h1>Jak srovnáváme</h1>
+      <p class="lead">Chceme, abyste si internet vybrali sami, ne podle toho, kdo vám zavolá první. Proto u nás nikde nevyplňujete e-mail ani telefon.</p>
+
+      <h2>Ceny tarifů</h2>
+      <p>Ceny bereme z oficiálních ceníků a webů poskytovatelů a procházíme je jednou měsíčně. Naposledy jsme je ověřili {czDate(VERIFIED)}. U každého tarifu najdete odkaz na zdroj. Když se cena dá zjistit jen po zadání adresy (např. ÚVTnet nebo STARNET), napíšeme to rovnou a nic si nedomýšlíme.</p>
+
+      <h2>Cena za 2 roky</h2>
+      <p>Akční cena bývá jen na 6 nebo 12 měsíců. Proto u každého tarifu sčítáme měsíční poplatky za prvních 24 měsíců: akční měsíce plus běžnou cenu po skončení akce. Podle téhle částky výchozí řazení tarify seřadí. Modem a instalaci uvádíme zvlášť pod tarifem, protože je často nemusíte platit (vlastní modem, akce na instalaci).</p>
+
+      <h2>Kdo u vás opravdu funguje</h2>
+      <p>Používáme otevřená data <a href="https://nettest.ctu.gov.cz/cs/Opendata" rel="noopener" target="_blank">ČTÚ NetTest</a> (licence CC BY 4.0). Každé měření obsahuje polohu a síť, ze které proběhlo. Bereme jen měření z pevného připojení (kabel nebo Wi-Fi), zařadíme je do obce podle hranic z RÚIAN a spočítáme, kolik měření a jaký medián rychlosti má která síť. Aktuální data jsou za období {monthName(months[0])} až {monthName(months[months.length - 1])}, celkem {coverage.meta.tests.toLocaleString('cs-CZ')} měření.</p>
+      <p>Naměřená rychlost je obvykle nižší než rychlost tarifu: hodně lidí měří přes Wi-Fi a s levnějším tarifem. Pro srovnání sítí v jedné obci se ale hodí dobře. Firemní sítě, VPN a cloudové služby z dat vyřazujeme. Sítě, ze kterých přišla méně než 3 měření, neukazujeme.</p>
+      <p>Přesnou dostupnost na vaší adrese zná jen poskytovatel. Proto u tarifů vedeme odkaz rovnou na ověření adresy.</p>
+
+      <h2 id="provize">Jak na webu vyděláváme</h2>
+      <p>Když přes náš odkaz objednáte internet u některých poskytovatelů (teď {aff.join(', ')}), dostaneme od nich provizi. Vás to nic nestojí a cena je stejná. Na pořadí tarifů to vliv nemá: řadíme podle ceny a rychlosti a ukazujeme i poskytovatele, se kterými spolupráci nemáme, třeba O2 a T-Mobile. Odkazy s provizí mají v kódu označení <code>rel="sponsored"</code>.</p>
+
+      <h2>Našli jste chybu?</h2>
+      <p>Napište nám na <a href="mailto:info@jakyinternet.cz">info@jakyinternet.cz</a>. Opravujeme do pár dnů.</p>
+    </div>
+  </section>
+</Base>

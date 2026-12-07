@@ -1,0 +1,152 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+  jsonld?: object | object[];
+  ogImage?: string;
+}
+const { title, description, noindex = false, jsonld, ogImage = '/og.png' } = Astro.props;
+const site = 'https://jakyinternet.cz';
+const canonical = new URL(Astro.url.pathname, site).toString();
+const fullTitle = title.includes('Jaký internet') ? title : `${title} | Jaký internet`;
+const gtm = import.meta.env.PUBLIC_GTM_ID || '';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/srovnani/', label: 'Srovnání tarifů' },
+  { href: '/internet/', label: 'Podle obce' },
+  { href: '/poskytovatele/', label: 'Poskytovatelé' },
+  { href: '/internet-s-televizi/', label: 'Internet + TV' },
+  { href: '/test-rychlosti/', label: 'Test rychlosti' },
+  { href: '/poradna/', label: 'Poradna' },
+];
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#12252c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="Jaký internet" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+    {gtm && (
+      <script is:inline define:vars={{ gtm }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        var c = null; try { c = localStorage.getItem('ji-consent'); } catch (e) {}
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: c === 'yes' ? 'granted' : 'denied', wait_for_update: 500 });
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);
+      </script>
+    )}
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#obsah" class="sr-only">Přeskočit na obsah</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="/" class="logo" aria-label="Jaký internet – úvod"><Logo /> <span>jaký<b>internet</b></span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav class="nav" id="nav" aria-label="Hlavní menu">
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="obsah"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="logo" style="color:#fff"><Logo /> <span>jaký<b>internet</b></span></a>
+            <p style="margin-top:14px;max-width:34ch">Nezávislé srovnání internetu domů. Tarify vybíráte sami a nikde po vás nechceme e-mail ani telefon.</p>
+          </div>
+          <div>
+            <h4>Srovnání</h4>
+            <ul>
+              <li><a href="/srovnani/">Všechny tarify</a></li>
+              <li><a href="/opticky-internet/">Optický internet</a></li>
+              <li><a href="/5g-internet-domu/">5G internet domů</a></li>
+              <li><a href="/bezdratovy-internet/">Bezdrátový internet</a></li>
+              <li><a href="/dsl-internet/">DSL internet</a></li>
+              <li><a href="/internet-s-televizi/">Internet s televizí</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Města</h4>
+            <ul>
+              <li><a href="/internet/praha/">Internet v Praze</a></li>
+              <li><a href="/internet/brno/">Internet v Brně</a></li>
+              <li><a href="/internet/ostrava/">Internet v Ostravě</a></li>
+              <li><a href="/internet/plzen/">Internet v Plzni</a></li>
+              <li><a href="/internet/">Všechny obce</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>O webu</h4>
+            <ul>
+              <li><a href="/jak-srovnavame/">Jak srovnáváme</a></li>
+              <li><a href="/test-rychlosti/">Test rychlosti</a></li>
+              <li><a href="/poradna/">Poradna</a></li>
+              <li><a href="/kontakt/">Kontakt</a></li>
+              <li><a href="/ochrana-osobnich-udaju/">Ochrana údajů a cookies</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} jakyinternet.cz · Některé odkazy jsou partnerské, na pořadí tarifů to nemá vliv. <a href="/jak-srovnavame/#provize">Víc o tom</a>.</span>
+          <span>Měření rychlosti: ČTÚ NetTest (CC BY 4.0) · Obce: RÚIAN ČÚZK</span>
+        </div>
+      </div>
+    </footer>
+    {gtm && (
+      <div class="consent panel" id="consent" role="dialog" aria-label="Souhlas s měřením návštěvnosti">
+        <p>Návštěvnost měříme přes Google Analytics, a to jen když souhlasíte. Reklamní cookies nepoužíváme.</p>
+        <button class="btn btn-sm btn-petrol" data-consent="yes" type="button">Souhlasím</button>
+        <button class="btn btn-sm btn-ghost" data-consent="no" type="button">Nesouhlasím</button>
+      </div>
+    )}
+    <script>
+      const t = document.querySelector<HTMLButtonElement>('.nav-toggle');
+      const n = document.getElementById('nav');
+      t?.addEventListener('click', () => {
+        const open = n?.classList.toggle('open');
+        t.setAttribute('aria-expanded', String(!!open));
+      });
+      const bar = document.getElementById('consent');
+      if (bar) {
+        let c: string | null = null;
+        try { c = localStorage.getItem('ji-consent'); } catch {}
+        if (!c) bar.classList.add('show');
+        bar.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+          b.addEventListener('click', () => {
+            const v = b.dataset.consent!;
+            try { localStorage.setItem('ji-consent', v); } catch {}
+            const w = window as any;
+            if (v === 'yes' && typeof w.gtag === 'function') w.gtag('consent', 'update', { analytics_storage: 'granted' });
+            bar.classList.remove('show');
+          }),
+        );
+        document.querySelectorAll('[data-open-consent]').forEach((a) =>
+          a.addEventListener('click', (e) => { e.preventDefault(); bar.classList.add('show'); }),
+        );
+      }
+    </script>
+  </body>
+</html>
