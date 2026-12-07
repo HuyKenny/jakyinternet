@@ -2,6 +2,9 @@
 title: "Jak změnit poskytovatele internetu bez výpadku"
 description: "Výpověď, termíny, vrácení modemu. Postup krok za krokem, aby vám internet nevypadl ani na den."
 date: 2026-12-07
+image: "/img/poradna/jak-zmenit-poskytovatele-internetu.webp"
+imageAlt: "Malý Wi-Fi router na dřevěném stole"
+imageCredit: "Pascal / Pexels"
 ---
 
 Většina tarifů je dnes **bez závazku** s výpovědní lhůtou 30 dní. Přechod je proto jednoduchý, jen je potřeba dodržet pořadí.

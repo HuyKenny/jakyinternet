@@ -2,6 +2,9 @@
 title: "Jakou rychlost internetu potřebuji? Tabulka podle domácnosti"
 description: "Kolik megabitů stačí na Netflix, home office a hraní. Proč víc než 500 Mb/s většina domácností nevyužije."
 date: 2026-12-07
+image: "/img/poradna/jakou-rychlost-internetu-potrebuji.webp"
+imageAlt: "Rodina v obýváku, každý u svého notebooku"
+imageCredit: "cottonbro studio / Pexels"
 ---
 
 Prodejci rádi nabízejí gigabit. Ve skutečnosti rozhoduje, **kolik lidí je online najednou** a co dělají. Tady je orientační tabulka.

@@ -2,6 +2,9 @@
 title: "Akční cena internetu: kolik opravdu zaplatíte po skončení akce"
 description: "299 Kč na rok, pak 699 Kč. Jak počítat skutečnou cenu internetu a proč srovnáváme cenu za dva roky."
 date: 2026-12-07
+image: "/img/poradna/akcni-cena-internetu.webp"
+imageAlt: "Kalkulačka a vyúčtování s poznámkami zaplaceno a k úhradě"
+imageCredit: "Tara Winstead / Pexels"
 ---
 
 Skoro každý velký operátor teď láká na nízkou cenu „na prvních 6 (nebo 12) měsíců“. Po akci se cena zvedne, někdy na dvojnásobek. Proto u nás vidíte vždy obě ceny a hlavně **součet za 24 měsíců**.

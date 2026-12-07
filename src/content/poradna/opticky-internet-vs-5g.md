@@ -2,6 +2,9 @@
 title: "Optický internet, nebo 5G internet domů? Srovnání bez marketingu"
 description: "Kdy vyhraje optika a kdy stačí modem do zásuvky. Rychlost, odezva, stabilita a cena v jedné tabulce."
 date: 2026-12-07
+image: "/img/poradna/opticky-internet-vs-5g.webp"
+imageAlt: "Detail optických kabelů a konektorů v rozvaděči"
+imageCredit: "Brett Sayles / Pexels"
 ---
 
 5G internet domů se prodává jako náhrada pevného připojení. Někde to platí, jinde ne. Hlavní rozdíl: **optika má vlastní kabel jen pro vás, 5G sdílíte s okolím na jednom vysílači.**

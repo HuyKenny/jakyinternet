@@ -2,6 +2,9 @@
 title: "Internet na vesnici a na samotě: co funguje, když nevede optika"
 description: "Bezdrát od místní firmy, DSL, 5G modem nebo satelit. Jak vybrat podle toho, co u vás lidé opravdu naměřili."
 date: 2026-12-07
+image: "/img/poradna/internet-na-vesnici.webp"
+imageAlt: "Vesnice s rodinnými domy mezi poli"
+imageCredit: "Thomas P / Pexels"
 ---
 
 Ve městech je výběr velký, na vesnici jde hlavně o to, **co u vás vůbec funguje**. Možnosti jsou čtyři.

@@ -2,6 +2,9 @@
 title: "Proč mi doma jde Wi-Fi pomalu, i když mám rychlý tarif"
 description: "Pět nejčastějších důvodů, proč nedostáváte rychlost ze smlouvy, a co s tím udělat dřív, než budete měnit poskytovatele."
 date: 2026-12-07
+image: "/img/poradna/pomala-wifi-doma.webp"
+imageAlt: "Muž se sluchátky se rozčiluje nad pomalým připojením u notebooku"
+imageCredit: "Gustavo Fring / Pexels"
 ---
 
 Než začnete reklamovat nebo měnit poskytovatele, zkontrolujte tyhle věci. Problém s rychlostí bývá velmi často přímo u vás doma.
