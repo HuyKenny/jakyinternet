@@ -50,7 +50,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Build
         env:
-          PUBLIC_GTM_ID: ${{ vars.GTM_ID }}
+          PUBLIC_GA_ID: ${{ vars.GA_ID }}
           PUBLIC_ENV: ${{ inputs.target == 'staging' && 'staging' || 'production' }}
           QUICK: ${{ inputs.quick && '1' || '' }}
         run: |
