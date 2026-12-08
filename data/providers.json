@@ -30,7 +30,8 @@
    "optika",
    "kabel",
    "dsl",
-   "bezdrat"
+   "bezdrat",
+   "iptv"
   ]
  },
  {
@@ -45,7 +46,8 @@
   "blurb": "Nejrozšířenější kabelová síť (bývalé UPC) až do 2 Gb/s, mimo kabel internet bez kabelu přes 5G modem GigaCube.",
   "techs": [
    "kabel",
-   "5g"
+   "5g",
+   "iptv"
   ]
  },
  {

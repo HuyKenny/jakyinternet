@@ -1134,5 +1134,173 @@
   "commitment": 0,
   "up": null,
   "verified": "2026-12-08"
+ },
+ {
+  "id": "vf-tv-plus",
+  "provider": "vodafone",
+  "name": "Vodafone TV+",
+  "tech": "iptv",
+  "down": null,
+  "price": 299,
+  "promo": {
+   "price": 258,
+   "months": 6
+  },
+  "router": "aplikace na TV, mobilu a tabletu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Vodafone TV+",
+   "channels": 100,
+   "included": true
+  },
+  "note": "100+ programů a prima+ PREMIUM v ceně. S GIGA Kombem od 180 Kč. Až 6 zařízení, 7 dní zpětně. Bez závazku, zrušení kdykoli.",
+  "source": "https://www.vodafone.cz/televize/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "vf-tv-cinema",
+  "provider": "vodafone",
+  "name": "Vodafone TV+ Cinema",
+  "tech": "iptv",
+  "down": null,
+  "price": 539,
+  "promo": {
+   "price": 498,
+   "months": 6
+  },
+  "router": "aplikace na TV, mobilu a tabletu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Vodafone TV+ Cinema",
+   "channels": 110,
+   "included": true
+  },
+  "note": "110+ programů, prima+ PREMIUM a HBO Max Standard v ceně. Až 6 zařízení, 7 dní zpětně. Bez závazku, zrušení kdykoli.",
+  "source": "https://www.vodafone.cz/televize/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "vf-tv-sport",
+  "provider": "vodafone",
+  "name": "Vodafone TV+ Sport",
+  "tech": "iptv",
+  "down": null,
+  "price": 539,
+  "promo": {
+   "price": 498,
+   "months": 6
+  },
+  "router": "aplikace na TV, mobilu a tabletu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Vodafone TV+ Sport",
+   "channels": 115,
+   "included": true
+  },
+  "note": "115+ programů, celý sport (15 sportovních stanic) a prima+ PREMIUM v ceně. Až 6 zařízení. Bez závazku, zrušení kdykoli.",
+  "source": "https://www.vodafone.cz/televize/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "vf-tv-allinone",
+  "provider": "vodafone",
+  "name": "Vodafone TV+ ALLinONE",
+  "tech": "iptv",
+  "down": null,
+  "price": 992,
+  "promo": {
+   "price": 951,
+   "months": 6
+  },
+  "router": "aplikace na TV, mobilu a tabletu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Vodafone TV+ ALLinONE",
+   "channels": 150,
+   "included": true
+  },
+  "note": "150+ programů, celý sport, prima+ PREMIUM a HBO Max Premium v ceně. Až 6 zařízení. Bez závazku, zrušení kdykoli.",
+  "source": "https://www.vodafone.cz/televize/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "tm-tv-s",
+  "provider": "tmobile",
+  "name": "MAGENTA TV S Plus",
+  "tech": "iptv",
+  "down": null,
+  "price": 399,
+  "promo": {
+   "price": 199,
+   "months": 6
+  },
+  "router": "aplikace, set-top box za 50 Kč měsíčně při objednání online",
+  "install": "bez technika",
+  "tv": {
+   "name": "MAGENTA TV S Plus",
+   "channels": 99,
+   "included": true
+  },
+  "note": "Cena online na prvních 6 měsíců, pak 399 Kč. Až 6 zařízení souběžně (4 chytrá + 2 set-top boxy). Bez závazku, výpověď 30 dní.",
+  "source": "https://www.t-mobile.cz/digitalni-televize",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "tm-tv-m",
+  "provider": "tmobile",
+  "name": "MAGENTA TV M Plus",
+  "tech": "iptv",
+  "down": null,
+  "price": 549,
+  "promo": {
+   "price": 189,
+   "months": 6
+  },
+  "router": "aplikace, set-top box za 50 Kč měsíčně při objednání online",
+  "install": "bez technika",
+  "tv": {
+   "name": "MAGENTA TV M Plus",
+   "channels": 137,
+   "included": true
+  },
+  "note": "Cena online na prvních 6 měsíců, pak 549 Kč. Nejoblíbenější balíček. Až 6 zařízení souběžně. Bez závazku, výpověď 30 dní.",
+  "source": "https://www.t-mobile.cz/digitalni-televize",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "tm-tv-l",
+  "provider": "tmobile",
+  "name": "MAGENTA TV L Plus",
+  "tech": "iptv",
+  "down": null,
+  "price": 699,
+  "promo": {
+   "price": 299,
+   "months": 6
+  },
+  "router": "aplikace, set-top box za 50 Kč měsíčně při objednání online",
+  "install": "bez technika",
+  "tv": {
+   "name": "MAGENTA TV L Plus",
+   "channels": 159,
+   "included": true
+  },
+  "note": "Cena online na prvních 6 měsíců, pak 699 Kč. Až 6 zařízení souběžně. Bez závazku, výpověď 30 dní.",
+  "source": "https://www.t-mobile.cz/digitalni-televize",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
  }
 ]
