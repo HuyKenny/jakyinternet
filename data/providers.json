@@ -122,5 +122,49 @@
    "dsl",
    "iptv"
   ]
+ },
+ {
+  "id": "oneplay",
+  "name": "Oneplay",
+  "color": "#0A1230",
+  "ink": "#ffffff",
+  "web": "https://www.oneplay.cz/",
+  "check": "https://www.oneplay.cz/",
+  "pricelist": "https://www.oneplay.cz/",
+  "aff": "831b6ccf",
+  "blurb": "Streamovací televize s filmy, seriály a živým vysíláním. Plán Komfort má 68 kanálů a bez závazku se dá zrušit kdykoli. Ke každému internetu O2 je zdarma Oneplay Mini.",
+  "techs": [
+   "iptv"
+  ]
+ },
+ {
+  "id": "telly",
+  "name": "Telly",
+  "color": "#2323DC",
+  "ink": "#ffffff",
+  "web": "https://telly.cz/",
+  "check": "https://telly.cz/",
+  "pricelist": "https://telly.cz/",
+  "aff": null,
+  "affUrl": "https://tracking.affiliateport.eu/click?o=900&a=5453",
+  "blurb": "Česká internetová televize bez závazku: 71 až 120 kanálů, 6 obrazovek najednou a sedmidenní zpětné přehrávání. Sport za 390 Kč měsíčně zvlášť.",
+  "techs": [
+   "iptv"
+  ]
+ },
+ {
+  "id": "lepsitv",
+  "name": "Lepší.TV",
+  "color": "#FF4B12",
+  "ink": "#ffffff",
+  "web": "https://xn--lep-tma39c.tv/",
+  "check": "https://xn--lep-tma39c.tv/",
+  "pricelist": "https://xn--lep-tma39c.tv/",
+  "aff": null,
+  "affUrl": "https://www.kqzyfj.com/click-101944984-15736473",
+  "blurb": "Levná internetová televize bez závazku: 95 až 174 stanic, záznam až 100 dní zpětně a vyzkoušení na 10 dní za 10 Kč.",
+  "techs": [
+   "iptv"
+  ]
  }
 ]

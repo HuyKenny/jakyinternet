@@ -2,33 +2,87 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
 import Compare from '../../islands/Compare';
-import { tariffs, clientProviders, providerById, kc, faqLd, crumbsLd } from '../../lib/data';
+import { tariffs, clientProviders, providerById, isPartner, kc, mbps, czDate, faqLd, crumbsLd } from '../../lib/data';
 const withTv = tariffs.filter((t) => t.tv && t.tech !== 'iptv');
 const iptv = tariffs.filter((t) => t.tech === 'iptv');
 const cp = clientProviders();
 const now = (t: (typeof tariffs)[number]) => t.promo?.price ?? t.price;
 const cheapTv = iptv.filter((t) => now(t) != null).sort((a, b) => now(a)! - now(b)!)[0];
-const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Internet a televize' }];
+const tvProviders = [...new Set(iptv.map((t) => t.provider))].map((id) => providerById[id]).sort((a, b) => Number(isPartner(b)) - Number(isPartner(a)));
+// Facts checked on the services' own sites, 8. 12. 2026 (devices, trial). Prices come from data/tariffs.json.
+const FACTS: Record<string, { devices: string; trial: string; replay: string }> = {
+  oneplay: { devices: '1 zařízení v ceně, až 3 zařízení za 99 Kč měsíčně navíc', trial: '7 dní na zkoušku zdarma', replay: 'pořady dříve než v TV, více než 2 000 filmů a pořadů' },
+  telly: { devices: '6 obrazovek najednou (v akci na první 4 měsíce v ceně)', trial: 'akční cena na první 4 měsíce', replay: 'až 7 dní zpětně, nahrávání na 30 dní' },
+  lepsitv: { devices: 'až 3 zařízení za 99 Kč měsíčně navíc', trial: '10 dní za 10 Kč při platbě kartou', replay: '10 až 100 dní zpětně podle balíčku' },
+  nejpripojeni: { devices: '4 nebo 8 zařízení podle balíčku', trial: 'za 1 Kč na 6 měsíců při objednání internetu přes NejPřipojení', replay: '7 dní zpětně' },
+};
+const rows = tvProviders.map((p) => {
+  const ts = iptv.filter((t) => t.provider === p.id);
+  const ch = ts.map((t) => t.tv!.channels);
+  const price = ts.map((t) => t.price).filter((v): v is number => v != null);
+  return { p, from: Math.min(...price), chMin: Math.min(...ch), chMax: Math.max(...ch), f: FACTS[p.id] };
+});
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Internetová televize' }];
 const faq: [string, string][] = [
+  ['Co je internetová televize?', 'Internetová televize (IPTV, streamovaná televize) přenáší vysílání přes internet místo antény nebo satelitu. Sledujete ji v aplikaci na chytré televizi, v mobilu, na počítači nebo přes set-top box. Funguje na jakémkoli dostatečně rychlém připojení, nemusí být od stejné firmy jako internet.'],
+  ['Která internetová televize je nejlevnější?', `${cheapTv ? `Z těch, které srovnáváme, je nejlevnější ${cheapTv.name} za ${kc(now(cheapTv)!)} měsíčně (${providerById[cheapTv.provider].name}).` : ''} Počet kanálů, zpětné přehrávání a počet zařízení se ale u balíčků liší, proto jsme je dali vedle sebe do tabulky výše. U akčních cen (Telly, NejPřipojení) sledujte, kolik budete platit po skončení akce.`],
+  ['Oneplay, Telly, nebo Lepší.TV: co je rozdíl?', 'Oneplay staví na streamovací knihovně filmů a seriálů a TV kanály jsou přidané. Telly je klasická televize s 71 až 120 kanály a šesti obrazovkami najednou. Lepší.TV je nejlevnější s 95 až 174 stanicemi a záznamem až 100 dní zpět. Všechny jsou bez závazku, takže je můžete bez rizika vyzkoušet.'],
   ['Vyplatí se internet s televizí v balíčku?', `Někdy. U O2 dostanete Oneplay Mini ke každému tarifu bez příplatku, PODA prodává balíček s TV levněji než zvlášť. Jinak je internetová televize nezávislá na poskytovateli internetu a pustíte ji na jakémkoli připojení${cheapTv ? `, třeba od ${kc(now(cheapTv)!)} měsíčně (${providerById[cheapTv.provider].name})` : ''}.`],
-  ['Jakou rychlost internetu potřebuji na televizi?', 'Na jeden HD program stačí 5–8 Mb/s, na 4K asi 25 Mb/s. Když se doma dívá na víc obrazovek a zároveň se pracuje, vezměte aspoň 100–250 Mb/s.'],
-  ['Potřebuji set-top box?', 'Na chytré televizi stačí aplikace. Set-top box se hodí ke starší televizi nebo když chcete ovládání jako u klasické TV. Poskytovatelé ho většinou pronajímají za pár desítek korun.'],
-  ['Můžu mít televizi od jiné firmy než internet?', 'Ano. Internetová televize (IPTV) funguje přes jakékoli připojení, takže si internet a televizi můžete vybrat zvlášť podle ceny.'],
+  ['Jakou rychlost internetu potřebuji na televizi?', 'Na jeden HD program stačí 5–8 Mb/s, na 4K asi 25 Mb/s. Když se doma dívá na víc obrazovek a zároveň se pracuje, vezměte aspoň 100–250 Mb/s. Víc v článku <a href="/poradna/jakou-rychlost-internetu-potrebuji/">Jakou rychlost internetu potřebuji</a>.'],
+  ['Potřebuji set-top box?', 'Na chytré televizi stačí aplikace. Set-top box se hodí ke starší televizi nebo když chcete ovládání jako u klasické TV. Poskytovatelé ho prodávají nebo pronajímají (například Lepší.TV Box za 1 899 Kč jednorázově).'],
+  ['Můžu mít televizi od jiné firmy než internet?', 'Ano. Internetová televize funguje přes jakékoli připojení, takže si internet a televizi můžete vybrat zvlášť podle ceny.'],
 ];
 ---
-<Base title="Internet a televize: balíčky s TV a internetová televize" description="Internet s televizí v ceně od O2, PODA a dalších a samostatné internetové televize bez závazku. Srovnání cen včetně konce akce a rady, kdy se balíček vyplatí." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
-  <PageHead crumbs={crumbs} title="Internet a televize" lead="Televizi dnes nepotřebujete od stejné firmy jako internet. Ke každému tarifu O2 dostanete Oneplay Mini zdarma, PODA prodává balíček s TV a internetovou televizi pustíte na jakémkoli připojení." />
+<Base title="Internetová televize: srovnání Oneplay, Telly a Lepší.TV" description="Internetová televize bez závazku: srovnání cen, kanálů a zařízení u Oneplay, Telly, Lepší.TV a NejPřipojení TV. Plus internet s televizí v ceně od O2 a PODA." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Internetová televize" lead="Televizi dnes nepotřebujete od stejné firmy jako internet. Porovnejte Oneplay, Telly, Lepší.TV a NejPřipojení TV: ceny, počet kanálů a zařízení. Všechny jsou bez závazku." />
   <section class="section-tight">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Internet s televizí v ceně</h2><p>{withTv.length} tarifů, u kterých je televize součástí měsíční ceny.</p></div></div>
-      <Compare client:visible tariffs={withTv} providers={cp} from="tv-balicky" syncUrl={false} limit={6} />
+      <div class="sec-head"><div><h2>Internetové televize vedle sebe</h2><p>Ceny a rozsah jsme ověřili na webech služeb {czDate('2026-12-08')}. Partnery (označeni štítkem) ukazujeme nahoře, vysvětlení najdete v <a href="/jak-srovnavame/#provize">Jak srovnáváme</a>.</p></div></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Služba</th><th>Cena od</th><th>Kanály</th><th>Zařízení</th><th>Zkušební období</th><th>Zpětně</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th><a href={`/poskytovatele/${r.p.id}/`}>{r.p.name}</a>{isPartner(r.p) && <span class="chip chip-blue" style="margin-left:8px">partner</span>}</th>
+                <td>{kc(r.from)}</td>
+                <td>{r.chMin === r.chMax ? r.chMin : `${r.chMin}–${r.chMax}`}</td>
+                <td>{r.f.devices}</td>
+                <td>{r.f.trial}</td>
+                <td>{r.f.replay}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">Cena od = nejnižší běžná měsíční cena bez akcí. Akční a zkušební ceny jsou ve sloupci vedle. U všech čtyř služeb jde o měsíční předplatné bez závazku.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Balíčky internetové televize</h2><p>Funguje s internetem od kohokoli. Sledujete v aplikaci na televizi, mobilu nebo přes set-top box.</p></div></div>
+      <Compare client:visible tariffs={iptv} providers={cp} from="tv-iptv" filters={false} syncUrl={false} init={{ sort: 'now' }} />
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap narrow prose">
+      <h2>Jak vybrat internetovou televizi</h2>
+      <ul>
+        <li><b>Kanály, které opravdu sledujete.</b> Počet kanálů je marketing. Zkontrolujte, jestli jsou v balíčku vaše stanice a sport, který chcete.</li>
+        <li><b>Zařízení najednou.</b> Telly dává šest obrazovek, u Oneplay a Lepší.TV je v ceně jedno a další se platí. Pro rodinu se to promítne do ceny.</li>
+        <li><b>Zpětné přehrávání a nahrávání.</b> Od 7 dní u Telly po 100 dní u největšího balíčku Lepší.TV.</li>
+        <li><b>Akční ceny.</b> Telly má akci na první čtyři měsíce, Lepší.TV ukazuje zkoušku za 10 Kč. Počítejte s cenou po akci.</li>
+        <li><b>Vyzkoušejte.</b> Všechny služby jsou bez závazku, takže se vyplatí zkusit dvě tři a zrušit tu, která nesedí.</li>
+      </ul>
+      <p>Na internetovou televizi stačí v bytě rychlost kolem 25 Mb/s na 4K stream. Pokud se doma streamuje víc zařízení najednou, podívejte se na <a href="/nejlevnejsi-internet/">nejlevnější internet</a> nebo si <a href="/mereni-rychlosti-internetu/">změřte rychlost</a> toho, co máte.</p>
     </div>
   </section>
   <section class="section alt">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Samostatná internetová televize</h2><p>Funguje s internetem od kohokoli. Sledujete v aplikaci na televizi, mobilu nebo přes set-top box.</p></div></div>
-      <Compare client:visible tariffs={iptv} providers={cp} from="tv-iptv" filters={false} syncUrl={false} init={{ sort: 'now' }} />
+      <div class="sec-head"><div><h2>Internet s televizí v ceně</h2><p>{withTv.length} tarifů, u kterých je televize součástí měsíční ceny.</p></div></div>
+      <Compare client:visible tariffs={withTv} providers={cp} from="tv-balicky" syncUrl={false} limit={6} />
     </div>
   </section>
   <section class="section">
@@ -37,4 +91,5 @@ const faq: [string, string][] = [
       <div style="margin-top:18px"><Faq items={faq} /></div>
     </div>
   </section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['jakou-rychlost-internetu-potrebuji', 'pomala-wifi-doma', 'akcni-cena-internetu']} /></div></section>
 </Base>

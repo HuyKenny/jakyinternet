@@ -936,5 +936,203 @@
   "commitment": 0,
   "tv": null,
   "verified": "2026-12-07"
+ },
+ {
+  "id": "op-komfort",
+  "provider": "oneplay",
+  "name": "Oneplay Komfort",
+  "tech": "iptv",
+  "down": null,
+  "price": 199,
+  "promo": null,
+  "router": "aplikace na chytré TV, mobilu a webu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Oneplay Komfort",
+   "channels": 68,
+   "included": true
+  },
+  "note": "Sedm dní na zkoušku zdarma, pak 199 Kč měsíčně. Více než 2 000 filmů a pořadů, 1 zařízení v ceně, až 3 zařízení za 99 Kč měsíčně navíc.",
+  "source": "https://www.oneplay.cz/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "op-zabava",
+  "provider": "oneplay",
+  "name": "Oneplay Extra Zábava",
+  "tech": "iptv",
+  "down": null,
+  "price": 399,
+  "promo": null,
+  "router": "aplikace na chytré TV, mobilu a webu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Oneplay Extra Zábava",
+   "channels": 109,
+   "included": true
+  },
+  "note": "Rodinný obsah, 15 kanálů navíc a omezený výběr sportu. 1 zařízení v ceně, až 3 zařízení za 99 Kč měsíčně navíc.",
+  "source": "https://www.oneplay.cz/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "op-maximum",
+  "provider": "oneplay",
+  "name": "Oneplay Maximum",
+  "tech": "iptv",
+  "down": null,
+  "price": 799,
+  "promo": null,
+  "router": "aplikace na chytré TV, mobilu a webu",
+  "install": "bez technika",
+  "tv": {
+   "name": "Oneplay Maximum",
+   "channels": 150,
+   "included": true
+  },
+  "note": "Více než 150 kanálů, český i světový sport a zápasy Premier League. 1 zařízení v ceně, až 3 zařízení za 99 Kč měsíčně navíc.",
+  "source": "https://www.oneplay.cz/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "telly-maly",
+  "provider": "telly",
+  "name": "Telly Malý",
+  "tech": "iptv",
+  "down": null,
+  "price": 290,
+  "promo": {
+   "price": 249,
+   "months": 4
+  },
+  "router": "aplikace, Apple TV, Android TV, Samsung a LG",
+  "install": "bez technika",
+  "tv": {
+   "name": "Telly Malý",
+   "channels": 71,
+   "included": true
+  },
+  "note": "Akční cena na 4 měsíce, pak 290 Kč. K tomu 6 obrazovek najednou na 4 měsíce v ceně, 7 dní zpětně. Bez závazku.",
+  "source": "https://telly.cz/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "telly-stredni",
+  "provider": "telly",
+  "name": "Telly Střední",
+  "tech": "iptv",
+  "down": null,
+  "price": 490,
+  "promo": {
+   "price": 399,
+   "months": 4
+  },
+  "router": "aplikace, Apple TV, Android TV, Samsung a LG",
+  "install": "bez technika",
+  "tv": {
+   "name": "Telly Střední",
+   "channels": 109,
+   "included": true
+  },
+  "note": "Akční cena na 4 měsíce, pak 490 Kč. Oblíbená volba, 6 obrazovek najednou na 4 měsíce v ceně. Bez závazku.",
+  "source": "https://telly.cz/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "telly-velky",
+  "provider": "telly",
+  "name": "Telly Velký",
+  "tech": "iptv",
+  "down": null,
+  "price": 690,
+  "promo": {
+   "price": 599,
+   "months": 4
+  },
+  "router": "aplikace, Apple TV, Android TV, Samsung a LG",
+  "install": "bez technika",
+  "tv": {
+   "name": "Telly Velký",
+   "channels": 120,
+   "included": true
+  },
+  "note": "Akční cena na 4 měsíce, pak 690 Kč. 35 sportovních soutěží, 6 obrazovek najednou na 4 měsíce v ceně. Bez závazku.",
+  "source": "https://telly.cz/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "lepsi-mini",
+  "provider": "lepsitv",
+  "name": "Lepší.TV Mini",
+  "tech": "iptv",
+  "down": null,
+  "price": 149,
+  "promo": null,
+  "router": "aplikace, set-top box za 1 899 Kč",
+  "install": "bez technika",
+  "tv": {
+   "name": "Lepší.TV Mini",
+   "channels": 95,
+   "included": true
+  },
+  "note": "Nový zákazník: 10 dní za 10 Kč (jen při platbě kartou). Záznam 10 dní zpětně. Bez závazku.",
+  "source": "https://xn--lep-tma39c.tv/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "lepsi-klasik",
+  "provider": "lepsitv",
+  "name": "Lepší.TV Klasik",
+  "tech": "iptv",
+  "down": null,
+  "price": 259,
+  "promo": null,
+  "router": "aplikace, set-top box za 1 899 Kč",
+  "install": "bez technika",
+  "tv": {
+   "name": "Lepší.TV Klasik",
+   "channels": 159,
+   "included": true
+  },
+  "note": "Nový zákazník: 10 dní za 10 Kč (jen při platbě kartou). Záznam 30 dní zpětně, neomezené nahrávání. Bez závazku.",
+  "source": "https://xn--lep-tma39c.tv/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
+ },
+ {
+  "id": "lepsi-top",
+  "provider": "lepsitv",
+  "name": "Lepší.TV Top",
+  "tech": "iptv",
+  "down": null,
+  "price": 309,
+  "promo": null,
+  "router": "aplikace, set-top box za 1 899 Kč",
+  "install": "bez technika",
+  "tv": {
+   "name": "Lepší.TV Top",
+   "channels": 174,
+   "included": true
+  },
+  "note": "Nový zákazník: 10 dní za 10 Kč (jen při platbě kartou). Záznam až 100 dní zpětně, neomezené nahrávání. Bez závazku.",
+  "source": "https://xn--lep-tma39c.tv/",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08"
  }
 ]
