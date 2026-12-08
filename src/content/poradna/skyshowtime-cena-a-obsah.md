@@ -10,6 +10,8 @@ imageCredit: "SHVETS production / Pexels"
 
 SkyShowtime je streamovací videotéka se seriály a filmy značek Paramount+, Peacock, SHOWTIME a Universal. V Česku má dva plány: **Standard** (Full HD, 2 streamy) a **Prémiový** (4K, 5 streamů). Bez závazku stojí **259 Kč a 319 Kč měsíčně**, při závazku na 12 měsíců **199 Kč a 239 Kč**. Zkušební období zdarma služba nemá. Údaje jsou z oficiálních stránek ze **8. 12. 2026**.
 
+**Pozor: SkyShowtime podle oznámení vlastníků skončí koncem roku 2027, včetně Česka.** Do té doby by měl fungovat normálně. Podrobnosti a doporučení, jak se rozhodnout: [SkyShowtime končí koncem roku 2027](/poradna/skyshowtime-konci-co-delat/).
+
 *Odkazy na SkyShowtime jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka SkyShowtime. Ceny se mění, před objednáním je ověřte.*
 
 ## Plány a ceny
@@ -43,7 +45,7 @@ Podle oficiálního seznamu zařízení: televize Samsung (modely 2017 a nověj�
 ## Vyplatí se?
 
 - **Chcete konkrétní seriál** (třeba Dexter nebo Yellowstone): vezměte plán bez závazku na pár měsíců a pak zrušte. Měsíce bez závazku jsou dražší, ale platíte jen za dobu, kdy se opravdu díváte.
-- **Sledujete trvale:** závazek na 12 měsíců je nejlevnější, ale počítejte s tím, že platíte i za měsíce, kdy se nedíváte.
+- **Sledujete trvale:** závazek na 12 měsíců je nejlevnější, ale služba skončí koncem roku 2027, takže počítejte s omezenou dobou využití.
 - **Jste ve čtyřech:** Prémiový má 5 streamů a profily pro celou rodinu (5 profilů).
 - **Chcete živou televizi:** SkyShowtime nestačí, doplňte ji televizí z [přehledu](/internet-a-televize/).
 
