@@ -4,8 +4,8 @@ description: "Jak vybrat Wi-Fi router na doma: Wi-Fi 6 nebo 7, porty, mesh, rout
 date: 2026-12-08
 category: wifi
 image: "/img/poradna/jaky-wifi-router-vybrat.webp"
-imageAlt: "Router s Wi-Fi 6 a dvěma anténami na dřevěném stole"
-imageCredit: "Pascal / Pexels"
+imageAlt: "Bílé zařízení kulatého tvaru, domácí Wi-Fi router"
+imageCredit: "Jens Mahnke / Pexels"
 ---
 
 Router je nejzapomenutější zařízení v domácnosti. Technik ho zapojí, a pak roky leží v předsíni. Přitom právě on často rozhoduje, jestli z tarifu za 600 Kč měsíčně dostanete celou rychlost. Tady je, jak vybrat ten správný, a kdy stačí ten od operátora.

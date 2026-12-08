@@ -9,7 +9,7 @@ const poradna = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    category: z.enum(['wifi', 'rychlost', 'vyber']).default('vyber'),
+    category: z.enum(['wifi', 'rychlost', 'vyber', 'tv', 'internet', '5g']).default('vyber'),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
