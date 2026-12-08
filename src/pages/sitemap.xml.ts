@@ -17,7 +17,7 @@ export async function GET() {
     ...obceIndexed.map((o) => [`/internet/${o.slug}/`, dataDate] as [string, string]),
     ...posts.map((p) => [`/poradna/${p.id}/`, (p.data.updated ?? p.data.date).toISOString().slice(0, 10)] as [string, string]),
     ...['/wifi-test/', '/ping-test/', '/vypadek-internetu/', '/vypadek-internetu/o2/', '/vypadek-internetu/vodafone/', '/vypadek-internetu/t-mobile/', '/vypadek-internetu/poda/',
-      '/poradna/', '/jak-srovnavame/', '/kontakt/', '/ochrana-osobnich-udaju/'].map((u) => [u, null] as [string, null]),
+      '/poradna/', '/jak-srovnavame/', '/kontakt/', '/o-nas/', '/ochrana-osobnich-udaju/'].map((u) => [u, null] as [string, null]),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map(([u, d]) => `<url><loc>https://jakyinternet.cz${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`)

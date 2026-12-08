@@ -32,7 +32,7 @@ const nav = [
 import { obcePages, clip } from '../lib/data';
 const desc = clip(description, 158);
 const topTowns = obcePages.slice(0, 6);
-const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#org`, name: 'Jaký internet', url: `${site}/`, logo: `${site}/icon-512.png`, email: 'info@jakyinternet.cz' };
+const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#org`, name: 'Jaký internet', url: `${site}/`, logo: `${site}/icon-512.png`, email: 'info@jakyinternet.cz', founder: { '@type': 'Person', '@id': 'https://huy.cz/#kenny', name: 'Ha Duy Huy', url: 'https://huy.cz/' } };
 const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(path === '/' ? [org] : [])];
 ---
 <!doctype html>
@@ -148,6 +148,7 @@ const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(
               <li><a href="/mereni-rychlosti-internetu/">Měření rychlosti</a></li>
               <li><a href="/poradna/">Poradna</a></li>
               <li><a href="/jak-srovnavame/">Jak srovnáváme</a></li>
+              <li><a href="/o-nas/">O webu a provozovateli</a></li>
               <li><a href="/kontakt/">Kontakt</a></li>
               <li><a href="/ochrana-osobnich-udaju/">Ochrana údajů a cookies</a></li>
             </ul>
