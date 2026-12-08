@@ -12,6 +12,7 @@
    "months": 6
   },
   "router": "O2 Smart Box DSL 99 Kč/měs. nebo vlastní modem",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -37,6 +38,7 @@
    "months": 6
   },
   "router": "O2 Smart Box DSL 99 Kč/měs. nebo vlastní modem",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -62,6 +64,7 @@
    "months": 6
   },
   "router": "O2 Smart Box DSL 99 Kč/měs. nebo vlastní modem",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -87,6 +90,7 @@
    "months": 6
   },
   "router": "O2 Smart Box DSL 99 Kč/měs. nebo vlastní modem",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -112,6 +116,7 @@
    "months": 6
   },
   "router": "O2 Smart Box DSL 99 Kč/měs. nebo vlastní modem",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -137,6 +142,7 @@
    "months": 6
   },
   "router": "O2 Smart Box Optic 99 Kč/měs. nebo vlastní",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -162,6 +168,7 @@
    "months": 6
   },
   "router": "O2 Smart Box Optic 99 Kč/měs. nebo vlastní",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -187,6 +194,7 @@
    "months": 6
   },
   "router": "O2 Smart Box Optic 99 Kč/měs. nebo vlastní",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -212,6 +220,7 @@
    "months": 6
   },
   "router": "Optic Box 99 Kč/měs. nebo vlastní",
+  "modemMonthly": 99,
   "install": "instalace technikem zdarma při objednávce online",
   "tv": {
    "name": "Oneplay Mini",
@@ -588,6 +597,7 @@
   "up": 100,
   "price": 299,
   "router": "Vodafone Station pronájem 70 Kč/měs.",
+  "modemMonthly": 70,
   "install": "instalace u vás doma zdarma",
   "note": "Nejlevnější pevný tarif Vodafonu.",
   "source": "https://www.vodafone.cz/internet/internet-100mb/",
@@ -609,6 +619,7 @@
    "months": 12
   },
   "router": "Vodafone Station Wi-Fi 6 pronájem 100 Kč/měs.",
+  "modemMonthly": 100,
   "install": "instalace u vás doma zdarma",
   "note": "Disney+ na 3 měsíce jako dárek.",
   "source": "https://www.vodafone.cz/internet/internet-250mb/",
@@ -629,6 +640,7 @@
    "months": 12
   },
   "router": "Vodafone Station Wi-Fi 6 pronájem 100 Kč/měs.",
+  "modemMonthly": 100,
   "install": "instalace u vás doma zdarma",
   "note": "Disney+ na 3 měsíce jako dárek.",
   "source": "https://www.vodafone.cz/internet/internet-500mb/",

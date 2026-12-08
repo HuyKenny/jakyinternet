@@ -57,8 +57,8 @@ const faq: [string, string][] = [
     ? `Z tarifů, které tu dávají smysl, začíná nejnižší měsíční cena na ${kc(cheapest.promo?.price ?? cheapest.price!)} (${tariffLabel(cheapest)}${cheapest.promo ? `, akce na ${cheapest.promo.months} měsíců, pak ${cheapest.price != null ? kc(cheapest.price) : 'běžná cena'}` : ''}). Ceny jsme ověřili ${czDate(VERIFIED)}.`
     : 'Ceny tu poskytovatelé ukazují až po zadání adresy.'],
   [`Je ${o.v} dostupná optika?`, hasFiber
-    ? `Ano, v obci měří zákazníci poskytovatelů, kteří tu mají optickou nebo kabelovou síť. Optika ale nevede do každé ulice, proto si adresu ověřte přes tlačítko u tarifu.`
-    : `Podle dostupných dat tu velká optická síť není. Zkuste bezdrátový internet od místních poskytovatelů, DSL po telefonní lince nebo 5G internet domů.`],
+    ? `Ve výběru jsou optické tarify poskytovatelů spojených s touto obcí. Optika ale nevede do každé ulice, proto si adresu ověřte přes tlačítko u tarifu.`
+    : `Z našich dat nelze potvrdit dostupnost optiky ve vašem domě. Zkuste bezdrátový internet od místních poskytovatelů, DSL po telefonní lince nebo 5G internet domů.`],
   [`Kolik poskytovatelů internetu ${o.v} funguje?`, `Měření rychlosti za posledních 12 měsíců pochází od ${cov.p.length} různých sítí${locals.length ? `, z toho ${locals.length} jsou menší místní a regionální poskytovatelé` : ''}. Celkem jde o ${cov.n.toLocaleString('cs-CZ')} měření z pevného připojení.`],
 ];
 const jsonld = [crumbsLd(crumbs), faqLd(faq)];
@@ -71,7 +71,7 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
   <PageHead crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: o.nazev } : c))} title={`Internet ${where}`}>
     <p class="lead">
       {o.nazev} ({o.kraj}, okres {o.okres}). Za posledních 12 měsíců tu lidé změřili pevné připojení {cov.n.toLocaleString('cs-CZ')}×, měření pochází od {cov.p.length} různých sítí.
-      Nejčastěji u {mostName}{fastest && fastestName !== mostName ? <>, nejvyšší medián měli zákazníci sítě {fastestName} ({mbps(fastest.down)})</> : null}.
+      Nejčastěji u {mostName}{fastest && fastestName !== mostName ? <>, nejvyšší medián měli zákazníci sítě {fastestName} ({mbps(fastest.down)}, {fastest.n.toLocaleString('cs-CZ')} měření)</> : null}.
     </p>
     <div class="stats" style="margin-top:24px">
       <div class="stat"><b>{mbps(cov.down)}</b><span>medián stahování v obci</span></div>
@@ -83,7 +83,7 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
 
   <section class="section-tight">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Najděte internet {o.v}</h2><p>Vyberte poskytovatele, rychlost, typ připojení a cenu. Optiku a kabel ukazujeme jen tam, kde je podle měření poskytovatel opravdu má.</p></div></div>
+      <div class="sec-head"><div><h2>Najděte internet {o.v}</h2><p>Porovnejte tarify pro svou obec. Měření ukazují sítě používané v okolí, dostupnost konkrétního tarifu v domě potvrdí poskytovatel.</p></div></div>
       <Finder client:visible tariffs={ts} partial providers={cp} regional={regional} from={`obec-${o.slug}`} preset={preset} limit={6} />
     </div>
   </section>

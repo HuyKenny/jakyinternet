@@ -16,7 +16,8 @@ export function readUrl(base: Filters): Filters {
   if (q.has('max')) s.max = Number(q.get('max')) || 0;
   if (q.has('tech')) s.tech = (q.get('tech') || '').split(',').filter(Boolean);
   if (q.has('tv')) s.tv = q.get('tv') === '1';
-  if (q.has('sort')) s.sort = (q.get('sort') as Sort) || 'total';
+  const sort = q.get('sort');
+  if (sort && ['recommended', 'total', 'now', 'speed', 'value'].includes(sort)) s.sort = sort as Sort;
   return s;
 }
 

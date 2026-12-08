@@ -32,7 +32,7 @@ const period = `${monthName(months[0])} – ${monthName(months[months.length - 1
         </div>
       </div>
       <h2 style="margin-top:40px">Tarify, které tu dávají smysl</h2>
-      <p class="muted">V kroku „Kde“ je obec z adresy už vybraná, pokračujte poskytovatelem, rychlostí a cenou.</p>
+      <p class="muted">Nabídky můžete zúžit podle poskytovatele, rychlosti a ceny. Dostupnost v domě potvrdí poskytovatel.</p>
       <Finder client:load tariffs={internetTariffs} providers={clientProviders()} regional={regional} from="obec-mala" limit={6} />
       <h2 style="font-size:1.3rem;margin-top:40px">Jiná adresa nebo obec</h2>
       <PlaceSearch client:idle />

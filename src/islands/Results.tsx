@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import type { Tariff } from '../lib/data';
-import TariffCard, { BrandTile, cost24, kc, mbps, type P } from './TariffCard';
+import TariffCard, { BrandTile, cost24, withRental24, kc, mbps, type P } from './TariffCard';
 import { nowPrice, plural, topPerPartner, sortTariffs, type Sort } from './logic';
 
 export default function Results({ list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
@@ -12,9 +12,7 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
   const [rows, setRows] = useState(false);
 
   const byRule = useMemo(() => sortTariffs(list, sort), [list, sort]);
-  // one partner tariff pinned on top and labelled; everything else keeps the chosen order
-  // on top: the best offer of each affiliate partner (labelled, the first one "Doporučujeme"); below it everything else in the chosen order
-  const top = useMemo(() => topPerPartner(byRule, providers), [byRule, providers]);
+  const top = useMemo(() => sort === 'recommended' ? topPerPartner(byRule, providers) : [], [sort, byRule, providers]);
   const pinned = new Set(top.map((t) => t.id));
   const rec = top[0] && cost24(top[0]) != null ? top[0].id : '';
   const sorted = useMemo(() => [...top, ...byRule.filter((t) => !pinned.has(t.id))], [byRule, top]);
@@ -43,7 +41,8 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
             {onSort && (
               <label class="sort">Řadit
                 <select value={sort} onChange={(e) => onSort((e.target as HTMLSelectElement).value as Sort)}>
-                  <option value="total">nejlevnější za 2 roky</option>
+                  <option value="recommended">doporučené nabídky</option>
+                  <option value="total">cena tarifu za 2 roky</option>
                   <option value="now">nejnižší cena teď</option>
                   <option value="speed">nejrychlejší</option>
                   <option value="value">cena za megabit</option>
@@ -58,10 +57,11 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
         </div>
       )}
 
+      {top.length > 0 && <p class="small muted">Nejprve nabízíme jeden odpovídající tarif od každého našeho partnera. <a href="/jak-srovnavame/#provize">Jak nabídky vybíráme</a></p>}
       <div class={`cmp-list${rows ? ' as-rows' : ''}`}>
         {shown.map((t) => (
-          <TariffCard t={t} p={providers[t.provider]} from={from} compare={picked.includes(t.id)} onCompare={togglePick}
-            partner={pinned.has(t.id)} rec={t.id === rec}
+          <TariffCard key={t.id} t={t} p={providers[t.provider]} from={from} compare={picked.includes(t.id)} onCompare={togglePick}
+            partner={!!providers[t.provider]?.aff} rec={t.id === rec}
             featured={t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
         ))}
       </div>
@@ -72,20 +72,20 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
         </p>
       )}
 
-      {picked.length > 0 && (
+      {pickedT.length > 0 && (
         <div class="tray" role="region" aria-label="Porovnání">
           <div class="tray-items">
             {pickedT.map((t) => (
               <span class="tray-item"><BrandTile p={providers[t.provider]} size="brand-sm" /> {t.name}
                 <button type="button" aria-label={`Odebrat ${t.name}`} onClick={() => togglePick(t.id)}>×</button></span>
             ))}
-            {picked.length < 2 && <span class="muted small">vyberte ještě aspoň jeden tarif</span>}
+            {pickedT.length < 2 && <span class="muted small">vyberte ještě aspoň jeden tarif</span>}
           </div>
-          <button type="button" class="btn btn-primary btn-sm" disabled={picked.length < 2} onClick={() => setOpen(true)}>Porovnat vedle sebe</button>
+          <button type="button" class="btn btn-primary btn-sm" disabled={pickedT.length < 2} onClick={() => setOpen(true)}>Porovnat vedle sebe</button>
         </div>
       )}
 
-      {open && (
+      {open && pickedT.length >= 2 && (
         <div class="modal" role="dialog" aria-modal="true" aria-label="Porovnání tarifů" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
           <div class="modal-box panel">
             <div class="row" style={{ justifyContent: 'space-between' }}>
@@ -102,7 +102,11 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
                   <Row label="Odesílání" vals={pickedT.map((t) => t.up)} fmt={(v) => (v ? mbps(v) : 'neuvádí')} best="max" />
                   <Row label="Cena teď" vals={pickedT.map(nowPrice)} fmt={(v) => (v != null ? kc(v) : 'dle adresy')} best="min" />
                   <Row label="Běžná cena" vals={pickedT.map((t) => t.price)} fmt={(v) => (v != null ? kc(v) : 'dle adresy')} best="min" />
-                  <Row label="Za 2 roky" vals={pickedT.map(cost24)} fmt={(v) => (v != null ? kc(v) : '—')} best="min" />
+                  <Row label="Samotný tarif za 2 roky" vals={pickedT.map(cost24)} fmt={(v) => (v != null ? kc(v) : '—')} best="min" />
+                  {pickedT.some((t) => t.modemMonthly != null) && <tr><th>S uvedeným pronájmem za 2 roky</th>{pickedT.map((t) => {
+                    const total = withRental24(t);
+                    return <td>{total == null ? 'bez údaje' : kc(total)}</td>;
+                  })}</tr>}
                   <tr><th>Akce</th>{pickedT.map((t) => <td>{t.promo ? `${t.promo.months} měsíců za ${kc(t.promo.price)}` : 'bez akce'}</td>)}</tr>
                   <tr><th>Závazek</th>{pickedT.map((t) => <td>{t.commitment ? `${t.commitment} měsíců` : 'bez závazku'}</td>)}</tr>
                   <tr><th>Televize</th>{pickedT.map((t) => <td>{t.tv ? `${t.tv.name} (${t.tv.channels}+ kanálů)` : '—'}</td>)}</tr>

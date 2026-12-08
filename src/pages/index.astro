@@ -17,17 +17,18 @@ let run = 0, medDown = 0;
 for (const v of ns) { run += v.n; if (run >= nTot / 2) { medDown = v.down; break; } }
 const cheapest = Math.min(...internetTariffs.map(monthlyNow).filter((x): x is number => x != null));
 const scribble = '<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8c40-5 90-7 130-4 20 1 40 2 64-1" /></svg>';
+const tariffCount = (n: number) => `${n} ${n === 1 ? 'tarif' : n >= 2 && n <= 4 ? 'tarify' : 'tarifů'}`;
 const top = obcePages.slice(0, 24);
 const faq: [string, string][] = [
   ['Musím někde zadat e-mail nebo telefon?', 'Ne. Adresa, tarify i porovnání jsou otevřené a nikdo vám nebude volat. Kontakt dáváte až poskytovateli, pokud se rozhodnete objednat.'],
   ['Jak zjistím, jaký internet je dostupný na mé adrese?', `Napište adresu do vyhledávání. Podle ní najdeme obec a ukážeme, ze kterých sítí lidé ve vašem okolí za poslední rok měřili rychlost (${coverage.meta.tests.toLocaleString('cs-CZ')} měření z ČTÚ NetTest). Přesnou dostupnost na konkrétním čísle domu potvrdí poskytovatel, odkaz na jeho ověření máte u každého tarifu.`],
   ['Odkud berete ceny?', `Z ceníků a webů poskytovatelů. U každého tarifu je odkaz na zdroj a datum ověření, naposledy ${czDate(VERIFIED)}. Ceny procházíme každý měsíc.`],
-  ['Co znamená „za 2 roky“?', 'Kolik za tarif zaplatíte za prvních 24 měsíců: akční měsíce i běžnou cenu po skončení akce. Akční cena totiž často platí jen půl roku nebo rok.'],
-  ['Vyděláváte na tom?', 'U některých poskytovatelů dostaneme malou provizi, když přes nás objednáte. Nahoru proto dáváme nejlepší nabídku od každého partnera (označenou „Partnerský tarif“, tu první „Doporučujeme“). Pod nimi jsou všechny ostatní tarify seřazené podle ceny a rychlosti, včetně poskytovatelů, se kterými spolupráci nemáme. <a href="/jak-srovnavame/">Jak srovnáváme</a>'],
+  ['Co znamená „za 2 roky“?', 'Kolik za tarif zaplatíte za prvních 24 měsíců: akční měsíce i běžnou cenu po skončení akce. Pronájem zařízení a instalaci uvádíme zvlášť.'],
+  ['Vyděláváte na tom?', 'U některých poskytovatelů dostaneme malou provizi, když přes nás objednáte. V doporučeném přehledu mají naši partneři přednost. Při řazení podle ceny nebo rychlosti rozhoduje váš výběr. <a href="/jak-srovnavame/">Jak srovnáváme</a>'],
 ];
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Jaký internet', url: 'https://jakyinternet.cz/' }, faqLd(faq)];
 const uses = [
-  { h: 'Nejlevnější internet', p: 'Tarify seřazené podle toho, kolik opravdu zaplatíte za 2 roky.', href: '/nejlevnejsi-internet/' },
+  { h: 'Nejlevnější internet', p: 'Porovnejte cenu samotných tarifů za první dva roky.', href: '/nejlevnejsi-internet/' },
   { h: 'Nejlepší internet na doma', p: 'Doporučení pro byt, rodinný dům, vesnici i hraní.', href: '/nejlepsi-internet-na-doma/' },
   { h: 'Internet na chatu', p: '5G modem nebo bezdrát, ideálně bez závazku.', href: '/internet-na-chatu/' },
   { h: 'Internet a televize', p: 'Balíčky s TV v ceně i samostatná internetová televize.', href: '/internet-a-televize/' },
@@ -40,7 +41,7 @@ const uses = [
         <div>
           <span class="eyebrow">Srovnání internetu na doma</span>
           <h1>Najděte <span class="scribble">svůj internet<Fragment set:html={scribble} /></span>. <em>Podle adresy, bez telefonátu.</em></h1>
-          <p class="lead">Zadejte adresu, vyberte poskytovatele, rychlost a typ připojení. Uvidíte, co u vás opravdu funguje a kolik zaplatíte i po skončení akce.</p>
+          <p class="lead">Porovnejte tarify a naměřené rychlosti ve své obci. Dostupnost ve vašem domě potvrdí poskytovatel.</p>
         </div>
         <HeroArt speed={`${Math.round(medDown)} Mb/s`} price={`${cheapest} Kč`} place="medián měření v ČR" />
       </div>
@@ -51,7 +52,7 @@ const uses = [
   <LogoMarquee />
 
   <div class="trust wrap">
-    <span><b data-count={internetTariffs.length}>{internetTariffs.length}</b> tarifů od {providers.length - 1} poskytovatelů</span>
+    <span><b data-count={internetTariffs.length}>{internetTariffs.length}</b> tarifů od {new Set(internetTariffs.map((t) => t.provider)).size} poskytovatelů</span>
     <span><b><span data-count={coverage.meta.tests}>{coverage.meta.tests.toLocaleString('cs-CZ')}</span></b> měření rychlosti ČTÚ</span>
     <span><b data-count={Object.keys(coverage.obce).length}>{Object.keys(coverage.obce).length.toLocaleString('cs-CZ')}</b> obcí s daty</span>
     <span>ceny ověřeny <b>{czDate(VERIFIED)}</b></span>
@@ -69,7 +70,7 @@ const uses = [
             <span class="ico"><TechIcon tech={k} /></span>
             <h3>{TECH[k].label}</h3>
             <p>{TECH[k].desc}</p>
-            <span class="more">{tariffs.filter((t) => t.tech === k).length} tarifů →</span>
+            <span class="more">{tariffCount(tariffs.filter((t) => t.tech === k).length)} →</span>
           </a>
         ))}
         <a class="card card-link tile" href="/internet-a-televize/">
@@ -113,10 +114,10 @@ const uses = [
 
   <section class="section alt">
     <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Jak to funguje</span><h2>Čtyři kroky, <span class="mark">žádné čekání</span> na zavolání</h2></div></div>
+      <div class="sec-head"><div><span class="eyebrow">Jak to funguje</span><h2>Výběr internetu <span class="mark">bez telefonátu</span></h2></div></div>
       <div class="steps reveal-grid">
         <div class="step"><h3>Zadáte adresu</h3><p>Ukážeme sítě, ze kterých lidé ve vašem okolí měřili rychlost, i místní firmy, o kterých jste možná nevěděli.</p></div>
-        <div class="step"><h3>Vyberete poskytovatele</h3><p>Jednoho, víc, nebo všechny. U každého hned vidíte počet tarifů a nejnižší cenu.</p></div>
+        <div class="step"><h3>Uvidíte nabídky</h3><p>Vyberte jednoho, více nebo všechny poskytovatele. U každého hned vidíte počet tarifů a nejnižší cenu.</p></div>
         <div class="step"><h3>Rychlost, typ a cena</h3><p>Zúžíte výběr podle toho, co opravdu potřebujete. Až tři tarify porovnáte vedle sebe.</p></div>
         <div class="step"><h3>Ověříte u poskytovatele</h3><p>Proklikem jdete rovnou na ověření dostupnosti. Kontakt mu dáte, jen když chcete.</p></div>
       </div>

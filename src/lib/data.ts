@@ -29,7 +29,8 @@ export interface Tariff {
   price: number | null;
   promo: { price: number; months: number } | null;
   commitment: number;
-  router: string;
+  modemMonthly?: number;
+  router: string | null;
   install: string;
   tv: { name: string; channels: number; included: boolean } | null;
   note: string;
@@ -57,8 +58,11 @@ export interface Cov { n: number; down: number; p: CovProvider[] }
 
 export const providers = providersJson as Provider[];
 export const tariffs = tariffsJson as Tariff[];
-// RÚIAN sometimes gives alternative locatives ("v Doudlebech/Doudlebách nad Orlicí"): keep the first form
-export const obce = (obceJson as Obec[]).map((o) => (o.v.includes('/') ? { ...o, v: o.v.replace(/\/[^\s/]+/g, '') } : o));
+// Prefer the customary Czech locative where the registry supplies a variant.
+const locative: Record<string, string> = { Brno: 'v Brně', Chomutov: 'v Chomutově', Cheb: 'v Chebu' };
+export const obce = (obceJson as Obec[]).map((o) => ({
+  ...o, v: locative[o.nazev] ?? o.v.replace(/^ve Ch([aeiouyáéíóúůýě])/i, 'v Ch$1').replace(/\/[^\s/]+/g, ''),
+}));
 export const coverage = coverageJson as { meta: { source: string; months: string[]; tests: number; generated: string }; obce: Record<string, Cov> };
 const regional = regionalJson as Record<string, string[]>;
 

@@ -7,7 +7,7 @@ const rowPlace = (r: Row): Place => ({ nazev: r[0], okres: r[1], slug: r[2], has
 
 /** Address (ČÚZK) or municipality search. Calls onPick; without onPick it navigates to the municipality page. */
 export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = true, placeholder, cta = 'Najít internet' }: {
-  onPick?: (p: Place) => void; mode?: 'adresa' | 'obec'; tabs?: boolean; placeholder?: string; cta?: string;
+  onPick?: (p: Place) => void | Promise<void>; mode?: 'adresa' | 'obec'; tabs?: boolean; placeholder?: string; cta?: string;
 }) {
   const [mode, setMode] = useState(initMode);
   const [q, setQ] = useState('');
@@ -56,7 +56,10 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
   }, [q, rows, mode]);
 
   async function pick(h?: (typeof hits)[number]) {
-    if (!h) return;
+    if (!h) {
+      setErr(q.trim() ? 'Vyberte některou z nabízených adres nebo obcí.' : 'Nejprve napište adresu nebo název obce.');
+      return;
+    }
     setOpen(false);
     let place: Place | null = null;
     if (h.row) place = rowPlace(h.row);
@@ -74,7 +77,12 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
     }
     if (!place) return;
     setQ(place.address || place.nazev);
-    if (onPick) onPick(place);
+    if (onPick) {
+      setBusy(true);
+      try { await onPick(place); }
+      catch { setErr('Nabídky se nepodařilo načíst. Zkuste to prosím znovu.'); }
+      finally { setBusy(false); }
+    }
     else location.href = place.hasPage ? `/internet/${place.slug}/` : `/internet/obec/?kod=${place.kod}`;
   }
 
