@@ -168,5 +168,20 @@
   "techs": [
    "iptv"
   ]
+ },
+ {
+  "id": "canalplus",
+  "name": "CANAL+ (Skylink)",
+  "color": "#111111",
+  "ink": "#ffffff",
+  "web": "https://nabidka.canalplus.com/",
+  "check": "https://nabidka.canalplus.com/",
+  "pricelist": "https://nabidka.canalplus.com/",
+  "aff": null,
+  "affUrl": "https://www.kqzyfj.com/click-101944984-15735378",
+  "blurb": "Satelitní a internetová televize Skylink, která se přejmenovává na CANAL+: balíčky se sportem, filmy a streamovacími službami. Aktuální ceny a podmínky najdete na webu poskytovatele.",
+  "techs": [
+   "iptv"
+  ]
  }
 ]

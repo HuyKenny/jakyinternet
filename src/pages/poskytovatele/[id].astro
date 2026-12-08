@@ -47,7 +47,7 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/sr
       <a class="btn" href={p.pricelist} rel="nofollow noopener" target="_blank">Oficiální ceník</a>
       {p.techs.map((t) => <span class="chip">{TECH[t].label}</span>)}
     </div>
-    {tvOnly ? (
+    {tvOnly && ts.length === 0 ? null : tvOnly ? (
       <div class="stats" style="margin-top:24px">
         <div class="stat"><b>{ts.length}</b><span>balíčky ve srovnání</span></div>
         <div class="stat"><b>{tvPrices.length ? kc(Math.min(...tvPrices)) : 'dle webu'}</b><span>cena od</span></div>
@@ -84,7 +84,8 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/sr
     <div class="wrap narrow prose">
       {tvOnly ? (<>
         <h2>{p.name}: co vědět o televizi</h2>
-        <p>{p.name} je internetová televize: sledujete ji v aplikaci na chytré televizi, v mobilu nebo na počítači, na jakémkoli dostatečně rychlém internetu. U nás máte {ts.length} {ts.length < 5 ? 'balíčky' : 'balíčků'}{tvCh.length ? <> s {Math.min(...tvCh)} až {Math.max(...tvCh)} kanály</> : ''}{tvPrices.length ? <> od {kc(Math.min(...tvPrices))} měsíčně</> : ''}. Ceny a podmínky ověřujeme na webu služby, u každého balíčku vidíte odkaz na zdroj a datum ověření.</p>
+        {ts.length === 0 ? <p>{p.name}: satelitní a internetová televize, která se přejmenovává ze Skylinku. Balíčky a ceny zatím ve srovnání nemáme, ať vám neukážeme zastaralé číslo. Aktuální nabídku a podmínky najdete u poskytovatele, tlačítkem nahoře se na jeho web dostanete.</p> : 
+<p>{p.name} je internetová televize: sledujete ji v aplikaci na chytré televizi, v mobilu nebo na počítači, na jakémkoli dostatečně rychlém internetu. U nás máte {ts.length} {ts.length < 5 ? 'balíčky' : 'balíčků'}{tvCh.length ? <> s {Math.min(...tvCh)} až {Math.max(...tvCh)} kanály</> : ''}{tvPrices.length ? <> od {kc(Math.min(...tvPrices))} měsíčně</> : ''}. Ceny a podmínky ověřujeme na webu služby, u každého balíčku vidíte odkaz na zdroj a datum ověření.</p>}
         <h3>Jaký internet na to potřebujete</h3>
         <p>Na jeden HD program stačí 5–8 Mb/s, na 4K asi 25 Mb/s. Pro rodinu, kde se dívá víc lidí zároveň, počítejte se 100 Mb/s a víc. <a href="/poradna/jakou-rychlost-internetu-potrebuji/">Jakou rychlost internetu potřebuji</a> a <a href="/mereni-rychlosti-internetu/">změřte si rychlost</a> toho, co máte.</p>
         {p.id === 'oneplay' && <p>Oneplay Mini dostanete zdarma také ke každému <a href="/poskytovatele/o2/">internetu O2</a>.</p>}
