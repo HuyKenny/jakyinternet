@@ -106,5 +106,5 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/sr
       <p>Porovnejte {p.name} s ostatními: <a href="/srovnani-poskytovatelu/">srovnání poskytovatelů</a> · {tvOnly ? <a href="/internet-a-televize/">internetové televize</a> : <a href="/srovnani/">všechny tarify</a>} · <a href="/nejlevnejsi-internet/">nejlevnější internet</a></p>
     </div>
   </section>
-  <section class="section-tight"><div class="wrap"><GuideLinks ids={tvOnly ? ['jakou-rychlost-internetu-potrebuji', 'pomala-wifi-doma', 'akcni-cena-internetu'] : ['jak-zmenit-poskytovatele-internetu', 'akcni-cena-internetu', 'jaky-wifi-router-vybrat']} /></div></section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={p.id === 'oneplay' ? ['oneplay-cena-a-balicky', 'oneplay-sport-kanaly-a-cena', 'oneplay-programy-a-kanaly', 'oneplay-zdarma-k-o2-internetu', 'oneplay-zkusebni-doba-a-aktivace', 'jak-zrusit-oneplay'] : p.id === 'o2' ? ['oneplay-zdarma-k-o2-internetu', 'jak-zmenit-poskytovatele-internetu', 'akcni-cena-internetu', 'jaky-wifi-router-vybrat'] : tvOnly ? ['internetova-televize-zdarma', 'televize-pres-internet-jak-na-to', 'kolik-dat-spotrebuje-streamovani'] : ['jak-zmenit-poskytovatele-internetu', 'akcni-cena-internetu', 'jaky-wifi-router-vybrat']} /></div></section>
 </Base>

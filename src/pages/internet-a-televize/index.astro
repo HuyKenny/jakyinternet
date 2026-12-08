@@ -13,7 +13,7 @@ const cheapTv = iptv.filter((t) => now(t) != null).sort((a, b) => now(a)! - now(
 const tvProviders = [...new Set(iptv.map((t) => t.provider))].map((id) => providerById[id]).sort((a, b) => Number(isPartner(b)) - Number(isPartner(a)));
 // Facts checked on the services' own sites, 8. 12. 2026 (devices, trial). Prices come from data/tariffs.json.
 const FACTS: Record<string, { devices: string; trial: string; replay: string }> = {
-  oneplay: { devices: '1 zařízení v ceně, až 3 zařízení za 99 Kč měsíčně navíc', trial: '7 dní na zkoušku zdarma', replay: 'pořady dříve než v TV, více než 2 000 filmů a pořadů' },
+  oneplay: { devices: '1 zařízení v ceně (u Maxima 3), až 3 zařízení za 99 Kč měsíčně navíc', trial: '7 dní na zkoušku zdarma', replay: 'pořady dříve než v TV, více než 2 000 filmů a pořadů' },
   telly: { devices: '6 obrazovek najednou (v akci na první 4 měsíce v ceně)', trial: 'akční cena na první 4 měsíce', replay: 'až 7 dní zpětně, nahrávání na 30 dní' },
   lepsitv: { devices: 'až 3 zařízení za 99 Kč měsíčně navíc', trial: '10 dní za 10 Kč při platbě kartou', replay: '10 až 100 dní zpětně podle balíčku' },
   vodafone: { devices: 'až 6 zařízení najednou', trial: 'akční cena na prvních 6 měsíců, Disney+ na 3 měsíce jako dárek', replay: '7 dní zpětně, nahrávání' },
@@ -94,5 +94,5 @@ const faq: [string, string][] = [
       <div style="margin-top:18px"><Faq items={faq} /></div>
     </div>
   </section>
-  <section class="section-tight"><div class="wrap"><GuideLinks ids={['internetova-televize-zdarma', 'televize-pres-internet-jak-na-to', 'internetova-televize-vs-satelit-vs-dvb-t2', 'kolik-dat-spotrebuje-streamovani', 'jak-propojit-mobil-s-tv', 'jakou-rychlost-internetu-potrebuji']} title="Poradna: televize přes internet" /></div></section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['oneplay-cena-a-balicky', 'oneplay-vs-telly-vs-vodafone-tv', 'oneplay-sport-kanaly-a-cena', 'internetova-televize-zdarma', 'televize-pres-internet-jak-na-to', 'internetova-televize-vs-satelit-vs-dvb-t2', 'kolik-dat-spotrebuje-streamovani', 'jak-propojit-mobil-s-tv', 'jakou-rychlost-internetu-potrebuji']} title="Poradna: televize přes internet" /></div></section>
 </Base>
