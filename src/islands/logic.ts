@@ -1,9 +1,9 @@
 import type { Tariff } from '../lib/data';
 import { cost24 } from './TariffCard';
 
-export type Sort = 'total' | 'now' | 'speed' | 'value';
+export type Sort = 'recommended' | 'total' | 'now' | 'speed' | 'value';
 export interface Filters { prov: string[]; min: number; max: number; tech: string[]; tv: boolean; priced: boolean; sort: Sort }
-export const DEF: Filters = { prov: [], min: 0, max: 0, tech: [], tv: false, priced: false, sort: 'total' };
+export const DEF: Filters = { prov: [], min: 0, max: 0, tech: [], tv: false, priced: false, sort: 'recommended' };
 
 // NejPřipojení resells DSL on the CETIN network, available almost everywhere
 export const NATIONAL = ['o2', 'tmobile', 'vodafone', 'nejpripojeni'];
@@ -38,13 +38,13 @@ export function applyFilters(ts: Tariff[], s: Filters, skip?: keyof Filters): Ta
 
 export function sortTariffs(ts: Tariff[], sort: Sort): Tariff[] {
   const inf = (v: number | null) => (v == null ? Infinity : v);
-  const cmp: Record<Sort, (a: Tariff, b: Tariff) => number> = {
+  const cmp: Record<Exclude<Sort, 'recommended'>, (a: Tariff, b: Tariff) => number> = {
     now: (a, b) => inf(nowPrice(a)) - inf(nowPrice(b)) || (b.down ?? 0) - (a.down ?? 0),
     total: (a, b) => inf(cost24(a)) - inf(cost24(b)) || (b.down ?? 0) - (a.down ?? 0),
     speed: (a, b) => (b.down ?? 0) - (a.down ?? 0) || inf(cost24(a)) - inf(cost24(b)),
     value: (a, b) => inf(cost24(a)) / (a.down || 1) - inf(cost24(b)) / (b.down || 1),
   };
-  return [...ts].sort(cmp[sort]);
+  return [...ts].sort(cmp[sort === 'recommended' ? 'total' : sort]);
 }
 
 /** Stable partition: affiliate partners first, the given order kept inside both groups. */
@@ -52,16 +52,13 @@ export function partnersFirst<T>(xs: T[], isPartner: (x: T) => boolean): T[] {
   return [...xs.filter(isPartner), ...xs.filter((x) => !isPartner(x))];
 }
 
-/** Top offer of each affiliate partner in the current (filtered, sorted) list: the first priced tariff, else the first one.
- *  Priced picks keep the chosen order, unpriced ones (price only per address) go last. */
+/** One matching internet offer per commercial partner in editorial display order. */
+const partnerOrder = ['poda', 'vodafone', 'nejpripojeni', 'uvt'];
 export function topPerPartner(sorted: Tariff[], providers: Record<string, { aff: string | null }>): Tariff[] {
-  const ts = sorted.filter((t) => providers[t.provider]?.aff && t.tech !== 'iptv');
-  const out: Tariff[] = [];
-  for (const id of new Set(ts.map((t) => t.provider))) {
-    const mine = ts.filter((t) => t.provider === id);
-    out.push(mine.find((t) => cost24(t) != null) ?? mine[0]);
-  }
-  return [...out.filter((t) => cost24(t) != null), ...out.filter((t) => cost24(t) == null)];
+  return partnerOrder.flatMap((id) => {
+    const offer = providers[id]?.aff && sorted.find((t) => t.provider === id && t.tech !== 'iptv');
+    return offer ? [offer] : [];
+  });
 }
 
 /** Location known to the client: from /data/obec.json or server props. p = [id, name, n, down, up]. */

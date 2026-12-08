@@ -201,8 +201,8 @@ button, input, select { font: inherit; color: inherit; }
 .finder-steps { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .finder-steps button { display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 8px 12px; border-radius: 10px; color: var(--ink-3); font-weight: 700; font-size: 0.9rem; cursor: pointer; white-space: nowrap; }
 .finder-steps button span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-3); color: var(--ink-2); font-size: 0.75rem; }
-.finder-steps button[aria-current='step'] { background: var(--blue-2); color: var(--blue-d); }
-.finder-steps button[aria-current='step'] span { background: var(--blue); color: #fff; }
+.finder-steps button[aria-pressed='true'] { background: var(--blue-2); color: var(--blue-d); }
+.finder-steps button[aria-pressed='true'] span { background: var(--blue); color: #fff; }
 .finder-steps button.done span { background: var(--green); color: #fff; }
 .finder-steps button em { font-style: normal; font-weight: 600; color: var(--ink-2); }
 @media (max-width: 720px) {
@@ -591,3 +591,17 @@ button, input, select { font: inherit; color: inherit; }
 .guide img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .guide h3 { font-size: 1.02rem; margin: 14px 18px 6px; }
 .guide p { font-size: 0.9rem; color: var(--ink-2); margin: 0 18px 18px; }
+
+.finder-steps { flex-wrap: wrap; }
+.finder-steps button { border: 1px solid var(--line); }
+.finder-location { margin: 0; padding: 12px 20px; color: var(--ink-2); }
+.finder-nav { justify-content: flex-end; }
+.hero-top .hero-art { max-width: 325px; }
+@media (min-width: 721px) and (max-width: 900px) {
+  .hero-top { grid-template-columns: 1.4fr 1fr; }
+}
+@media (max-width: 720px) {
+  .finder-steps { gap: 6px; }
+  .finder-steps button { font-size: .82rem; padding: 6px 9px; }
+  .finder-steps button em { display: inline; }
+}

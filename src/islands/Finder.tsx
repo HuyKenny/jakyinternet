@@ -18,9 +18,9 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
   const [place, setPlace] = useState<Loc | null>(preset ?? null);
   const [near, setNear] = useState<{ n: number; p: Near[] } | null>(null);
   const [f, setF] = useState<Filters>(DEF);
-  const [step, setStep] = useState(preset ? 1 : 0);
+  const [step, setStep] = useState(preset ? -1 : 0);
   const [ready, setReady] = useState(false);
-  const resRef = useRef<HTMLDivElement>(null);
+  const requestId = useRef(0);
 
   // restore from URL (shareable): ?obec=&p=&min=&tech=&tv=&max=&sort=
   useEffect(() => {
@@ -28,9 +28,15 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
     setF(s);
     const qs = new URLSearchParams(location.search);
     const kod = qs.get('obec') || qs.get('kod');
-    if (kod && !preset) loadObec(kod).then((l) => { if (l) { setPlace(l); setStep(1); } });
-    if (s.prov.length || s.min || s.tech.length || s.max) setStep(4);
-    setReady(true);
+    if (kod && !preset) {
+      const id = requestId.current;
+      loadObec(kod).then((l) => {
+        if (l && requestId.current === id) { setPlace(l); setStep(-1); }
+      }).catch(() => {}).finally(() => setReady(true));
+    } else {
+      if (s.prov.length || s.min || s.tech.length || s.max) setStep(-1);
+      setReady(true);
+    }
   }, []);
   useEffect(() => { if (ready) writeUrl(f, DEF, preset ? {} : { obec: place?.kod || '' }); }, [f, place, ready]);
 
@@ -39,20 +45,26 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
   const pool = useMemo(() => (place && avail ? tariffsAt(tariffs, place, avail) : tariffs.filter((t) => t.tech !== 'iptv')), [place, avail, tariffs]);
   const list = useMemo(() => applyFilters(pool, f), [pool, f]);
   const set = (patch: Partial<Filters>) => setF((o) => ({ ...o, ...patch }));
-  const count = (patch: Partial<Filters>, skip: keyof Filters) => applyFilters(pool, { ...f, ...patch }, skip).length;
+  const count = (patch: Partial<Filters>) => applyFilters(pool, { ...f, ...patch }).length;
 
-  async function onPlace(p: Place) {
-    const l = await loadObec(p.kod);
-    if (!l) return;
-    if (partial && tariffs === initial) setTariffs(await fetch('/data/tariffs.json').then((r) => r.json()));
-    setPlace({ ...l, slug: p.slug, hasPage: p.hasPage, x: p.x, y: p.y, addr: p.address });
-    setNear(p.x != null && p.y != null ? await nearby(p.x, p.y) : null);
+  async function chooseArea(p: Place | null) {
+    const id = ++requestId.current;
+    const loc = p && await loadObec(p.kod);
+    if (p && !loc) throw new Error('Municipality unavailable');
+    if (partial && tariffs === initial) {
+      const response = await fetch('/data/tariffs.json');
+      if (!response.ok) throw new Error('Tariffs unavailable');
+      setTariffs(await response.json());
+    }
+    if (id !== requestId.current) return;
+    setPlace(loc && p ? { ...loc, slug: p.slug, hasPage: p.hasPage, x: p.x, y: p.y, addr: p.address } : null);
+    setNear(null);
     setF((o) => ({ ...o, prov: [] }));
-    setStep(1);
+    setStep(-1);
+    if (p?.x != null && p.y != null) {
+      nearby(p.x, p.y).then((info) => { if (id === requestId.current) setNear(info); }).catch(() => {});
+    }
   }
-
-  const showResults = () => resRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const next = () => (step < STEPS.length - 1 ? setStep(step + 1) : showResults());
 
   const nearOf = (key: string) => near?.p.find((x) => x.key === key);
   const provOrder: { id: string; why?: Why; n?: number; down?: number }[] = partnersFirst(avail ?? providerIds.map((id) => ({ id })).sort((a, b) => pool.filter((t) => t.provider === b.id).length - pool.filter((t) => t.provider === a.id).length), (x) => !!providers[x.id]?.aff);
@@ -70,21 +82,21 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
   return (
     <div class="finder-wrap">
       <div class="finder panel" id="najit">
-        <div class="finder-steps" role="tablist" aria-label="Kroky výběru">
+        {step !== 0 && <div class="finder-steps" role="group" aria-label="Upravit oblast a filtry">
           {STEPS.map((s, i) => (
-            <button type="button" role="tab" aria-current={i === step ? 'step' : undefined} class={i < step ? 'done' : ''} onClick={() => setStep(i)}>
-              <span>{i < step ? '✓' : i + 1}</span>{s}{i !== step && <em>· {summary[i]}</em>}
+            <button type="button" aria-pressed={i === step} onClick={() => setStep(i === step ? -1 : i)}>
+              {s} <em>· {summary[i]}</em>
             </button>
           ))}
-        </div>
+        </div>}
 
-        <div class="finder-body">
+        {step >= 0 && <div class="finder-body">
           {step === 0 && (
             <>
               {title && <h3>Kde internet potřebujete?</h3>}
-              <p>Podle adresy zjistíme obec a ukážeme, ze kterých sítí lidé ve vašem okolí opravdu měří. Adresu nikam neukládáme.</p>
-              <PlaceSearch onPick={onPlace} cta="Pokračovat" />
-              <p class="small" style={{ marginTop: 14 }}><button type="button" class="linkbtn" onClick={() => { setPlace(null); setNear(null); setStep(1); }}>Přeskočit a srovnat tarify v celé ČR →</button></p>
+              <p>Zadejte adresu nebo obec. Ukážeme tarify pro danou oblast. Adresu neukládáme.</p>
+              <PlaceSearch onPick={chooseArea} cta="Zobrazit nabídky" />
+              <p class="small" style={{ marginTop: 14 }}><button type="button" class="linkbtn" onClick={() => chooseArea(null).catch(() => { location.href = '/srovnani/'; })}>Přeskočit a srovnat tarify v celé ČR →</button></p>
             </>
           )}
 
@@ -113,6 +125,12 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
                   const on = f.prov.includes(a.id);
                   const nn = nearOf(a.id);
                   const prices = ts.map(nowPrice).filter((v): v is number => v != null);
+                  if (!ts.length) return (
+                    <a class="ptile" href={`/poskytovatele/${a.id}/`}>
+                      <BrandTile p={p} /><b>{p.name}</b>
+                      <small>{a.n ? `${a.n} měření v obci · ` : ''}Profil poskytovatele →</small>
+                    </a>
+                  );
                   return (
                     <button type="button" class="ptile" aria-pressed={on} disabled={!ts.length} onClick={() => set({ prov: on ? f.prov.filter((x) => x !== a.id) : [...f.prov, a.id] })}>
                       <BrandTile p={p} />
@@ -142,9 +160,9 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
               <p>Rychlost stahování. Nevíte? Na běžnou rodinu stačí 250 Mb/s. <a href="/poradna/jakou-rychlost-internetu-potrebuji/">Jak vybrat rychlost</a></p>
               <div class="opts">
                 {SPEEDS.map((s) => {
-                  const c = count({ min: s.v }, 'min');
+                  const c = count({ min: s.v });
                   return (
-                    <button type="button" class="opt" aria-pressed={f.min === s.v} disabled={!c} onClick={() => { set({ min: s.v }); setStep(3); }}>
+                    <button type="button" class="opt" aria-pressed={f.min === s.v} disabled={!c} onClick={() => { set({ min: s.v }); setStep(-1); }}>
                       <b>{s.label}</b><small>{s.hint}</small><small>{c} {plural(c, 'tarif', 'tarify', 'tarifů')}</small>
                     </button>
                   );
@@ -163,15 +181,15 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
                 </button>
                 {TECHS.map((x) => {
                   const on = f.tech.includes(x.v);
-                  const c = count({ tech: [x.v] }, 'tech');
+                  const c = count({ tech: [x.v] });
                   return (
                     <button type="button" class="opt" aria-pressed={on} disabled={!c && !on} onClick={() => set({ tech: on ? f.tech.filter((v) => v !== x.v) : [...f.tech, x.v] })}>
                       <b>{x.label}</b><small>{x.hint}</small><small>{c} {plural(c, 'tarif', 'tarify', 'tarifů')}</small>
                     </button>
                   );
                 })}
-                <button type="button" class="opt" aria-pressed={f.tv} disabled={!count({ tv: true }, 'tv')} onClick={() => set({ tv: !f.tv })}>
-                  <b>S televizí</b><small>balíček, kde je TV v ceně</small><small>{count({ tv: true }, 'tv')} tarifů</small>
+                <button type="button" class="opt" aria-pressed={f.tv} disabled={!count({ tv: true })} onClick={() => set({ tv: !f.tv })}>
+                  <b>S televizí</b><small>balíček, kde je TV v ceně</small><small>{count({ tv: true })} tarifů</small>
                 </button>
               </div>
             </>
@@ -189,16 +207,17 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
               </div>
             </>
           )}
-        </div>
-
-        <div class="finder-nav">
-          <button type="button" class="btn btn-sm btn-ghost" disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))}>← Zpět</button>
-          <span class="small" style={{ color: 'var(--ink-2)' }}><b>{list.length}</b> {plural(list.length, 'tarif odpovídá', 'tarify odpovídají', 'tarifů odpovídá')}</span>
-          <button type="button" class="btn btn-sm btn-primary" onClick={next}>{step < STEPS.length - 1 ? 'Pokračovat →' : `Zobrazit ${list.length} ${plural(list.length, 'tarif', 'tarify', 'tarifů')}`}</button>
-        </div>
+        </div>}
+        {step > 0 && <div class="finder-nav">
+          <button type="button" class="btn btn-primary" onClick={() => setStep(-1)}>Zobrazit {list.length} {plural(list.length, 'tarif', 'tarify', 'tarifů')}</button>
+        </div>}
+        {step === -1 && <p class="finder-location" aria-live="polite">
+          {place ? <>Nabídky {place.v}. Dostupnost v domě ověří poskytovatel.</> : 'Nabídky pro celou ČR'}
+          {near && near.n > 0 && <> V okolí adresy evidujeme {near.n.toLocaleString('cs-CZ')} měření.</>}
+        </p>}
       </div>
 
-      <div ref={resRef} style={{ scrollMarginTop: 90 }}>
+      <div>
         <Results list={list} providers={providers} from={from + (place ? `-${place.kod}` : '')} sort={f.sort} onSort={(sort) => set({ sort })} limit={limit}
           empty={<div class="note">S tímhle výběrem nic nemáme. <button type="button" class="linkbtn" onClick={() => setF({ ...DEF, sort: f.sort })}>Zrušit výběr</button> a zkusit to znovu.</div>} />
       </div>

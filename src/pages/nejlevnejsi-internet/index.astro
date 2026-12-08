@@ -25,7 +25,7 @@ const faq: [string, string][] = [
 ];
 ---
 <Base title={`Nejlevnější internet na doma (${czDate(VERIFIED)})`} description={`Nejlevnější internet na doma od ${kc(now(cheapestNow))} měsíčně. Žebříček podle toho, kolik zaplatíte za 2 roky včetně konce akce, nejlevnější tarif pro každou rychlost a technologii.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
-  <PageHead crumbs={crumbs} title="Nejlevnější internet na doma" lead={`Nejnižší měsíční cena teď začíná na <b>${kc(now(cheapestNow))}</b>. Jenže akce končí, a tak řadíme podle toho, kolik zaplatíte za první 2 roky. Ceny ověřeny ${czDate(VERIFIED)}.`} />
+  <PageHead crumbs={crumbs} title="Nejlevnější internet na doma" lead={`Nejnižší měsíční cena teď začíná na <b>${kc(now(cheapestNow))}</b>. Pořadí počítáme z ceny samotného tarifu za 24 měsíců včetně konce akce. Zařízení a instalaci uvádíme zvlášť. Ceny ověřeny ${czDate(VERIFIED)}.`} />
   <section class="section-tight">
     <div class="wrap">
       <div class="sec-head"><div><h2>Nejlevnější podle rychlosti</h2><p>Pro každou rychlostní třídu tarif s nejnižší cenou za 24 měsíců.</p></div></div>

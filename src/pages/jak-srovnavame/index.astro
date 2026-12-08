@@ -15,7 +15,7 @@ const months = coverage.meta.months;
       <p>Ceny bereme z oficiálních ceníků a webů poskytovatelů a procházíme je jednou měsíčně. Naposledy jsme je ověřili {czDate(VERIFIED)}. U každého tarifu najdete odkaz na zdroj. Když se cena dá zjistit jen po zadání adresy (např. ÚVTnet nebo STARNET), napíšeme to rovnou a nic si nedomýšlíme.</p>
 
       <h2>Cena za 2 roky</h2>
-      <p>Akční cena bývá jen na 6 nebo 12 měsíců. Proto u každého tarifu sčítáme měsíční poplatky za prvních 24 měsíců: akční měsíce plus běžnou cenu po skončení akce. Podle téhle částky výchozí řazení tarify seřadí. Modem a instalaci uvádíme zvlášť pod tarifem, protože je často nemusíte platit (vlastní modem, akce na instalaci).</p>
+      <p>Akční cena bývá jen na 6 nebo 12 měsíců. Proto u každého tarifu sčítáme měsíční poplatky za prvních 24 měsíců: akční měsíce plus běžnou cenu po skončení akce. Podle této částky řadíme při volbě „cena tarifu za 2 roky“. Pronájem zařízení a instalaci uvádíme zvlášť. Pokud známe měsíční pronájem modemu na celé období, ukazujeme také součet tarifu s pronájmem.</p>
 
       <h2>Kdo u vás opravdu funguje</h2>
       <p>Používáme otevřená data <a href="https://nettest.ctu.gov.cz/cs/Opendata" rel="noopener" target="_blank">ČTÚ NetTest</a> (licence CC BY 4.0). Každé měření obsahuje polohu a síť, ze které proběhlo. Bereme jen měření z pevného připojení (kabel nebo Wi-Fi), zařadíme je do obce podle hranic z RÚIAN a spočítáme, kolik měření a jaký medián rychlosti má která síť. Aktuální data jsou za období {monthName(months[0])} až {monthName(months[months.length - 1])}, celkem {coverage.meta.tests.toLocaleString('cs-CZ')} měření.</p>
@@ -23,7 +23,7 @@ const months = coverage.meta.months;
       <p>Přesnou dostupnost na vaší adrese zná jen poskytovatel. Proto u tarifů vedeme odkaz rovnou na ověření adresy.</p>
 
       <h2 id="provize">Jak na webu vyděláváme</h2>
-      <p>Když přes náš odkaz objednáte internet u některých poskytovatelů (teď {aff.join(', ')}), dostaneme od nich provizi. Vás to nic nestojí a cena je stejná. Nad výsledky proto ukazujeme nejlepší nabídku od každého partnera, který vašemu výběru odpovídá: u každého je to jeho první tarif podle řazení, které máte zvolené (výchozí je nejnižší cena za 2 roky). Tyto tarify označujeme „Partnerský tarif“ a první z nich „Doporučujeme“. Partnery řadíme nahoru i v přehledech poskytovatelů a v tabulce srovnání, kde mají štítek „partner“. Když vašemu výběru žádný partnerský tarif neodpovídá, nedoporučujeme nic. Pod nimi řadíme všechny ostatní tarify, i další tarify partnerů, jen podle ceny a rychlosti a ukazujeme i poskytovatele, se kterými spolupráci nemáme, třeba O2 a T-Mobile. Odkazy s provizí mají v kódu označení <code>rel="sponsored"</code>.</p>
+      <p>Když přes náš odkaz objednáte internet u některých poskytovatelů (teď {aff.join(', ')}), dostaneme od nich provizi. Vás to nic nestojí a cena je stejná. Ve výchozím přehledu mají přednost PODA, Vodafone, NejPřipojení a ÚVTnet v tomto pořadí. Od každého zobrazíme jeden odpovídající tarif s nejnižší známou cenou za dva roky, případně nabídku s cenou podle adresy. Ostatní nabídky následují pod nimi. Při řazení podle ceny nebo rychlosti rozhoduje zvolené kritérium. Odkazy s provizí mají v kódu označení <code>rel="sponsored"</code>.</p>
 
       <h2>Našli jste chybu?</h2>
       <p>Napište nám na <a href="mailto:info@jakyinternet.cz">info@jakyinternet.cz</a>. Opravujeme do pár dnů.</p>

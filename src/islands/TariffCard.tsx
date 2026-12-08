@@ -13,6 +13,11 @@ export function cost24(t: Tariff): number | null {
   return (t.promo ? t.promo.price * m : 0) + t.price * (24 - m);
 }
 
+export function withRental24(t: Tariff): number | null {
+  const base = cost24(t);
+  return base == null || t.modemMonthly == null ? null : base + 24 * t.modemMonthly;
+}
+
 function czDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d}. ${m}. ${y}`;
@@ -40,6 +45,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
   t: Tariff; p: P; from: string; compare?: boolean; onCompare?: (id: string) => void; featured?: string; partner?: boolean; rec?: boolean;
 }) {
   const total = cost24(t);
+  const rentalTotal = withRental24(t);
   const go = `/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from)}`;
   const [sv, su] = t.down ? speedParts(t.down) : ['', ''];
   const facts: string[] = [];
@@ -79,7 +85,8 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
           <>
             <div class="price">{kc(t.promo ? t.promo.price : t.price!)}<small> /měs.</small></div>
             {t.promo && <div class="after">prvních {t.promo.months} měs., pak <b>{t.price != null ? kc(t.price) : 'cena dle adresy'}</b></div>}
-            {total != null && <span class="total">za 2 roky {kc(total)}</span>}
+            {rentalTotal != null && <div class="after">S pronájmem modemu za 2 roky <b>{kc(rentalTotal)}</b></div>}
+            {total != null && <span class="total">Samotný tarif za 2 roky: {kc(total)}</span>}
           </>
         )}
       </div>
@@ -87,7 +94,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
       {t.note && <p class="small muted" style={{ padding: '10px 22px 0', margin: 0 }}>{t.note}</p>}
       <div class="tcard-cta">
         <a class="btn btn-primary btn-block" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={rec ? '1' : partner ? 'p' : undefined}>
-          {t.price == null ? 'Ověřit cenu na adrese' : 'Ověřit dostupnost'}
+          {t.price == null ? 'Ověřit cenu' : 'Ověřit dostupnost'} · {p.name}
         </a>
         {onCompare && (
           <label class="tcard-pick">
