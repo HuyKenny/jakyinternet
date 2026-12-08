@@ -18,13 +18,14 @@ const FACTS: Record<string, { devices: string; trial: string; replay: string }> 
   lepsitv: { devices: 'až 3 zařízení za 99 Kč měsíčně navíc', trial: '10 dní za 10 Kč při platbě kartou', replay: '10 až 100 dní zpětně podle balíčku' },
   vodafone: { devices: 'až 6 zařízení najednou', trial: 'akční cena na prvních 6 měsíců, Disney+ na 3 měsíce jako dárek', replay: '7 dní zpětně, nahrávání' },
   tmobile: { devices: 'až 6 zařízení (4 chytrá + 2 set-top boxy)', trial: 'cena online na prvních 6 měsíců', replay: 'záznam a zpětné přehrávání v aplikaci' },
+  skyshowtime: { devices: '2 streamy (Standard) nebo 5 (Prémiový)', trial: 'bez zkušebního období, slevy za závazek 6 nebo 12 měsíců', replay: 'bez živého vysílání, videotéka a stahování titulů' },
   nejpripojeni: { devices: '4 nebo 8 zařízení podle balíčku', trial: 'za 1 Kč na 6 měsíců při objednání internetu přes NejPřipojení', replay: '7 dní zpětně' },
 };
 const rows = tvProviders.map((p) => {
   const ts = iptv.filter((t) => t.provider === p.id);
-  const ch = ts.map((t) => t.tv!.channels);
+  const ch = ts.map((t) => t.tv?.channels).filter((v): v is number => !!v);
   const price = ts.map((t) => t.price).filter((v): v is number => v != null);
-  return { p, from: Math.min(...price), chMin: Math.min(...ch), chMax: Math.max(...ch), f: FACTS[p.id] };
+  return { p, from: Math.min(...price), chMin: ch.length ? Math.min(...ch) : 0, chMax: ch.length ? Math.max(...ch) : 0, f: FACTS[p.id] };
 });
 const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Internetová televize' }];
 const faq: [string, string][] = [
@@ -51,7 +52,7 @@ const faq: [string, string][] = [
               <tr>
                 <th><a href={`/poskytovatele/${r.p.id}/`}>{r.p.name}</a>{isPartner(r.p) && <span class="chip chip-blue" style="margin-left:8px">partner</span>}</th>
                 <td>{kc(r.from)}</td>
-                <td>{r.chMin === r.chMax ? r.chMin : `${r.chMin}–${r.chMax}`}</td>
+                <td>{r.chMax === 0 ? 'seriály a filmy, bez živých kanálů' : r.chMin === r.chMax ? r.chMin : `${r.chMin}–${r.chMax}`}</td>
                 <td>{r.f.devices}</td>
                 <td>{r.f.trial}</td>
                 <td>{r.f.replay}</td>
@@ -60,7 +61,7 @@ const faq: [string, string][] = [
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:12px">Cena od = nejnižší běžná měsíční cena bez akcí. Akční a zkušební ceny jsou ve sloupci vedle. U všech služeb v tabulce jde o měsíční předplatné bez závazku.</p>
+      <p class="small muted" style="margin-top:12px">Cena od = nejnižší běžná měsíční cena bez akcí. Akční a zkušební ceny jsou ve sloupci vedle. U všech služeb v tabulce jde o cenu měsíčního předplatného bez závazku. SkyShowtime je streamovací videotéka, ne klasická televize se živými kanály.</p>
     </div>
   </section>
   <section class="section-tight">
@@ -95,5 +96,5 @@ const faq: [string, string][] = [
     </div>
   </section>
   <section class="section-tight"><div class="wrap narrow prose"><h2>Satelit a televize od CANAL+ (Skylink)</h2><p>Kdo chce satelit nebo televizi se sportem, filmy a streamovacími službami v jednom předplatném, může se podívat na nabídku <a href="/go/canalplus/?f=tv-srovnani" rel="sponsored nofollow noopener" target="_blank">CANAL+ (dříve Skylink)</a>. Ceny a balíčky zatím do srovnání nezahrnujeme, aktuální nabídku najdete u poskytovatele. Rozdíl mezi satelitem, internetem a anténou vysvětluje <a href="/poradna/internetova-televize-vs-satelit-vs-dvb-t2/">tento článek</a>.</p></div></section>
-  <section class="section-tight"><div class="wrap"><GuideLinks ids={['oneplay-cena-a-balicky', 'oneplay-vs-telly-vs-vodafone-tv', 'oneplay-sport-kanaly-a-cena', 'internetova-televize-zdarma', 'televize-pres-internet-jak-na-to', 'internetova-televize-vs-satelit-vs-dvb-t2', 'kolik-dat-spotrebuje-streamovani', 'jak-propojit-mobil-s-tv', 'jakou-rychlost-internetu-potrebuji']} title="Poradna: televize přes internet" /></div></section>
+  <section class="section-tight"><div class="wrap"><GuideLinks ids={['oneplay-cena-a-balicky', 'oneplay-vs-telly-vs-vodafone-tv', 'oneplay-sport-kanaly-a-cena', 'skyshowtime-cena-a-obsah', 'internetova-televize-zdarma', 'televize-pres-internet-jak-na-to', 'internetova-televize-vs-satelit-vs-dvb-t2', 'kolik-dat-spotrebuje-streamovani', 'jak-propojit-mobil-s-tv', 'jakou-rychlost-internetu-potrebuji']} title="Poradna: televize přes internet" /></div></section>
 </Base>

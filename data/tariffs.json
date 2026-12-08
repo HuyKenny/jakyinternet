@@ -1302,5 +1302,37 @@
   "commitment": 0,
   "up": null,
   "verified": "2026-12-08"
+ },
+ {
+  "provider": "skyshowtime",
+  "tech": "iptv",
+  "down": null,
+  "promo": null,
+  "router": "aplikace na chytré TV, mobilu a webu",
+  "install": "bez technika",
+  "source": "https://www.skyshowtime.com/cz/plans",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08",
+  "id": "sky-standard",
+  "name": "SkyShowtime Standard",
+  "price": 259,
+  "note": "Bez závazku 259 Kč, při závazku na 12 měsíců 199 Kč a na 6 měsíců 209 Kč. Full HD, 2 streamy najednou, bez reklam (mohou se objevit upoutávky), 30 stažení měsíčně. Zkušební období není."
+ },
+ {
+  "provider": "skyshowtime",
+  "tech": "iptv",
+  "down": null,
+  "promo": null,
+  "router": "aplikace na chytré TV, mobilu a webu",
+  "install": "bez technika",
+  "source": "https://www.skyshowtime.com/cz/plans",
+  "commitment": 0,
+  "up": null,
+  "verified": "2026-12-08",
+  "id": "sky-premium",
+  "name": "SkyShowtime Prémiový",
+  "price": 319,
+  "note": "Bez závazku 319 Kč, při závazku na 12 měsíců 239 Kč a na 6 měsíců 249 Kč. 4K s Dolby Atmos, 5 streamů najednou, bez reklam (mohou se objevit upoutávky), stahování titulů. Zkušební období není."
  }
 ]
