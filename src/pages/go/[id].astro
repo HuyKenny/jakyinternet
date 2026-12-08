@@ -10,7 +10,7 @@ const home = host(p.web);
 const dest = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && host(t.source) === home && !t.source.endsWith('.pdf') && !/cenik/i.test(t.source)).map((t) => [t.id, t.source]));
 // tariff -> its price source (for the "zdroj" link, s=1): any page incl. PDF price lists
 const src = Object.fromEntries(tariffs.filter((t) => t.provider === p.id && t.source).map((t) => [t.id, t.source]));
-const cfg = { aff: p.aff, check: p.check, home, dest, src };
+const cfg = { aff: p.aff, affUrl: p.affUrl ?? null, check: p.check, home, dest, src };
 ---
 <!doctype html>
 <html lang="cs">
@@ -36,7 +36,14 @@ const cfg = { aff: p.aff, check: p.check, home, dest, src };
         // a deep link through the affiliate network only works on the provider's own domain
         if (!own && !isSrc) { target = cfg.check; own = true; }
         var url = target;
-        if (cfg.aff && own) {
+        if (cfg.affUrl) {
+          // AffiliatePort / CJ: no deep links, only the network's own click URL. The price source (s=1) stays a plain link.
+          if (!isSrc) {
+            var sep = cfg.affUrl.indexOf('?') > -1 ? '&' : '?';
+            var sub = cfg.affUrl.indexOf('kqzyfj') > -1 || cfg.affUrl.indexOf('jdoqocy') > -1 ? 'sid=ji-' : 'sub1=ji-';
+            url = cfg.affUrl + sep + sub + encodeURIComponent(f);
+          } else url = target;
+        } else if (cfg.aff && own) {
           url = 'https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=' + cfg.aff + '&data1=ji-' + encodeURIComponent(f) + '&desturl=' + encodeURIComponent(target);
         }
         document.getElementById('go').href = url;

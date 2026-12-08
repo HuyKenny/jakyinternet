@@ -1,10 +1,10 @@
 ---
 import { BrandTile } from '../islands/TariffCard';
-import { providers, tariffs, clientProviders, kc } from '../lib/data';
+import { internetProviders as providers, tariffs, clientProviders, kc, isPartner } from '../lib/data';
 interface Props { ids?: string[] }
 const { ids } = Astro.props;
 const cp = clientProviders();
-const list = providers.filter((p) => !ids || ids.includes(p.id)).sort((a, b) => Number(!!b.aff) - Number(!!a.aff));
+const list = providers.filter((p) => !ids || ids.includes(p.id)).sort((a, b) => Number(isPartner(b)) - Number(isPartner(a)));
 ---
 <div class="pgrid reveal-grid">
   {list.map((p) => {

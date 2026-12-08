@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { providers, coverage, VERIFIED, czDate, monthName } from '../../lib/data';
-const aff = providers.filter((p) => p.aff).map((p) => p.name);
+import { providers, isPartner, coverage, VERIFIED, czDate, monthName } from '../../lib/data';
+const aff = providers.filter((p) => isPartner(p)).map((p) => p.name);
 const months = coverage.meta.months;
 ---
 <Base title="Jak srovnáváme internet" description="Odkud bereme ceny a rychlosti, jak počítáme cenu za 2 roky a jak na webu vyděláváme. Metodika srovnání internetu Jaký internet.">
@@ -23,7 +23,7 @@ const months = coverage.meta.months;
       <p>Přesnou dostupnost na vaší adrese zná jen poskytovatel. Proto u tarifů vedeme odkaz rovnou na ověření adresy.</p>
 
       <h2 id="provize">Jak na webu vyděláváme</h2>
-      <p>Když přes náš odkaz objednáte internet u některých poskytovatelů (teď {aff.join(', ')}), dostaneme od nich provizi. Vás to nic nestojí a cena je stejná. Ve výchozím přehledu mají přednost PODA, Vodafone, NejPřipojení a ÚVTnet v tomto pořadí. Od každého zobrazíme jeden odpovídající tarif s nejnižší známou cenou za dva roky, případně nabídku s cenou podle adresy. Ostatní nabídky následují pod nimi. Při řazení podle ceny nebo rychlosti rozhoduje zvolené kritérium. Odkazy s provizí mají v kódu označení <code>rel="sponsored"</code>.</p>
+      <p>Když přes náš odkaz objednáte internet u některých poskytovatelů (teď {aff.join(', ')}), dostaneme od nich provizi. Vás to nic nestojí a cena je stejná. Ve výchozím přehledu mají přednost PODA, Vodafone, NejPřipojení a ÚVTnet v tomto pořadí. Od každého zobrazíme jeden odpovídající tarif s nejnižší známou cenou za dva roky, případně nabídku s cenou podle adresy. Ostatní nabídky následují pod nimi. U internetových televizí platí totéž pro NejPřipojení, Oneplay, Telly a Lepší.TV v tomto pořadí. Při řazení podle ceny nebo rychlosti rozhoduje zvolené kritérium. Odkazy s provizí mají v kódu označení <code>rel="sponsored"</code>.</p>
 
       <h2>Našli jste chybu?</h2>
       <p>Napište nám na <a href="mailto:info@jakyinternet.cz">info@jakyinternet.cz</a>. Opravujeme do pár dnů.</p>

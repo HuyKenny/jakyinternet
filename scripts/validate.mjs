@@ -12,6 +12,7 @@ const ids = new Set();
 for (const p of providers) {
   for (const k of ['id', 'name', 'color', 'web', 'check']) if (!p[k]) errs.push(`provider ${p.id}: missing ${k}`);
   if (p.aff && !/^[0-9a-f]{8}$/.test(p.aff)) errs.push(`provider ${p.id}: bad a_bid`);
+  if (p.affUrl && !/^https:\/\/(tracking\.affiliateport\.eu|www\.(kqzyfj|jdoqocy|tkqlhce|anrdoezrs|dpbolvw)\.com)\//.test(p.affUrl)) errs.push(`provider ${p.id}: affUrl must be an AffiliatePort or CJ tracking link`);
 }
 for (const t of tariffs) {
   if (ids.has(t.id)) errs.push(`duplicate tariff ${t.id}`);

@@ -52,11 +52,13 @@ export function partnersFirst<T>(xs: T[], isPartner: (x: T) => boolean): T[] {
   return [...xs.filter(isPartner), ...xs.filter((x) => !isPartner(x))];
 }
 
-/** One matching internet offer per commercial partner in editorial display order. */
-const partnerOrder = ['poda', 'vodafone', 'nejpripojeni', 'uvt'];
+/** One matching offer per commercial partner in editorial display order (internet partners, then TV-only partners). */
+const partnerOrder = ['poda', 'vodafone', 'nejpripojeni', 'uvt', 'oneplay', 'telly', 'lepsitv'];
 export function topPerPartner(sorted: Tariff[], providers: Record<string, { aff: string | null }>): Tariff[] {
+  // Lists are homogeneous (internet or TV); a mixed list (provider profile) shows internet offers only.
+  const pool = sorted.some((t) => t.tech !== 'iptv') ? sorted.filter((t) => t.tech !== 'iptv') : sorted;
   return partnerOrder.flatMap((id) => {
-    const offer = providers[id]?.aff && sorted.find((t) => t.provider === id && t.tech !== 'iptv');
+    const offer = providers[id]?.aff && pool.find((t) => t.provider === id);
     return offer ? [offer] : [];
   });
 }

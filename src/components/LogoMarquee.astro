@@ -1,7 +1,7 @@
 ---
-import { providers, clientProviders } from '../lib/data';
+import { internetProviders as providers, clientProviders, isPartner } from '../lib/data';
 const cp = clientProviders();
-const list = providers.filter((p) => cp[p.id].logo).sort((a, b) => Number(!!b.aff) - Number(!!a.aff));
+const list = providers.filter((p) => cp[p.id].logo).sort((a, b) => Number(isPartner(b)) - Number(isPartner(a)));
 ---
 <div class="marquee" aria-label="Poskytovatelé ve srovnání">
   <div class="marquee-track">

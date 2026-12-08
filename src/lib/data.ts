@@ -15,6 +15,8 @@ export interface Provider {
   check: string;
   pricelist: string;
   aff: string | null;
+  /** Full tracking URL for networks other than eHub (AffiliatePort, CJ). */
+  affUrl?: string;
   blurb: string;
   techs: Tech[];
 }
@@ -66,6 +68,8 @@ export const obce = (obceJson as Obec[]).map((o) => ({
 export const coverage = coverageJson as { meta: { source: string; months: string[]; tests: number; generated: string }; obce: Record<string, Cov> };
 const regional = regionalJson as Record<string, string[]>;
 
+/** Providers that sell internet access (TV-only services like Oneplay are excluded). */
+export const internetProviders = providers.filter((p) => p.techs.some((t) => t !== 'iptv'));
 export const providerById = Object.fromEntries(providers.map((p) => [p.id, p])) as Record<string, Provider>;
 
 export const TECH: Record<Tech, { label: string; short: string; slug: string; desc: string }> = {
@@ -185,8 +189,11 @@ export function goUrl(providerId: string, from: string): string {
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+/** Affiliate partner on any network (eHub a_bid or a full tracking URL). */
+export const isPartner = (p: { aff?: string | null; affUrl?: string }) => !!(p.aff || p.affUrl);
+
 /** Provider props for Preact islands (logo if public/logos/<id>.svg|png exists). */
-export function clientProviders(): Record<string, Pick<Provider, 'id' | 'name' | 'color' | 'ink' | 'aff' | 'check'> & { logo?: string }> {
+export function clientProviders(): Record<string, Pick<Provider, 'id' | 'name' | 'color' | 'ink' | 'aff' | 'check'> & { internet: boolean; logo?: string }> {
   const out: Record<string, any> = {};
   for (const p of providers) {
     let logo: string | undefined;
@@ -194,7 +201,7 @@ export function clientProviders(): Record<string, Pick<Provider, 'id' | 'name' |
       const f = join(process.cwd(), 'public', 'logos', `${p.id}.${ext}`);
       if (existsSync(f)) { logo = `/logos/${p.id}.${ext}`; break; }
     }
-    out[p.id] = { id: p.id, name: p.name, color: p.color, ink: p.ink, aff: p.aff, check: p.check, logo };
+    out[p.id] = { id: p.id, name: p.name, color: p.color, ink: p.ink, aff: p.aff || (p.affUrl ? p.id : null), check: p.check, internet: p.techs.some((t) => t !== 'iptv'), logo };
   }
   return out;
 }

@@ -1,6 +1,6 @@
 import type { Provider, Tariff } from '../lib/data';
 
-export type P = Pick<Provider, 'id' | 'name' | 'color' | 'ink' | 'aff' | 'check'> & { logo?: string };
+export type P = Pick<Provider, 'id' | 'name' | 'color' | 'ink' | 'aff' | 'check'> & { logo?: string; internet?: boolean };
 
 export const TECH_SHORT: Record<string, string> = { optika: 'Optika', kabel: 'Kabel', dsl: 'DSL', '5g': '5G domů', bezdrat: 'Bezdrát', iptv: 'Televize' };
 
@@ -94,7 +94,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
       {t.note && <p class="small muted" style={{ padding: '10px 22px 0', margin: 0 }}>{t.note}</p>}
       <div class="tcard-cta">
         <a class="btn btn-primary btn-block" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={rec ? '1' : partner ? 'p' : undefined}>
-          {t.price == null ? 'Ověřit cenu' : 'Ověřit dostupnost'} · {p.name}
+          {t.price == null ? 'Ověřit cenu' : t.tech === 'iptv' ? 'Vyzkoušet televizi' : 'Ověřit dostupnost'} · {p.name}
         </a>
         {onCompare && (
           <label class="tcard-pick">
