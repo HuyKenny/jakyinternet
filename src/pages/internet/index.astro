@@ -16,6 +16,7 @@ const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 <Base title="Internet podle obce: kdo u vás nabízí připojení" description={`Přehled internetu pro ${obcePages.length.toLocaleString('cs-CZ')} obcí v Česku: poskytovatelé, naměřené rychlosti a tarify. Najděte svou obec, bez zadávání telefonu.`}>
   <PageHead crumbs={[{ name: 'Úvod', url: '/' }, { name: 'Internet podle obce' }]} title="Internet podle obce" lead={`Napište adresu nebo obec a uvidíte, ze kterých sítí tam lidé měří rychlost a které tarify tam dávají smysl. Data máme pro ${Object.keys(coverage.obce).length.toLocaleString('cs-CZ')} obcí, větší obce mají vlastní přehled a jsou v seznamu níže.`}>
     <div style="margin-top:22px"><PlaceSearch client:load mode="obec" /></div>
+    <p style="margin-top:14px"><a href="/nejrychlejsi-internet-v-obcich/">Žebříček nejrychlejších a nejpomalejších obcí a krajů</a></p>
   </PageHead>
   <section class="section-tight">
     <div class="wrap">

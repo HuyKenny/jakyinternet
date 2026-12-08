@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { obce, coverage, groupMedian, krajStats, krajSlug, hasKrajHub, mbps, monthName, faqLd, crumbsLd } from '../../lib/data';
+
+const months = coverage.meta.months;
+const period = `${monthName(months[0])} až ${monthName(months[months.length - 1])}`;
+const nat = groupMedian(obce);
+const tests = coverage.meta.tests;
+const rows = obce.map((o) => ({ o, c: coverage.obce[o.kod] })).filter((r) => r.c && r.o.pop >= 2000 && r.c.n >= 200);
+const top = [...rows].sort((a, b) => b.c.down - a.c.down).slice(0, 10);
+const low = [...rows].sort((a, b) => a.c.down - b.c.down).slice(0, 10);
+const kraje = krajStats();
+const bands: [string, number, number][] = [['do 1 000 obyvatel', 0, 1000], ['1 000 až 4 999', 1000, 5000], ['5 000 až 19 999', 5000, 20000], ['20 000 a více', 20000, 1e9]];
+const bandRows = bands.map(([label, lo, hi]) => {
+  const xs = obce.filter((o) => o.pop >= lo && o.pop < hi && coverage.obce[o.kod]?.n >= 30);
+  return { label, n: xs.length, down: groupMedian(xs).down };
+});
+const cz = (n: number) => n.toLocaleString('cs-CZ');
+const link = (o: (typeof rows)[number]['o']) => `/internet/${o.slug}/`;
+const hasPage = (r: (typeof rows)[number]) => r.o.pop >= 1000 && r.c.n >= 10;
+const faq: [string, string][] = [
+  ['Odkud data jsou?', `Z otevřených dat měřicí aplikace NetTest Českého telekomunikačního úřadu (licence CC BY 4.0), za období ${period}. Použili jsme ${cz(tests)} měření.`],
+  ['Je to rychlost, kterou operátor slibuje?', 'Ne. Jde o rychlost skutečně naměřenou uživateli, včetně slabších domácích sítí a Wi-Fi. Proto bývá nižší než rychlost z reklamy.'],
+  ['Proč mají některé obce nízký medián?', 'Medián ovlivňuje dostupnost optiky a kabelu, ale také to, kolik lidí měří přes mobilní síť nebo starší připojení. Nízké číslo neznamená, že tam rychlý internet nejde zřídit, ověřte si ho přímo u poskytovatelů.'],
+  ['Mohu data použít?', 'Ano. Tabulku všech obcí si můžete stáhnout jako CSV. Při použití uveďte zdroj ČTÚ NetTest a odkaz na tuto stránku.'],
+];
+const ld = [faqLd(faq), crumbsLd([{ name: 'Úvod', url: '/' }, { name: 'Nejrychlejší internet v obcích' }])];
+---
+<Base title={`Nejrychlejší internet v obcích ${new Date().getFullYear()}: žebříček`} description={`Žebříček naměřené rychlosti internetu: medián Česka ${nat.down} Mb/s, nejrychlejší a nejpomalejší obce a kraje. Data ČTÚ NetTest, CSV ke stažení.`} jsonld={ld}>
+  <PageHead crumbs={[{ name: 'Úvod', url: '/' }, { name: 'Nejrychlejší internet v obcích' }]} title="Nejrychlejší internet v českých obcích" lead={`Medián naměřené rychlosti stahování v Česku je <b>${nat.down} Mb/s</b>. Podívejte se, kde lidé měří nejvíc a nejméně, a jak se liší kraje a velikost obce. Data ČTÚ NetTest, ${period}, ${cz(tests)} měření.`} />
+  <section class="section-tight">
+    <div class="wrap prose">
+      <h2>Kraje podle naměřené rychlosti</h2>
+      <table class="table">
+        <thead><tr><th>Kraj</th><th>Medián stahování</th><th>Počet měření</th></tr></thead>
+        <tbody>{kraje.map((k) => <tr><th>{hasKrajHub(k.kraj) ? <a href={`/internet/kraj/${krajSlug(k.kraj)}/`}>{k.kraj}</a> : k.kraj}</th><td>{mbps(k.down)}</td><td>{cz(k.n)}</td></tr>)}</tbody>
+      </table>
+
+      <h2>Velikost obce a rychlost</h2>
+      <table class="table">
+        <thead><tr><th>Velikost obce</th><th>Medián stahování</th><th>Obcí v přehledu</th></tr></thead>
+        <tbody>{bandRows.map((b) => <tr><th>{b.label}</th><td>{mbps(b.down)}</td><td>{cz(b.n)}</td></tr>)}</tbody>
+      </table>
+      <p>Čím větší obec, tím rychlejší internet lidé v průměru měří. V největších městech je medián zhruba dvojnásobný oproti nejmenším obcím.</p>
+
+      <h2>10 nejrychlejších obcí (nad 2 000 obyvatel)</h2>
+      <table class="table">
+        <thead><tr><th>#</th><th>Obec</th><th>Kraj</th><th>Medián</th><th>Měření</th></tr></thead>
+        <tbody>{top.map((r, i) => <tr><td>{i + 1}</td><th>{hasPage(r) ? <a href={link(r.o)}>{r.o.nazev}</a> : r.o.nazev}</th><td>{r.o.kraj}</td><td>{mbps(r.c.down)}</td><td>{cz(r.c.n)}</td></tr>)}</tbody>
+      </table>
+
+      <h2>10 obcí s nejnižší naměřenou rychlostí</h2>
+      <table class="table">
+        <thead><tr><th>#</th><th>Obec</th><th>Kraj</th><th>Medián</th><th>Měření</th></tr></thead>
+        <tbody>{low.map((r, i) => <tr><td>{i + 1}</td><th>{hasPage(r) ? <a href={link(r.o)}>{r.o.nazev}</a> : r.o.nazev}</th><td>{r.o.kraj}</td><td>{mbps(r.c.down)}</td><td>{cz(r.c.n)}</td></tr>)}</tbody>
+      </table>
+      <p>V žebříčcích jsou obce s alespoň 2 000 obyvateli a 200 měřeními. Je to <b>naměřená</b> rychlost, ne nabízená: ovlivňuje ji i kvalita domácí sítě a to, kolik lidí měří přes mobil. V ostatních obcích najdete stejná čísla na jejich stránkách, hledejte v přehledu <a href="/internet/">internet podle obce</a>.</p>
+
+      <h2>Data ke stažení</h2>
+      <p><a href="/data/rychlost-obci.csv" download>Tabulka všech obcí (CSV)</a>: obec, okres, kraj, počet obyvatel, počet měření a medián stahování. Zdroj: ČTÚ NetTest, licence CC BY 4.0. Při použití prosíme o odkaz na tuto stránku.</p>
+
+      <h2>Jaký internet zvolit podle rychlosti</h2>
+      <p>Pokud v obci měří lidé méně než 50 Mb/s, zvažte optiku, kabel nebo <a href="/poradna/internet-bez-kabelu/">internet bez kabelu</a>. Kolik opravdu potřebujete, spočítáte v článku <a href="/poradna/jakou-rychlost-internetu-potrebuji/">jakou rychlost internetu potřebujete</a>, a svou rychlost si změříte v našem <a href="/mereni-rychlosti-internetu/">testu rychlosti</a>.</p>
+
+      <Faq items={faq} />
+    </div>
+  </section>
+</Base>
