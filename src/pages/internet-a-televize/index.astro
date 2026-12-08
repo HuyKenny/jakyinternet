@@ -50,7 +50,7 @@ const faq: [string, string][] = [
           <tbody>
             {rows.map((r) => (
               <tr>
-                <th><a href={`/poskytovatele/${r.p.id}/`}>{r.p.name}</a>{isPartner(r.p) && <span class="chip chip-blue" style="margin-left:8px">partner</span>}</th>
+                <th><a href={`/poskytovatele/${r.p.id}/`} style="display:inline-flex;align-items:center;gap:10px">{cp[r.p.id].logo && <img src={cp[r.p.id].logo} alt="" width="28" height="28" loading="lazy" style="border-radius:6px;flex:none" />}{r.p.name}</a>{isPartner(r.p) && <span class="chip chip-blue" style="margin-left:8px">partner</span>}</th>
                 <td>{kc(r.from)}</td>
                 <td>{r.chMax === 0 ? 'seriály a filmy, bez živých kanálů' : r.chMin === r.chMax ? r.chMin : `${r.chMin}–${r.chMax}`}</td>
                 <td>{r.f.devices}</td>
