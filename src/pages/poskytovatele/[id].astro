@@ -4,8 +4,9 @@ import Compare from '../../islands/Compare';
 import { BrandTile } from '../../islands/TariffCard';
 import PageHead from '../../components/PageHead.astro';
 import GuideLinks from '../../components/GuideLinks.astro';
+import Faq from '../../components/Faq.astro';
 import { OUTAGES } from '../../lib/outages';
-import { providers, tariffs, coverage, obce, obcePages, clientProviders, TECH, mbps, kc, nationalStats, crumbsLd, clip, tariffLabel, type Provider } from '../../lib/data';
+import { providers, tariffs, coverage, obce, obcePages, clientProviders, TECH, mbps, kc, nationalStats, crumbsLd, faqLd, czDate, clip, tariffLabel, type Provider } from '../../lib/data';
 
 export function getStaticPaths() {
   return providers.map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -35,8 +36,22 @@ const tvTs = ts.filter((t) => t.tech === 'iptv');
 const tvPrices = tvTs.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
 const tvCh = tvTs.map((t) => t.tv?.channels ?? 0).filter(Boolean);
 const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/srovnani-poskytovatelu/' }, { name: p.name }];
+const lowest = (a: number[]) => Math.min(...a), highest = (a: number[]) => Math.max(...a);
+const faq: [string, string][] = [];
+if (!tvOnly && internet.length) {
+  const commits = [...new Set(internet.map((t) => t.commitment))];
+  faq.push([`Má ${p.name} u internetu na doma závazek?`, commits.every((c) => c === 0) ? `Podle ceníku, který jsme ověřili ${priced[0] ? czDate(priced[0].verified) : ''}, jsou všechny tarify ${p.name} v našem srovnání bez závazku. Podmínky vždy ověřte v objednávce, u akcí se mohou lišit.` : `Délka závazku se liší podle tarifu: ${commits.map((c) => (c === 0 ? 'bez závazku' : `${c} měsíců`)).join(', ')}. Konkrétní podmínky jsou u každého tarifu výše.`]);
+  if (prices.length) faq.push([`Kolik stojí internet ${p.name}?`, `V našem srovnání vychází internet ${p.name} od ${kc(lowest(prices))} měsíčně${prices.length > 1 ? ` do ${kc(highest(prices))}` : ''}. Zobrazená cena je akční cena, pokud ji tarif má, proto se podívejte i na cenu po skončení akce.`]);
+  const promos = internet.filter((t) => t.promo);
+  if (promos.length) faq.push([`Jak dlouho platí akční cena u ${p.name}?`, `Akční cena platí ${[...new Set(promos.map((t) => t.promo!.months))].sort((a, b) => a - b).join(' nebo ')} měsíců, potom se cena zvedne na běžnou. U tarifů proto počítáme i cenu za 24 měsíců.`]);
+  const modems = internet.filter((t) => t.modemMonthly);
+  if (modems.length) faq.push([`Kolik stojí modem nebo router od ${p.name}?`, `U některých tarifů si ${p.name} účtuje pronájem zařízení ${[...new Set(modems.map((t) => t.modemMonthly))].map((v) => kc(v!)).join(' nebo ')} měsíčně. Vlastní router to často řeší, jak vybrat, ukazuje <a href="/poradna/jaky-wifi-router-vybrat/">průvodce routerem</a>.`]);
+  if (nat) faq.push([`Jakou rychlost opravdu naměří zákazníci ${p.name}?`, `Medián naměřené rychlosti stahování u ${p.name} je ${mbps(nat.down)} (${nat.n.toLocaleString('cs-CZ')} měření v ${nat.obce.toLocaleString('cs-CZ')} obcích, ČTÚ NetTest). Je to skutečná rychlost včetně domácí sítě, ne rychlost z reklamy.`]);
+  faq.push([`Jak změnit poskytovatele na ${p.name}?`, `U tarifů bez závazku stačí objednat novou službu a starou vypovědět. Postup krok za krokem je v článku <a href="/poradna/jak-zmenit-poskytovatele-internetu/">jak změnit poskytovatele internetu</a>.`]);
+}
+const jsonld = [crumbsLd(crumbs), ...(faq.length ? [faqLd(faq)] : [])];
 ---
-<Base title={tvOnly ? `${p.name}: balíčky televize a ceny` : `${p.name} internet na doma: tarify, ceny, rychlost`} description={tvOnly ? clip(`${p.name}: ${ts.length} balíčky internetové televize, ceny, počet kanálů a bez závazku. ${p.blurb}`) : clip(`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`)} jsonld={crumbsLd(crumbs)}>
+<Base title={tvOnly ? `${p.name}: balíčky televize a ceny` : `${p.name} internet na doma: tarify, ceny, rychlost`} description={tvOnly ? clip(`${p.name}: ${ts.length} balíčky internetové televize, ceny, počet kanálů a bez závazku. ${p.blurb}`) : clip(`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`)} jsonld={jsonld}>
   <PageHead crumbs={crumbs} title={tvOnly ? `${p.name}: internetová televize` : `Internet ${p.name}`}>
     <div class="row" style="gap:18px;flex-wrap:nowrap;align-items:flex-start">
       <BrandTile p={cp[p.id]} size="brand-lg" />
@@ -107,5 +122,6 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Poskytovatelé', url: '/sr
       <p>Porovnejte {p.name} s ostatními: <a href="/srovnani-poskytovatelu/">srovnání poskytovatelů</a> · {tvOnly ? <a href="/internet-a-televize/">internetové televize</a> : <a href="/srovnani/">všechny tarify</a>} · <a href="/nejlevnejsi-internet/">nejlevnější internet</a></p>
     </div>
   </section>
+  {faq.length > 0 && <section class="section-tight"><div class="wrap prose"><h2>Časté otázky o {p.name}</h2><Faq items={faq} /></div></section>}
   <section class="section-tight"><div class="wrap"><GuideLinks ids={p.id === 'oneplay' ? ['oneplay-cena-a-balicky', 'oneplay-sport-kanaly-a-cena', 'oneplay-programy-a-kanaly', 'oneplay-zdarma-k-o2-internetu', 'oneplay-zkusebni-doba-a-aktivace', 'jak-zrusit-oneplay'] : p.id === 'canalplus' ? ['canal-plus-balicky-a-cena', 'skylink-se-meni-na-canal-plus', 'canal-plus-sport-co-obsahuje', 'skylink-live-tv-co-to-je', 'skylink-satelit-co-potrebujete', 'internetova-televize-vs-satelit-vs-dvb-t2'] : p.id === 'skyshowtime' ? ['skyshowtime-cena-a-obsah', 'skyshowtime-konci-co-delat', 'internetova-televize-zdarma'] : p.id === 'o2' ? ['oneplay-zdarma-k-o2-internetu', 'jak-zmenit-poskytovatele-internetu', 'akcni-cena-internetu', 'jaky-wifi-router-vybrat'] : tvOnly ? ['internetova-televize-zdarma', 'televize-pres-internet-jak-na-to', 'kolik-dat-spotrebuje-streamovani'] : ['jak-zmenit-poskytovatele-internetu', 'akcni-cena-internetu', 'jaky-wifi-router-vybrat']} /></div></section>
 </Base>

@@ -64,10 +64,11 @@ const faq: [string, string][] = [
 const jsonld = [crumbsLd(crumbs), faqLd(faq)];
 const preset = { kod: o.kod, nazev: o.nazev, v: o.v, slug: o.slug, hasPage: true, pop: o.pop, n: cov.n, down: cov.down, p: cov.p.map((x) => [x.id || '', x.name || '', x.n, x.down, x.up] as [string, string, number, number, number]) };
 const where = o.dup ? `${o.v} (okres ${o.okres})` : o.v;
-const title = `Internet ${where}: poskytovatelé a ceny`;
+const long = `Internet ${where}: poskytovatelé a ceny`;
+const title = long.length <= 60 ? long : `Internet ${where}: ceny a sítě`;
 const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.length} sítí, medián naměřené rychlosti ${mbps(cov.down)}${cheapest ? `, tarify od ${kc(cheapest.promo?.price ?? cheapest.price!)}` : ''}. Srovnání bez vyplňování telefonu.`);
 ---
-<Base title={title} description={desc} jsonld={jsonld} noindex={!indexed} brand={title.length <= 45}>
+<Base title={title} description={desc} jsonld={jsonld} noindex={!indexed} brand>
   <PageHead crumbs={crumbs.map((c, i) => (i === crumbs.length - 1 ? { name: o.nazev } : c))} title={`Internet ${where}`}>
     <p class="lead">
       {o.nazev} ({o.kraj}, okres {o.okres}). Za posledních 12 měsíců tu lidé změřili pevné připojení {cov.n.toLocaleString('cs-CZ')}×, měření pochází od {cov.p.length} různých sítí.

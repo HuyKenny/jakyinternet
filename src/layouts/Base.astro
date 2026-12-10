@@ -16,7 +16,7 @@ interface Props {
 const { title, description, noindex = false, jsonld, ogImage = '/og.png', brand = true, ogType = 'website' } = Astro.props;
 const site = 'https://jakyinternet.cz';
 const canonical = new URL(Astro.url.pathname, site).toString();
-const fullTitle = title.includes('Jaký internet') || !brand || title.length > 48 ? title : `${title} | Jaký internet`;
+const fullTitle = title.includes('Jaký internet') || !brand || title.length + 16 > 60 ? title : `${title} | Jaký internet`;
 const ga = import.meta.env.PUBLIC_GA_ID || '';
 const gtm = import.meta.env.PUBLIC_GTM_ID || 'GTM-M8ZS2MKG';
 const path = Astro.url.pathname;
