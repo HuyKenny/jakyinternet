@@ -1,5 +1,5 @@
 ---
-title: "Oneplay zdarma na 7 dní: zkouška, aktivace a co se stane potom"
+title: "Oneplay zdarma na 7 dní: zkouška a aktivace"
 description: "Jak získat Oneplay zdarma na 7 dní: registrace, aktivace na televizi, co se stane po zkušební době a jak se vyhnout placení. Postup krok za krokem, stav 12/2026."
 date: 2026-12-08
 category: tv

@@ -1,5 +1,5 @@
 ---
-title: "Zesilovač Wi-Fi signálu, mesh, nebo access point? Jak dostat Wi-Fi do celého bytu"
+title: "Zesilovač Wi-Fi, mesh, nebo access point? Co zvolit"
 seoTitle: "Zesilovač Wi-Fi signálu, mesh, nebo access point?"
 description: "Kdy pomůže zesilovač (extender, repeater), kdy mesh a kdy access point na kabel. Kam je dát, na co si dát pozor a proč zesilovač často zpomalí internet."
 date: 2026-12-08

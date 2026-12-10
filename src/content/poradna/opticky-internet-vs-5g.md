@@ -1,5 +1,5 @@
 ---
-title: "Optický internet, nebo 5G internet domů? Srovnání bez marketingu"
+title: "Optický, nebo 5G internet domů? Srovnání"
 description: "Kdy vyhraje optika a kdy stačí modem do zásuvky. Rychlost, odezva, stabilita a cena v jedné tabulce."
 date: 2026-12-07
 image: "/img/poradna/opticky-internet-vs-5g.webp"

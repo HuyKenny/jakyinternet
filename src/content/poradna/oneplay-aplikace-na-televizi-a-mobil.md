@@ -1,5 +1,5 @@
 ---
-title: "Oneplay aplikace: na jaké televizi, mobilu a zařízení funguje"
+title: "Oneplay aplikace: na jakých zařízeních funguje"
 description: "Kde Oneplay sledovat: Samsung, LG, Android TV, Google TV, Apple TV, Hisense, mobil a web. Požadavky na systém, počet zařízení najednou a řešení potíží."
 date: 2026-12-08
 category: tv

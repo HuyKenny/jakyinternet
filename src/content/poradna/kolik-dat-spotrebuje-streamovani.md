@@ -1,5 +1,5 @@
 ---
-title: "Kolik dat spotřebuje streamování: Netflix, YouTube a televize"
+title: "Kolik dat spotřebuje streamování: Netflix, YouTube, TV"
 description: "Kolik GB za hodinu spotřebuje Netflix a YouTube v SD, HD a 4K, jakou rychlost internetu potřebujete a jak spotřebu dat snížit. Tabulka a příklady."
 date: 2026-12-08
 category: tv

@@ -1,5 +1,5 @@
 ---
-title: "Oneplay programy a kanály: kolik jich je v jednotlivých balíčcích"
+title: "Oneplay programy a kanály: kolik jich je v balíčcích"
 description: "Kolik kanálů má Oneplay v balíčcích Komfort, Extra Zábava, Extra Sport a Maximum. Které stanice dostanete a v čem se liší od Oneplay Mini zdarma k internetu O2."
 date: 2026-12-08
 category: tv

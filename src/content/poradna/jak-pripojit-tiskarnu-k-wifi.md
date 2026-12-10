@@ -1,5 +1,5 @@
 ---
-title: "Jak připojit tiskárnu k Wi-Fi: návod pro Windows, Mac a mobil"
+title: "Jak připojit tiskárnu k Wi-Fi: Windows, Mac a mobil"
 description: "Jak připojit tiskárnu k Wi-Fi: přes tlačítko WPS, ovládací panel tiskárny nebo aplikaci výrobce. Postup pro Windows, Mac, Android a iPhone a řešení potíží."
 date: 2026-12-08
 category: wifi

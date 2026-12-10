@@ -1,5 +1,5 @@
 ---
-title: "Hotspot z mobilu: jak sdílet internet do notebooku a televize"
+title: "Hotspot z mobilu: sdílení internetu do notebooku a TV"
 description: "Jak zapnout hotspot na Androidu a iPhonu, jak sdílet mobilní internet do notebooku, kolik dat spotřebuje a jak ho zabezpečit. Co dělat, když se nepřipojí."
 date: 2026-12-08
 category: wifi

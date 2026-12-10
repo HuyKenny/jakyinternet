@@ -1,5 +1,5 @@
 ---
-title: "Oneplay, Telly, Lepší.TV, Vodafone TV a T-Mobile TV: srovnání"
+title: "Oneplay, Telly, Lepší.TV, Vodafone a T-Mobile TV"
 description: "Srovnání internetových televizí Oneplay, Telly, Lepší.TV, Vodafone TV+ a T-Mobile MAGENTA TV. Ceny od 149 Kč, rozdíly v kanálech a sportu a komu se co hodí."
 date: 2026-12-08
 category: tv

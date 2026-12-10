@@ -1,5 +1,5 @@
 ---
-title: "Satelit CANAL+ (Skylink): co k satelitní televizi potřebujete"
+title: "Satelit CANAL+ (Skylink): co k příjmu potřebujete"
 description: "Co potřebujete k satelitní televizi CANAL+ (dříve Skylink): parabola, přijímač, karta a instalace. Kdy se satelit vyplatí a jaké má nevýhody oproti internetu."
 date: 2026-12-08
 category: tv

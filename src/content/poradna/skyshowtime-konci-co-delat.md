@@ -1,5 +1,5 @@
 ---
-title: "SkyShowtime končí koncem roku 2027: co to znamená pro předplatitele"
+title: "SkyShowtime končí koncem roku 2027: co dělat"
 description: "SkyShowtime ukončí provoz koncem roku 2027, včetně Česka. Co je potvrzeno, co ne, ceny po zdražení a jak se rozhodnout, jestli ještě předplatné pořizovat."
 date: 2026-12-08
 category: tv

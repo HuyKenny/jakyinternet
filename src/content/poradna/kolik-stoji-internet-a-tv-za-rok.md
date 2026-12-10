@@ -1,5 +1,5 @@
 ---
-title: "Kolik stojí internet a televize za rok: reálný rozpočet domácnosti"
+title: "Kolik stojí internet a televize za rok: rozpočet"
 description: "Internet od 3 588 Kč ročně, televize od 1 788 Kč, streaming 3 108 Kč. Roční rozpočet na připojení a zábavu podle ceníků z prosince 2026 a kde ušetřit."
 date: 2026-12-09
 image: "/img/poradna/kolik-stoji-internet-a-tv-za-rok.webp"
