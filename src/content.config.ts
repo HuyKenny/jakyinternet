@@ -13,6 +13,7 @@ const poradna = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageCredit: z.string().optional(),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }).refine((d) => !d.image || !!d.imageAlt, { message: 'imageAlt is required when image is set' }),
 });
 export const collections = { poradna };

@@ -1,11 +1,22 @@
 ---
-title: "CANAL+ balíčky a ceny: Start, Relax, Cinema, Sport a Total"
-description: "Nové balíčky CANAL+ (dříve Skylink): Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč, Total 699 Kč. Kanály, doplňky a akce do konce roku 2026."
+title: "CANAL+ ceník: balíčky Start, Relax, Cinema, Sport, Total"
+description: "CANAL+ ceník (dříve Skylink): Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč, Total 699 Kč. Kanály, doplňky a akce do konce roku 2026."
 date: 2026-12-08
 category: tv
 image: "/img/poradna/canal-plus-balicky-a-cena.webp"
 imageAlt: "Střechy domů s komíny a satelitními anténami"
 imageCredit: "hans middendorp / Pexels"
+faq:
+  - q: "Kolik stojí CANAL+?"
+    a: "Start 209 Kč (úvodní cena 156 Kč), Relax 349 Kč, Cinema 419 Kč (úvodní 314 Kč), Sport 499 Kč a Total 699 Kč (úvodní 524 Kč). Údaje jsou z tisku z října 2026, ceny a podmínky ověřte u poskytovatele."
+  - q: "Je CANAL+ to samé co Skylink?"
+    a: "CANAL+ je nový název Skylinku. Stávající zákazníci mají dosavadní balíčky a ceny beze změny, přechod je dobrovolný. Viz <a href=\"/poradna/skylink-se-meni-na-canal-plus/\">Skylink se mění na CANAL+</a>."
+  - q: "Kolik stojí doplňky CANAL+?"
+    a: "HBO stojí 149 Kč (kanály HBO a Cinemax a přístup do aplikace HBO Max), HBO Sport 199 Kč a Apple TV 149 Kč."
+  - q: "Funguje CANAL+ přes internet, nebo jen přes satelit?"
+    a: "Podle poskytovatele jdou balíčky využít přes satelit i přes internet. Co potřebujete k jednomu a druhému, popisuje <a href=\"/poradna/skylink-satelit-co-potrebujete/\">satelit CANAL+</a>."
+  - q: "Je u CANAL+ závazek?"
+    a: "Délku závazku jsme v tisku u nových balíčků nenašli. Před objednávkou si přečtěte podmínky na webu poskytovatele."
 ---
 
 CANAL+ (dříve Skylink) nabízí od října 2026 pět balíčků: **Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč a Total 699 Kč měsíčně**. U vybraných balíčků platí úvodní sleva 25 % na prvních šest měsíců do konce roku 2026. Ceny pocházejí z tisku, ne z oficiálního ceníku, který se nám nepodařilo načíst.

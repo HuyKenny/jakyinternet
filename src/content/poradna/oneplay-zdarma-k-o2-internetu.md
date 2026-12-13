@@ -1,11 +1,22 @@
 ---
-title: "Oneplay zdarma k internetu O2: co je Mini a kdy koupit víc"
-description: "Oneplay Mini je k internetu O2 zdarma: 53 kanálů a 5 titulů videotéky měsíčně. Jak se aktivuje, čím se liší od Komfortu a kdy koupit vyšší balíček."
+title: "Oneplay Mini: co je v ceně zdarma k internetu O2"
+description: "Oneplay Mini je zdarma k internetu O2: 53 kanálů a 5 titulů videotéky měsíčně. Jak se aktivuje, čím se liší od Komfortu a kdy koupit vyšší balíček."
 date: 2026-12-08
 category: tv
 image: "/img/poradna/oneplay-zdarma-k-o2-internetu.webp"
 imageAlt: "Miska popcornu a dálkové ovladače na šedé pohovce"
 imageCredit: "Srattha Nualsate / Pexels"
+faq:
+  - q: "Co je Oneplay Mini?"
+    a: "Bonus k internetu O2 bez příplatku: 53 televizních programů, 5 titulů z videotéky měsíčně a 1 zařízení najednou. Na zákazníka je jen jedno Mini, bez ohledu na počet přípojek."
+  - q: "Jak se Oneplay Mini aktivuje?"
+    a: "Automaticky s novým internetem O2, pokud nemáte placený plán Oneplay. Přihlašujete se údaji z Moje O2."
+  - q: "Čím se Mini liší od Komfortu?"
+    a: "Komfort stojí 199 Kč měsíčně a má 68–72 kanálů, více než 2 000 filmů a pořadů ve videotéce, originály Oneplay a pořady dříve než v televizi a bez reklam. Mini má 53 kanálů a 5 titulů videotéky měsíčně."
+  - q: "Zanikne Mini, když ho nepoužívám?"
+    a: "Podle smluvních podmínek se služba deaktivuje, pokud ji delší dobu nepoužíváte (po 30 po sobě jdoucích dnech). Nárok na znovuaktivaci zůstává."
+  - q: "Dostanu Oneplay Mini i bez O2?"
+    a: "Ne, Mini je bonus k internetu O2. Bez něj si Oneplay předplatíte samostatně, začít můžete zkouškou na 7 dní."
 ---
 
 Kdo má **internet O2, dostává Oneplay Mini zdarma**. Je to základní nabídka s 53 televizními programy a pěti tituly z videotéky měsíčně. Na běžné sledování českých stanic může stačit, ale pokud chcete víc filmů, více zařízení nebo sport, koupíte vyšší balíček. Údaje jsou z o2.cz a oneplay.cz ze **8. 12. 2026**.

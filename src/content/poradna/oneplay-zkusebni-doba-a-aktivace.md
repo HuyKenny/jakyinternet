@@ -1,11 +1,20 @@
 ---
-title: "Oneplay zdarma na 7 dní: zkouška a aktivace"
-description: "Jak získat Oneplay zdarma na 7 dní: registrace, aktivace na televizi, co se stane po zkušební době a jak se vyhnout placení. Postup krok za krokem, stav 12/2026."
+title: "Oneplay aktivace: zkouška 7 dní zdarma a co po ní"
+description: "Oneplay.cz/aktivace: jak aktivovat zkoušku na 7 dní zdarma na televizi, mobilu i webu, co se stane po 7 dnech (Komfort 199 Kč) a jak ji zrušit."
 date: 2026-12-08
 category: tv
 image: "/img/poradna/oneplay-zkusebni-doba-a-aktivace.webp"
 imageAlt: "Muž sedí na pohovce a sleduje televizi"
 imageCredit: "Andrea Piacquadio / Pexels"
+faq:
+  - q: "Jak aktivovat Oneplay zkoušku na 7 dní?"
+    a: "Zvolte Vyzkoušet na 7 dní, zadejte e-mail a telefon a služba se aktivuje hned po objednávce. Pak se přihlaste v aplikaci nebo na webu. Televizi přidáte ve správě zařízení, postup s kódem na obrazovce se u značek liší, řiďte se pokyny v aplikaci."
+  - q: "Je Oneplay na 7 dní opravdu zdarma?"
+    a: "Ano, při zrušení v průběhu 7 dnů se platí 0 Kč. Zda zkouška vyžaduje platební kartu, jsme na stránkách neověřili, podmínky si před objednáním přečtěte."
+  - q: "Co se stane po 7 dnech zkoušky?"
+    a: "Když nic neuděláte, služba přejde na Komfort za 199 Kč. Když zrušíte před koncem, neplatíte nic. Když zvolíte vyšší balíček, platíte jeho cenu. Dejte si připomínku na 6. den."
+  - q: "Jak zrušit zkoušku Oneplay?"
+    a: "Přímé předplatné se ruší na webu oneplay.cz (ne v aplikaci): profil, Správa služeb a platby, Zrušit Plán, nejméně 1 hodinu před koncem období. Zkoušku z O2 zrušíte v Moje O2. Podrobně: <a href=\"/poradna/jak-zrusit-oneplay/\">jak zrušit Oneplay</a>."
 ---
 
 Oneplay nabízí **7 dní zdarma bez závazku**. Zkouška se po týdnu automaticky změní na **Komfort za 199 Kč měsíčně, pokud ji nezrušíte**. Zrušit lze kdykoli, při zrušení v průběhu 7 dnů se nic neplatí. Údaje jsou z oneplay.cz a o2.cz ze **8. 12. 2026**.

@@ -1,11 +1,22 @@
 ---
-title: "SkyShowtime: cena, plány a co se v Česku dá sledovat"
+title: "SkyShowtime cena: plány od 199 Kč a co se dá sledovat"
 description: "SkyShowtime v Česku: Standard od 199 Kč a Prémiový od 239 Kč při závazku, bez závazku 259 a 319 Kč. Zkouška zdarma není. Obsah, zařízení a kdy se vyplatí."
 date: 2026-12-08
 category: tv
 image: "/img/poradna/skyshowtime-cena-a-obsah.webp"
 imageAlt: "Pár večer v posteli sleduje televizi a jí pizzu"
 imageCredit: "SHVETS production / Pexels"
+faq:
+  - q: "Kolik stojí SkyShowtime?"
+    a: "Standard stojí 259 Kč měsíčně bez závazku, 209 Kč se závazkem na 6 měsíců a 199 Kč na 12 měsíců. Prémiový 319 Kč bez závazku, 249 Kč na 6 měsíců a 239 Kč na 12 měsíců. Po skončení slevového závazku se služba obnovuje za měsíční cenu bez závazku."
+  - q: "Má SkyShowtime zkoušku zdarma?"
+    a: "Oficiální FAQ uvádí, že bezplatné zkušební období není. Ušetřit jde závazkem na 6 nebo 12 měsíců. Chcete-li se rozhodnout bez rizika, vezměte plán bez závazku a po sledování ho zrušte."
+  - q: "Čím se liší Standard a Prémiový plán?"
+    a: "Standard má Full HD a 2 streamy najednou, Prémiový 4K s Dolby Atmos a 5 streamů. Standard umožňuje 30 stažení měsíčně."
+  - q: "Na jakých zařízeních SkyShowtime funguje?"
+    a: "Na televizích Samsung (2017 a novější), LG s webOS 3.5+, Android TV 6.0+, Hisense, Apple TV HD a novější, Chromecastu a Google TV, mobilech s Androidem 7.0+ a iOS 15+ a v prohlížeči Chrome. Nepodporuje PlayStation, Xbox a Amazon Fire Stick."
+  - q: "Skončí SkyShowtime v Česku?"
+    a: "Podle oznámení vlastníků služba skončí koncem roku 2027, včetně Česka. Do té doby by měla fungovat normálně. Viz <a href=\"/poradna/skyshowtime-konci-co-delat/\">SkyShowtime končí</a>."
 ---
 
 SkyShowtime je streamovací videotéka se seriály a filmy značek Paramount+, Peacock, SHOWTIME a Universal. V Česku má dva plány: **Standard** (Full HD, 2 streamy) a **Prémiový** (4K, 5 streamů). Bez závazku stojí **259 Kč a 319 Kč měsíčně**, při závazku na 12 měsíců **199 Kč a 239 Kč**. Zkušební období zdarma služba nemá. Údaje jsou z oficiálních stránek ze **8. 12. 2026**.

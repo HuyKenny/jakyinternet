@@ -28,14 +28,14 @@ const COPY: Record<string, { title: string; h1: string; intro: string; pros: str
     who: 'Tam, kde není optika ani kabel a chcete pevné připojení bez antény.',
   },
   '5g': {
-    title: '5G internet domů: srovnání tarifů', h1: '5G internet domů',
-    intro: 'Modem se SIM kartou zapojíte do zásuvky a internet jede přes mobilní síť. Bez technika, bez vrtání, s neomezenými daty. Rychlost záleží na signálu v místě a na vytížení vysílače.',
+    title: '5G internet domů: ceny a tarify 2026', h1: '5G internet domů',
+    intro: '5G internet domů je modem se SIM kartou: zapojíte ho do zásuvky a internet jede přes mobilní síť. Bez technika, bez vrtání, s neomezenými daty. Rychlost záleží na signálu v místě a na vytížení vysílače.',
     pros: ['zapojíte sami za pár minut', 'můžete ho vzít s sebou na chatu', 'dostupné i tam, kam nevede kabel'], cons: ['rychlost kolísá podle signálu a večerního vytížení', 'vyšší odezva než u optiky'],
     who: 'Pro podnájmy, chaty a místa, kam se nevyplatí natahovat kabel.',
   },
   bezdrat: {
-    title: 'Bezdrátový internet (anténa): tarify a poskytovatelé', h1: 'Bezdrátový internet',
-    intro: 'Na střeše nebo fasádě je malá anténa, která míří na vysílač poskytovatele. V Česku tak funguje stovky místních firem a pro vesnice je to často nejrychlejší dostupná volba.',
+    title: 'Bezdrátový internet na doma: tarify a poskytovatelé', h1: 'Bezdrátový internet na doma',
+    intro: 'Bezdrátový internet na doma funguje přes malou anténu na střeše nebo fasádě, která míří na vysílač poskytovatele. V Česku takto připojuje stovky místních firem a pro vesnice je to často nejrychlejší dostupná volba.',
     pros: ['dostupné i na vesnicích a samotách', 'místní poskytovatel bývá levnější a ochotný'], cons: ['potřebuje přímou viditelnost na vysílač', 'instalace antény technikem'],
     who: 'Pro rodinné domy mimo dosah optiky. Na stránce vaší obce uvidíte i místní bezdrátové poskytovatele.',
   },
@@ -50,6 +50,12 @@ const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number 
 const speeds = ts.map((t) => t.down).filter((v): v is number => v != null);
 const provs = [...new Set(ts.map((t) => t.provider))];
 const nat = nationalStats();
+const sorted = [...prices].sort((a, b) => a - b);
+const medianPrice = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
+const cheapest = ts.filter((t) => (t.promo?.price ?? t.price) != null).sort((a, b) => (a.promo?.price ?? a.price)! - (b.promo?.price ?? b.price)!)[0];
+const priceLead = prices.length && cheapest && medianPrice != null
+  ? `${c.h1} stojí ve srovnání od ${kc(Math.min(...prices))} do ${kc(Math.max(...prices))} měsíčně, typická cena (medián) je ${kc(medianPrice)}. Nejlevnější je ${cheapest.name} od ${providerById[cheapest.provider].name}${cheapest.promo ? (cheapest.price != null ? ` (cena je akční, po skončení akce ${kc(cheapest.price)})` : ' (cena je akční)') : ''}. Porovnávejte součet za 2 roky, ne jen první cenu.`
+  : null;
 const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Srovnání', url: '/srovnani/' }, { name: c.h1 }];
 const faq: [string, string][] = [
   [`Kolik stojí ${c.h1.toLowerCase()}?`, prices.length ? `Ze srovnávaných tarifů začíná nejnižší měsíční cena na ${kc(Math.min(...prices))} a nejdražší je ${kc(Math.max(...prices))}. Pozor na akční ceny: u každého tarifu ukazujeme i cenu po skončení akce a součet za 2 roky.` : 'Poskytovatelé tohoto typu připojení ukazují cenu až po zadání adresy. Bývá podobná jako u ostatních pevných připojení, 300–600 Kč měsíčně.'],
@@ -80,6 +86,14 @@ const faq: [string, string][] = [
       <Compare client:visible tariffs={ts} providers={clientProviders()} from={`tech-${k}`} filters={ts.length > 6} syncUrl={false} />
     </div>
   </section>
+  {priceLead && (
+    <section class="section-tight">
+      <div class="wrap narrow">
+        <h2>Kolik stojí {c.h1.toLowerCase()}</h2>
+        <p class="lead">{priceLead}</p>
+      </div>
+    </section>
+  )}
   <section class="section">
     <div class="wrap narrow">
       <h2>Časté otázky</h2>

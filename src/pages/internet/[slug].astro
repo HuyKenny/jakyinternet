@@ -35,6 +35,7 @@ const indexed = isIndexed(o);
 // data-driven comparison text, different for every town
 const okresM = groupMedian(allObce.filter((x) => x.okres === o.okres));
 const krajM = groupMedian(allObce.filter((x) => x.kraj === o.kraj));
+const nationalMedian = groupMedian(allObce).down;
 const krajTowns = all.filter((x) => x.kraj === o.kraj).sort((a, b) => coverage.obce[b.kod].down - coverage.obce[a.kod].down);
 const rank = krajTowns.findIndex((x) => x.kod === o.kod) + 1;
 const diff = (a: number, b: number) => (b ? Math.round(((a - b) / b) * 100) : 0);
@@ -73,6 +74,7 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
     <p class="lead">
       {o.nazev} ({o.kraj}, okres {o.okres}). Za posledních 12 měsíců tu lidé změřili pevné připojení {cov.n.toLocaleString('cs-CZ')}×, měření pochází od {cov.p.length} různých sítí.
       Nejčastěji u {mostName}{fastest && fastestName !== mostName ? <>, nejvyšší medián měli zákazníci sítě {fastestName} ({mbps(fastest.down)}, {fastest.n.toLocaleString('cs-CZ')} měření)</> : null}.
+      Medián stahování {o.v} ({mbps(cov.down)}) je {vs(diff(cov.down, krajM.down))} kraj {o.kraj} ({mbps(krajM.down)}), v celé republice je to {mbps(nationalMedian)}; <a href="/nejrychlejsi-internet-v-obcich/">žebříček obcí a krajů</a>.
     </p>
     <div class="stats" style="margin-top:24px">
       <div class="stat"><b>{mbps(cov.down)}</b><span>medián stahování v obci</span></div>

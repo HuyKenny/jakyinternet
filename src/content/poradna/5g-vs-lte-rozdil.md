@@ -6,6 +6,17 @@ category: 5g
 image: "/img/poradna/5g-vs-lte-rozdil.webp"
 imageAlt: "Vysoký komunikační stožár na pozadí jasné oblohy"
 imageCredit: "Qeis Ismail / Pexels"
+faq:
+  - q: "Jaký je rozdíl mezi 5G a LTE?"
+    a: "5G má vyšší rychlost, nižší odezvu a větší kapacitu sítě. Potřebujete 5G telefon nebo modem. LTE (4G) je dostupné téměř všude, ale pomalejší a s vyšší odezvou."
+  - q: "Co je LTE internet doma?"
+    a: "Modem se SIM kartou, který používá mobilní síť místo kabelu. Funguje téměř všude, ale má nižší rychlost a vyšší odezvu než 5G. Srovnání tarifů najdete na stránce <a href=\"/5g-internet-domu/\">5G internet domů</a>."
+  - q: "Je 5G internet doma rychlejší než LTE?"
+    a: "Když máte dobrý signál, ano. Záleží ale na pásmu vysílače: pásmo 700 MHz má velký dosah a dobrý prostup do budov, 3,5 GHz je rychlejší, ale s kratším dosahem. Proto může být 5G u vás rychlé, nebo jen o málo lepší než LTE."
+  - q: "Kdy se 5G internet doma vyplatí?"
+    a: "Když nemáte optiku ani kabel, máte v místě modemu dobrý 5G signál a nepotřebujete nejnižší odezvu pro hry. Nevyplatí se při dostupné optice za podobnou cenu, slabém signálu nebo nízkém limitu dat."
+  - q: "Jak je 5G pokryté v Česku?"
+    a: "Podle údajů z roku 2024 pokrývala 5G kolem 93 až 96 % populace u všech tří operátorů. Pokrytí populace ale není pokrytí uvnitř bytu, zeď a patro signál zhorší. Signál si ověřte na vlastní adrese."
 ---
 
 **5G je novější generace mobilní sítě, která je při dobrém signálu rychlejší a má nižší odezvu než LTE (4G).** Pro domácí internet to znamená, že 5G modem může stačit tam, kde není optika. Rozdíl ale nejvíc závisí na tom, jak dobrý signál máte a kolik lidí se na stejné buňce připojuje.

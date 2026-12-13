@@ -6,6 +6,17 @@ category: internet
 image: "/img/poradna/jak-funguje-opticky-internet.webp"
 imageAlt: "Optické kabely zapojené do síťového přepínače"
 imageCredit: "Brett Sayles / Pexels"
+faq:
+  - q: "Co je FTTH, FTTB a FTTC?"
+    a: "FTTH vede optiku až do bytu nebo domu, FTTB do budovy (poslední úsek po domě bývá metalický kabel) a FTTC ke skříni u ulice, odtud dál měděný kabel (DSL/VDSL)."
+  - q: "Co potřebuji doma k optickému internetu?"
+    a: "Optickou zásuvku nebo přípojku (dodá ji poskytovatel), zařízení ONT a router, který rozdá Wi-Fi. Viz <a href=\"/poradna/co-je-router-a-modem/\">rozdíl routeru a modemu</a>."
+  - q: "Jaké rychlosti nabízí optika?"
+    a: "Sítě v ČR používají technologie GPON a novější XGS-PON se symetrickými rychlostmi až 10 Gb/s. Běžný zákazník dnes vybírá z rychlostí od stovek Mb/s po 1 Gb/s, nabízené rychlosti určuje poskytovatel a tarif."
+  - q: "Proč mám pomalejší internet, než platím?"
+    a: "Rychlost v bytě často omezuje Wi-Fi, ne optika. Změřte ji kabelem u počítače. Pokud kabelem nedostáváte aspoň většinu rychlosti tarifu, kontaktujte poskytovatele. <a href=\"/mereni-rychlosti-internetu/\">Změřit rychlost</a>."
+  - q: "Jak zjistím, jestli mám optiku na adrese?"
+    a: "Zadejte adresu v <a href=\"/dostupnost-internetu/\">kontrole dostupnosti internetu</a>. Přesnou dostupnost potvrdí poskytovatel."
 ---
 
 Optický internet přenáší data jako **světelné impulzy ve skleněném vlákně**. Je rychlý, stabilní, odolný vůči rušení a patří mezi nejspolehlivější způsoby připojení. K domu se vláknem dostane signál a v bytě ho převede **optická koncová jednotka (ONT)** na ethernet, na který navážete router.

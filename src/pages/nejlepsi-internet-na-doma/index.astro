@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Faq from '../../components/Faq.astro';
 import TariffCard from '../../islands/TariffCard';
-import { internetTariffs, clientProviders, providerById, nationalStats, kc, mbps, cost24, VERIFIED, czDate, faqLd, crumbsLd, type Tariff } from '../../lib/data';
+import { internetTariffs, clientProviders, providerById, nationalStats, kc, mbps, cost24, TECH, VERIFIED, czDate, faqLd, crumbsLd, type Tariff, type Tech } from '../../lib/data';
 const cp = clientProviders();
 const nat = nationalStats();
 const priced = internetTariffs.filter((t) => cost24(t) != null && t.down);
@@ -17,16 +17,21 @@ const picks = [
   { h: 'Rodinný dům a vesnice', why: 'Kam nevede optika, funguje 5G modem nebo bezdrát. Vybrali jsme nejlevnější rozumně rychlou variantu.', t: best((t) => (t.tech === '5g' || t.tech === 'bezdrat') && t.down! >= 100) ?? best((t) => t.tech === 'dsl') },
   { h: 'Nenáročné použití', why: 'E-maily, zprávy, filmy pro 1–2 lidi. Nejlevnější tarif bez závazku.', t: best((t) => t.commitment === 0) },
 ].filter((x) => x.t);
+const byTech = (['optika', 'kabel', 'dsl', '5g', 'bezdrat'] as Tech[])
+  .map((k) => ({ k, t: priced.filter((t) => t.tech === k).sort((a, b) => cost24(a)! - cost24(b)!)[0] }))
+  .filter((x) => x.t);
+const cheapestAll = priced.slice().sort((a, b) => cost24(a)! - cost24(b)!)[0];
 const top = Object.entries(nat).filter(([, s]) => s.n > 1000).sort((a, b) => b[1].down - a[1].down);
 const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Nejlepší internet na doma' }];
 const faq: [string, string][] = [
+  ['Jaký je nejlevnější internet na doma?', cheapestAll ? `Ze ${internetTariffs.length} tarifů ve srovnání má nejnižší cenu za 2 roky ${cheapestAll.name} od ${providerById[cheapestAll.provider].name} (${kc(cost24(cheapestAll)!)} za 24 měsíců, ${mbps(cheapestAll.down!)}). Nejlevnější se liší podle technologie, přehled je v tabulce výše. Levný tarif ale nemusí být na vaší adrese dostupný, ověřte to <a href="/dostupnost-internetu/">podle adresy</a>.` : 'Nejlevnější tarif se liší podle technologie a adresy, ověřte dostupnost podle adresy.'],
   ['Jaký je nejlepší internet na doma?', `Nejlepší je optika až do bytu: nejvyšší rychlost, nízká odezva a stejně rychlé odesílání. Kde není, vyhraje kabel, pak bezdrát nebo 5G. Z velkých sítí naměřili zákazníci nejvyšší medián stahování u ${top[0] ? `${providerById[top[0][0]].name} (${mbps(top[0][1].down)})` : '—'}.`],
   ['Jakou rychlost internetu potřebuji?', 'Pro 1–2 lidi stačí 100 Mb/s, rodina s home office ocení 250–500 Mb/s a gigabit má smysl pro hráče a velké zálohy. Víc v článku <a href="/poradna/jakou-rychlost-internetu-potrebuji/">Jakou rychlost potřebuji</a>.'],
   ['Jak vybíráte doporučené tarify?', `Ze všech ${internetTariffs.length} tarifů ve srovnání vybíráme podle pravidel uvedených u každé situace (technologie, minimální rychlost, upload) ten s nejnižší cenou za 24 měsíců. Provize na výběr nemá vliv. <a href="/jak-srovnavame/">Metodika</a>`],
   ['Je lepší optika, nebo 5G?', 'Optika je stabilnější a rychlejší, 5G se hodí tam, kam kabel nevede, nebo když se často stěhujete. <a href="/opticky-internet-nebo-5g/">Srovnání optiky a 5G</a>'],
 ];
 ---
-<Base title="Nejlepší internet na doma: doporučení podle situace" description="Jaký internet na doma je nejlepší? Doporučení pro byt, rodinu s home office, hraní, vesnici i nenáročné použití. Vybráno podle ceny za 2 roky a naměřených rychlostí ČTÚ." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+<Base title="Nejlepší internet na doma 2026: levný, rychlý, podle situace" description="Jaký internet na doma je nejlepší a nejlevnější? Výběr pro byt, rodinu, hraní i vesnici podle ceny za 2 roky a naměřených rychlostí ČTÚ, s tabulkou nejlevnějších tarifů." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
   <PageHead crumbs={crumbs} title="Nejlepší internet na doma" lead={`Nejlepší internet je ten, který u vás funguje a sedí na vaši domácnost. Níže je doporučení pro šest typických situací, vybrané podle pravidel, ne podle provize. Ceny ověřeny ${czDate(VERIFIED)}.`} />
   <section class="section-tight">
     <div class="wrap">
@@ -39,6 +44,24 @@ const faq: [string, string][] = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Nejlevnější internet na doma podle technologie</h2><p>Tarif s nejnižší cenou za prvních 24 měsíců v každé technologii. Ceny ověřeny {czDate(VERIFIED)}.</p></div></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Technologie</th><th>Nejlevnější tarif</th><th class="num">Rychlost</th><th class="num">Za 2 roky</th></tr></thead>
+        <tbody>
+          {byTech.map(({ k, t }) => (
+            <tr>
+              <th><a href={`/${TECH[k].slug}/`}>{TECH[k].label}</a></th>
+              <td>{t.name} ({providerById[t.provider].name})</td>
+              <td class="num">{mbps(t.down!)}</td>
+              <td class="num">{kc(cost24(t)!)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
     </div>
   </section>
   <section class="section alt">
