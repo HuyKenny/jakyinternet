@@ -15,7 +15,8 @@ const { Content } = await render(r);
 const ts = tariffs.filter((t) => t.provider === p.id);
 const nat = nationalStats()[p.id];
 const obceCount = Object.values(coverage.obce).filter((c) => c.p.some((x) => x.id === p.id)).length;
-const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+const prices = ts.map((t) => t.price).filter((v): v is number => v != null);
+const promoMin = ts.map((t) => t.promo?.price).filter((v): v is number => v != null).sort((a, b) => a - b)[0];
 const tvOnly = p.techs.every((t) => t === 'iptv');
 const verified = ts.reduce((m, t) => (t.verified > m ? t.verified : m), '');
 const faq: [string, string][] = d.faq.map((x) => [x.q, x.a]);
@@ -43,7 +44,8 @@ const priceOf = (t: (typeof ts)[number]) => t.promo ? `${kc(t.promo.price)} (${t
       <div class="note"><p style="margin:0"><b>Poctivě o recenzi:</b> službu jsme nezkoušeli na vlastní přípojce. Recenze vychází z oficiálních webů a ceníků poskytovatele, z našich dat o cenách a z naměřených rychlostí ČTÚ NetTest. Odkazy na {p.name} jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění a obsah recenze to neovlivňuje.</p></div>
 
       <div class="stats" style="margin:24px 0">
-        <div class="stat"><b>{prices.length ? kc(Math.min(...prices)) : 'dle webu'}</b><span>cena od (měsíčně)</span></div>
+        <div class="stat"><b>{prices.length ? kc(Math.min(...prices)) : 'dle webu'}</b><span>běžná cena od (měsíčně)</span></div>
+        {promoMin != null && (!prices.length || promoMin < Math.min(...prices)) && <div class="stat"><b>{kc(promoMin)}</b><span>akční cena od</span></div>}
         <div class="stat"><b>{ts.length}</b><span>{tvOnly ? 'balíčků' : 'tarifů'} v našem srovnání</span></div>
         {!tvOnly && nat && <div class="stat"><b>{mbps(nat.down)}</b><span>medián naměřeného stahování</span></div>}
         {!tvOnly && nat && <div class="stat"><b>{obceCount.toLocaleString('cs-CZ')}</b><span>obcí s měřením za rok</span></div>}

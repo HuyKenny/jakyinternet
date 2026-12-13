@@ -1,11 +1,20 @@
 ---
-title: "Skylink se mění na CANAL+: co to znamená pro zákazníky"
+title: "Skylink je CANAL+: co se mění a co zůstává"
 description: "Skylink se od 22. 10. 2026 přejmenoval na CANAL+. Co se mění, co zůstává, jestli musíte přejít na nové balíčky a co s kanály, přijímačem a aplikací."
 date: 2026-12-08
 category: tv
 image: "/img/poradna/skylink-se-meni-na-canal-plus.webp"
 imageAlt: "Satelitní antény na oranžových střechách pod jasnou oblohou"
 imageCredit: "Mike van Schoonderwalt / Pexels"
+faq:
+  - q: "Kdy se Skylink přejmenoval na CANAL+?"
+    a: "Podle tisku se Skylink od 22. 10. 2026 přejmenoval na CANAL+. Přejmenování oznámil provozovatel 12. 10. 2026 a nové balíčky a aplikaci představil 19. 10."
+  - q: "Musím přejít na nové balíčky CANAL+?"
+    a: "Ne. Dokud si nevyberete sami, platí váš dosavadní balíček za dosavadní cenu. Podle MediaGuru není povinná migrace zákazníků zatím v plánu."
+  - q: "Musím měnit přijímač nebo parabolu?"
+    a: "Ne. Satelitní příjem a Live TV pokračují pod novou značkou. Přihlašování po přejmenování ověřte u poskytovatele."
+  - q: "Jaké jsou nové balíčky CANAL+?"
+    a: "Start, Relax, Cinema, Sport a Total. Ceny a obsah (údaje z tisku) jsou v článku <a href=\"/poradna/canal-plus-balicky-a-cena/\">CANAL+ balíčky a ceny</a> a v <a href=\"/recenze/canalplus/\">recenzi CANAL+</a>."
 ---
 
 Značka **Skylink se od čtvrtka 22. 10. 2026 jmenuje CANAL+** (v Česku i na Slovensku). Pod jednou značkou je satelitní televize, internetová televize, živé vysílání a streaming. Pro stávající zákazníky se **balíčky, ceny ani podmínky nemění** a přechod na nové balíčky je dobrovolný.

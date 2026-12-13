@@ -37,6 +37,8 @@ SkyShowtime je streamovací videotéka se seriály a filmy značek Paramount+, P
 | Stahování | 30 měsíčně | podle nabídky až 100 měsíčně |
 | Reklamy | ne (mohou se objevit upoutávky na tituly) | ne (totéž) |
 
+*Kontrola 13. 12. 2026: na oficiální stránce plánů jsme viděli jen měsíční plán a závazek na 6 měsíců. Řádek s 12měsíčním závazkem je z naší kontroly z 8. 12., před objednávkou ho ověřte.*
+
 Na stránce Plány je uveden také **Standard s reklamami** s jedním streamem a bez stahování. Jeho cenu jsme na oficiálním webu neověřili. Po skončení slevového závazku se služba **obnovuje za měsíční cenu** bez závazku (259, resp. 319 Kč), pokud ji nezrušíte.
 
 ## Zkouška zdarma

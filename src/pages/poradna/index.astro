@@ -2,7 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { faqLd, crumbsLd } from '../../lib/data';
 const posts = (await getCollection('poradna')).filter((p) => p.id !== 'opticky-internet-vs-5g').sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const faq: [string, string][] = [
+  ['O čem je poradna?', `Poradna má ${posts.length} návodů a srovnání: jak vybrat a změnit internet, jaká rychlost stačí, optika proti 5G, Wi-Fi a router a internetová televize. Texty vycházejí z ověřených ceníků a z naměřených dat ČTÚ.`],
+  ['Kde najdu hodnocení konkrétních poskytovatelů?', 'V sekci <a href="/recenze/">recenze partnerů</a>: Vodafone, PODA, ÚVTnet, NejPřipojení, Oneplay, Telly, Lepší.TV, CANAL+ a SkyShowtime, každá s cenami, podmínkami, výhodami a nevýhodami.'],
+  ['Jak se tvoří články v poradně?', 'Ceny a podmínky čteme z oficiálních webů poskytovatelů, u každého článku uvádíme datum ověření a výslovně píšeme, co se nám ověřit nepodařilo. Jak web vydělává a srovnává, vysvětluje stránka <a href="/jak-srovnavame/">Jak srovnáváme</a>.'],
+];
 const defs = [
   ['vyber', 'Jak vybrat a změnit internet'],
   ['tv', 'Internetová televize'],
@@ -13,8 +20,8 @@ const defs = [
 ] as const;
 const groups = defs.map(([key, title]) => ({ key, title, items: posts.filter((p) => p.data.category === key) }));
 ---
-<Base title="Poradna: jak vybrat internet na doma" description="Návody a srovnání: optika vs. 5G, jak přejít k jinému poskytovateli, jakou rychlost potřebujete a na co si dát pozor ve smlouvě.">
-  <PageHead crumbs={[{ name: 'Úvod', url: '/' }, { name: 'Poradna' }]} title="Poradna" lead="Krátké a praktické návody bez technického žargonu." />
+<Base title="Poradna: jak vybrat internet na doma" description="Návody a srovnání: optika vs. 5G, jak přejít k jinému poskytovateli, jakou rychlost potřebujete a na co si dát pozor ve smlouvě." jsonld={[crumbsLd([{ name: 'Úvod', url: '/' }, { name: 'Poradna' }]), faqLd(faq)]}>
+  <PageHead crumbs={[{ name: 'Úvod', url: '/' }, { name: 'Poradna' }]} title="Poradna" lead={`Krátké a praktické návody bez technického žargonu. Hledáte hodnocení konkrétní služby? Podívejte se na <a href="/recenze/">recenze poskytovatelů</a>.`} />
   {groups.map((g) => g.items.length > 0 && (
     <section class="section-tight" id={g.key}>
       <div class="wrap">
@@ -36,4 +43,10 @@ const groups = defs.map(([key, title]) => ({ key, title, items: posts.filter((p)
       </div>
     </section>
   ))}
+  <section class="section alt">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
 </Base>

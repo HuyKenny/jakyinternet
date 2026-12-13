@@ -11,8 +11,8 @@ rv.sort((a, b) => ORDER.indexOf(a.data.provider) - ORDER.indexOf(b.data.provider
 const rows = rv.map((r) => {
   const p = providerById[r.data.provider];
   const ts = tariffs.filter((t) => t.provider === p.id);
-  const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
-  return { r, p, from: prices.length ? kc(Math.min(...prices)) : 'dle webu', tv: p.techs.every((t) => t === 'iptv'), techs: p.techs.map((t) => TECH[t].short).join(', '), commit: ts.length && ts.every((t) => t.commitment === 0) ? 'bez závazku' : 'dle tarifu' };
+  const prices = ts.map((t) => t.price).filter((v): v is number => v != null);
+  return { r, p, from: p.id === 'canalplus' ? '209 Kč (z tisku)' : prices.length ? kc(Math.min(...prices)) : 'dle webu', tv: p.techs.every((t) => t === 'iptv'), techs: p.techs.map((t) => TECH[t].short).join(', '), commit: ts.length && ts.every((t) => t.commitment === 0) ? 'bez závazku' : 'dle tarifu' };
 });
 const internet = rows.filter((x) => !x.tv);
 const tv = rows.filter((x) => x.tv);
@@ -29,7 +29,7 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Recenze partnerů' }];
     <div class="wrap">
       <h2>Internet</h2>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>Poskytovatel</th><th>Technologie</th><th class="num">Cena od</th><th>Závazek</th><th>Verdikt</th></tr></thead>
+        <thead><tr><th>Poskytovatel</th><th>Technologie</th><th class="num">Běžná cena od</th><th>Závazek</th><th>Verdikt</th></tr></thead>
         <tbody>
           {internet.map(({ r, p, from, techs, commit }) => (
             <tr><th><a href={`/recenze/${p.id}/`}>{p.name}</a></th><td>{techs}</td><td class="num">{from}</td><td>{commit}</td><td>{r.data.verdict}</td></tr>
@@ -38,14 +38,14 @@ const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Recenze partnerů' }];
       </table></div>
       <h2 style="margin-top:36px">Televize a streaming</h2>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>Služba</th><th class="num">Cena od</th><th>Závazek</th><th>Verdikt</th></tr></thead>
+        <thead><tr><th>Služba</th><th class="num">Běžná cena od</th><th>Závazek</th><th>Verdikt</th></tr></thead>
         <tbody>
           {tv.map(({ r, p, from, commit }) => (
             <tr><th><a href={`/recenze/${p.id}/`}>{p.name}</a></th><td class="num">{from}</td><td>{commit}</td><td>{r.data.verdict}</td></tr>
           ))}
         </tbody>
       </table></div>
-      <p class="small muted" style="margin-top:10px">Ceny z našeho ceníku, u CANAL+ z tisku (oficiální web se nám nepodařilo načíst). Přehled všech poskytovatelů včetně těch, se kterými nespolupracujeme, je ve <a href="/srovnani-poskytovatelu/">srovnání poskytovatelů</a>.</p>
+      <p class="small muted" style="margin-top:10px">Běžná cena je cena bez akce, ze našeho ceníku, u CANAL+ z tisku (oficiální web se nám nepodařilo načíst). Přehled všech poskytovatelů včetně těch, se kterými nespolupracujeme, je ve <a href="/srovnani-poskytovatelu/">srovnání poskytovatelů</a>.</p>
     </div>
   </section>
   <section class="section alt">

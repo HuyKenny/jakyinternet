@@ -6,6 +6,13 @@ category: tv
 image: "/img/poradna/oneplay-programy-a-kanaly.webp"
 imageAlt: "Osoba drží dálkový ovladač v obývacím pokoji"
 imageCredit: "kaboompics / Pexels"
+faq:
+  - q: "Kolik kanálů má Oneplay?"
+    a: "Podle oficiálního webu má Komfort 68 kanálů, Extra Zábava 109, Extra Sport 106 a Maximum 150 a víc. Oneplay Mini, které je zdarma k internetu O2, má 53 programů."
+  - q: "Jaké kanály má Oneplay Mini?"
+    a: "České a zahraniční stanice základní nabídky (ČT, Nova, Prima, Barrandov), filmové, dětské a dokumentární kanály a 5 titulů videotéky měsíčně. Více v článku <a href=\"/poradna/oneplay-zdarma-k-o2-internetu/\">Oneplay Mini</a>."
+  - q: "Jak dlouho se dá Oneplay sledovat zpětně?"
+    a: "Podle oficiálního webu až 7 dní zpětně. Zda jsou nahrávky možné, jsme na webu neověřili."
 ---
 
 Počet kanálů na Oneplay roste s cenou balíčku: **Komfort zhruba 68–72 kanálů, Extra Zábava přibližně 109–113, Extra Sport 106–113 a Maximum 150 a víc**. Oficiální stránky uvádějí na různých místech trochu odlišná čísla, takže jde o rozmezí. Zde je přehled ze **8. 12. 2026**.

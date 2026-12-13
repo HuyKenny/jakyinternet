@@ -6,6 +6,15 @@ category: tv
 image: "/img/poradna/kolik-dat-spotrebuje-streamovani.webp"
 imageAlt: "Chytrá televize s přehrávaným obsahem v moderním obýváku"
 imageCredit: "kaboompics / Pexels"
+faq:
+  - q: "Kolik GB za hodinu spotřebuje Netflix?"
+    a: "Podle nápovědy Netflixu až 1 GB za hodinu v SD, 3 GB v HD a Full HD a 7 GB ve 4K. Skutečná spotřeba je často nižší, služba se přizpůsobuje rychlosti."
+  - q: "Jakou rychlost internetu potřebuje 4K streamování?"
+    a: "Netflix doporučuje u 4K 15 Mb/s a YouTube 20 Mb/s. Pro 1080p stačí kolem 5 Mb/s."
+  - q: "Kolik dat spotřebuji při dvou hodinách streamování denně?"
+    a: "Dvě hodiny denně v HD je zhruba 180 GB měsíčně, ve 4K přes 400 GB. Na mobilním tarifu s limitem to nevyjde, na pevném internetu to nevadí."
+  - q: "Jak snížit spotřebu dat při streamování?"
+    a: "Nastavte nižší kvalitu, vypněte automatické přehrávání dalšího dílu a stahujte pořady na Wi-Fi pro sledování offline."
 ---
 
 Hodina filmu v HD spotřebuje podle nastavení kvality zhruba **1 až 3 GB** dat, ve 4K klidně **kolem 7 GB**. Na pevném internetu to řešit nemusíte, protože data jsou bez limitu. Na mobilních datech nebo na 5G s limitem se ale spotřeba rychle sčítá. Čísla níže jsou z nápovědy služeb ze dne **8. 12. 2026**.

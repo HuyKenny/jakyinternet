@@ -51,9 +51,25 @@ if (!tvOnly && internet.length) {
   if (nat) faq.push([`Jakou rychlost opravdu naměří zákazníci ${p.name}?`, `Medián naměřené rychlosti stahování u ${p.name} je ${mbps(nat.down)} (${nat.n.toLocaleString('cs-CZ')} měření v ${nat.obce.toLocaleString('cs-CZ')} obcích, ČTÚ NetTest). Je to skutečná rychlost včetně domácí sítě, ne rychlost z reklamy.`]);
   faq.push([`Jak změnit poskytovatele na ${p.name}?`, `U tarifů bez závazku stačí objednat novou službu a starou vypovědět. Postup krok za krokem je v článku <a href="/poradna/jak-zmenit-poskytovatele-internetu/">jak změnit poskytovatele internetu</a>.`]);
 }
+if (!tvOnly && internet.length) {
+  const uniq = (xs: (string | null | undefined)[]) => [...new Set(xs.filter((x): x is string => !!x))];
+  const inst = uniq(internet.map((t) => t.install)), rout = uniq(internet.map((t) => t.router));
+  if (inst.length || rout.length) faq.push([`Kolik stojí zřízení a router u ${p.name}?`, `Podle ceníku, který jsme ověřili: ${inst.length ? `zřízení – ${inst.slice(0, 3).join('; ')}` : ''}${inst.length && rout.length ? '. ' : ''}${rout.length ? `router a modem – ${rout.slice(0, 3).join('; ')}` : ''}. Konkrétní částku na adrese potvrdí ${p.name} v objednávce. <a href="/poradna/co-je-router-a-modem/">Jak se liší router a modem</a>.`]);
+  if (towns.length) faq.push([`Kde ${p.name} funguje?`, `Zákazníci ${p.name} měřili rychlost v ${total.toLocaleString('cs-CZ')} obcích za posledních 12 měsíců, například ${towns.slice(0, 5).map((x) => x.o.nazev).join(', ')}. Přesnou dostupnost na vaší adrese ověříte v <a href="/dostupnost-internetu/">kontrole dostupnosti</a> nebo přímo u poskytovatele.`]);
+}
+if (p.id === 'o2') faq.push(['Je Oneplay součástí internetu O2?', 'Zákazníci internetu O2 dostávají Oneplay Mini zdarma (53 televizních programů a 5 titulů z videotéky měsíčně). Víc v článku <a href="/poradna/oneplay-zdarma-k-o2-internetu/">Oneplay zdarma k internetu O2</a>.']);
+if (p.id === 'vodafone') faq.push(['Má Vodafone internet bez kabelu?', 'Ano, GigaCube 5G: modem se SIM kartou, který se zapojí do zásuvky, bez technika a bez trvalého závazku. Porovnání je na stránce <a href="/5g-internet-domu/">5G internet domů</a>, podrobně v <a href="/recenze/vodafone/">recenzi Vodafonu</a>.']);
+if (tvOnly && tvTs.length) {
+  const commits = [...new Set(tvTs.map((t) => t.commitment))];
+  faq.push([`Kolik stojí ${p.name}?`, `V našem srovnání vychází ${p.name} od ${kc(Math.min(...tvPrices))}${tvPrices.length > 1 ? ` do ${kc(Math.max(...tvPrices))}` : ''} měsíčně${tvCh.length ? `, s ${Math.min(...tvCh)} až ${Math.max(...tvCh)} televizními kanály` : ''}. Ceny jsme ověřili ${czDate(tvTs[0].verified)}, aktuální nabídku potvrdí poskytovatel.`]);
+  faq.push([`Má ${p.name} závazek?`, commits.every((c) => c === 0) ? `Podle ceníku jsou balíčky ${p.name} v našem srovnání bez závazku. Podmínky akcí a zrušení si přečtěte před objednávkou.` : `Délka závazku se liší podle balíčku, podrobnosti jsou v ceníku poskytovatele.`]);
+  const tvPromos = tvTs.filter((t) => t.promo);
+  if (tvPromos.length) faq.push([`Jak dlouho platí akční cena u ${p.name}?`, `Akční cena platí ${[...new Set(tvPromos.map((t) => t.promo!.months))].sort((a, b) => a - b).join(' nebo ')} měsíců, potom se platí běžná cena. U balíčků proto vidíte obě.`]);
+  faq.push([`Funguje ${p.name} na mé televizi?`, `Podporovaná zařízení se liší podle služby, přehled je v <a href="/poradna/televize-pres-internet-jak-na-to/">televize přes internet: jak na to</a> a na webu poskytovatele. Před objednávkou si zkontrolujte značku a rok výroby televize.`]);
+}
 const jsonld = [crumbsLd(crumbs), ...(faq.length ? [faqLd(faq)] : [])];
 ---
-<Base title={tvOnly ? `${p.name}: balíčky televize a ceny` : `${p.name} internet na doma: tarify, ceny, rychlost`} description={tvOnly ? clip(`${p.name}: ${ts.length} balíčky internetové televize, ceny, počet kanálů a bez závazku. ${p.blurb}`) : clip(`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`)} jsonld={jsonld}>
+<Base title={tvOnly ? `${p.name}: balíčky televize a ceny` : `${p.name} ceník 2026: internet na doma, tarify a rychlost`} description={tvOnly ? clip(`${p.name}: ${ts.length} balíčky internetové televize, ceny, počet kanálů a bez závazku. ${p.blurb}`) : clip(`${p.name}: ${ts.length} tarifů internetu na doma, ceny včetně konce akce a obce, kde u ${p.name} lidé měří rychlost. ${p.blurb}`)} jsonld={jsonld}>
   <PageHead crumbs={crumbs} title={tvOnly ? `${p.name}: internetová televize` : `Internet ${p.name}`}>
     <div class="row" style="gap:18px;flex-wrap:nowrap;align-items:flex-start">
       <BrandTile p={cp[p.id]} size="brand-lg" />

@@ -2,14 +2,48 @@
 import Base from '../../layouts/Base.astro';
 import Finder from '../../islands/Finder';
 import PageHead from '../../components/PageHead.astro';
-import { internetTariffs, clientProviders, regional, VERIFIED, czDate, crumbsLd } from '../../lib/data';
+import Faq from '../../components/Faq.astro';
+import { internetTariffs, clientProviders, regional, VERIFIED, czDate, crumbsLd, faqLd, TECH, cost24, kc, mbps, providerById } from '../../lib/data';
 const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Srovnání tarifů' }];
+const techs = (['optika', 'kabel', 'dsl', '5g', 'bezdrat'] as const).map((k) => {
+  const ts = internetTariffs.filter((t) => t.tech === k);
+  const pr = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+  return { k, n: ts.length, from: pr.length ? Math.min(...pr) : null };
+});
+const cheapest24 = internetTariffs.filter((t) => cost24(t) != null).sort((a, b) => cost24(a)! - cost24(b)!)[0];
+const faq: [string, string][] = [
+  ['Jak funguje srovnání internetu?', `Zadáte adresu nebo vyberete obec a ukážeme tarify seřazené podle ceny za 24 měsíců včetně konce akce, s rychlostí a technologií. Máme ${internetTariffs.length} tarifů, ceny jsme ověřili ${czDate(VERIFIED)}.`],
+  ['Který internet je nejlevnější?', cheapest24 ? `Nejnižší cenu za 24 měsíců má v našem srovnání ${cheapest24.name} od ${providerById[cheapest24.provider].name}: ${kc(cost24(cheapest24)!)}${cheapest24.down ? ` při ${mbps(cheapest24.down)}` : ''}. Levný tarif ale nemusí být u vás dostupný, ověřte to <a href="/dostupnost-internetu/">podle adresy</a>. Žebříček je na stránce <a href="/nejlevnejsi-internet/">nejlevnější internet</a>.` : 'Žebříček je na stránce nejlevnější internet.'],
+  ['Proč se cena za 24 měsíců liší od měsíční ceny?', 'Akční cena platí jen několik měsíců, potom se zvedne na běžnou. Součet za 24 měsíců ukáže, kolik doopravdy zaplatíte, a je férovější než první měsíční cena.'],
+  ['Jsou ve srovnání všichni poskytovatelé?', 'Ve srovnání jsou velcí operátoři i regionální sítě. Partnery označujeme štítkem „Partnerský tarif“, za objednání přes jejich odkazy web dostane provizi. Podrobnosti jsou na stránce <a href="/jak-srovnavame/">Jak srovnáváme</a>.'],
+];
 ---
-<Base title="Srovnání internetu: všechny tarify na doma" description={`Srovnání ${internetTariffs.length} tarifů internetu na doma. Vyberte adresu, poskytovatele, rychlost, typ připojení a cenu. Cena za 2 roky včetně konce akce, porovnání vedle sebe.`} jsonld={crumbsLd(crumbs)}>
+<Base title="Srovnání internetu: všechny tarify na doma" description={`Srovnání ${internetTariffs.length} tarifů internetu na doma. Vyberte adresu, poskytovatele, rychlost, typ připojení a cenu. Cena za 2 roky včetně konce akce, porovnání vedle sebe.`} jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
   <PageHead crumbs={crumbs} title="Srovnání internetu na doma" lead={`${internetTariffs.length} tarifů od velkých operátorů i regionálních sítí. Nejprve uvidíte doporučené nabídky partnerů. Všechny tarify si můžete seřadit podle ceny nebo rychlosti. Ceníky jsme naposledy ověřili ${czDate(VERIFIED)}.`} />
   <section class="section-tight">
     <div class="wrap">
       <Finder client:load tariffs={internetTariffs} providers={clientProviders()} regional={regional} from="srovnani" limit={0} />
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Srovnání internetu podle typu připojení</h2>
+      <div class="grid grid-3" style="margin-top:16px">
+        {techs.map(({ k, n, from }) => (
+          <a class="card card-link" href={`/${TECH[k].slug}/`}>
+            <h3>{TECH[k].label}</h3>
+            <p class="small muted">{TECH[k].desc}</p>
+            <p class="small"><b>{n}</b> {n === 1 ? 'tarif' : n < 5 ? 'tarify' : 'tarifů'}{from != null ? <>, od <b>{kc(from)}</b> měsíčně</> : ''}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:18px">Hledáte nejnižší cenu? Podívejte se na <a href="/nejlevnejsi-internet/">nejlevnější internet na doma</a> nebo na <a href="/nejlepsi-internet-na-doma/">nejlepší internet podle situace</a>. Podrobné hodnocení poskytovatelů najdete v <a href="/recenze/">recenzích</a>.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <h2>Časté otázky o srovnání</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
     </div>
   </section>
 </Base>

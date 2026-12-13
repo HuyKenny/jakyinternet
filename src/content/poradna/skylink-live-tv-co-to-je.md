@@ -6,6 +6,13 @@ category: tv
 image: "/img/poradna/skylink-live-tv-co-to-je.webp"
 imageAlt: "Telefon v ruce a obrazovka televize s aplikacemi pro streamování"
 imageCredit: "Jakub Zerdzicki / Pexels"
+faq:
+  - q: "Co je Skylink Live TV?"
+    a: "Internetová televize k předplatnému Skylinku (dnes CANAL+). Přes internet streamujete stejné kanály, které by jinak šly satelitem. Údaje jsou z tisku z října 2026."
+  - q: "Na čem se dá Skylink Live TV sledovat?"
+    a: "Podle starších informací na chytrých televizích Samsung a LG (webOS od roku 2015) a v mobilech a tabletech s Androidem a iOS. Nová aplikace CANAL+ je určena pro chytré televize a mobily a umí sledovat až čtyři pořady najednou."
+  - q: "Funguje Live TV při výpadku internetu?"
+    a: "Ne, Live TV potřebuje internet. Satelitní příjem při výpadku internetu funguje."
 ---
 
 **Skylink Live TV je internetová televize, kterou zákazníci Skylinku sledují v aplikaci na chytré televizi, mobilu nebo tabletu místo satelitního přijímače.** Po přejmenování Skylinku na CANAL+ (22. 10. 2026) služba podle tisku pokračuje pod novou značkou. Co přesně obsahuje dnes, jsme z oficiálního webu neověřili.

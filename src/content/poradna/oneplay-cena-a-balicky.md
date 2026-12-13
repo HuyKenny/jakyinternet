@@ -6,6 +6,15 @@ category: tv
 image: "/img/poradna/oneplay-cena-a-balicky.webp"
 imageAlt: "Popcorn u televize při sledování seriálu doma"
 imageCredit: "Stefan Coders / Pexels"
+faq:
+  - q: "Kolik stojí Oneplay?"
+    a: "Komfort stojí 199 Kč měsíčně, Extra Zábava 399 Kč, Extra Sport 599 Kč a Maximum 799 Kč. První týden je zdarma, poté se zkouška automaticky mění na Komfort. Údaje jsou z oficiálních webů."
+  - q: "Kolik zařízení v ceně má Oneplay?"
+    a: "V Komfortu, Extra Zábavě a Extra Sportu 1 zařízení najednou, v Maximu 3. Rodinné sledování za 99 Kč na 30 dní přidá až 3 zařízení a 5 profilů."
+  - q: "Kolik stojí Oneplay Mini?"
+    a: "Mini je zdarma k internetu O2, ne samostatný placený balíček. Viz <a href=\"/poradna/oneplay-zdarma-k-o2-internetu/\">Oneplay zdarma k internetu O2</a>."
+  - q: "Jaký balíček Oneplay vybrat?"
+    a: "Na české stanice a filmy stačí Komfort, rodinám se hodí Extra Zábava, fanouškům sportu Extra Sport a kdo chce všechno včetně Premier League, vybere Maximum. Podrobné srovnání: <a href=\"/recenze/oneplay/\">recenze Oneplay</a>."
 ---
 
 Oneplay stojí od **199 Kč měsíčně** (Komfort) do **799 Kč měsíčně** (Maximum). Mezi tím jsou Extra Zábava za 399 Kč a Extra Sport za 599 Kč. Nejdřív si můžete vyzkoušet 7 dní zdarma. Závazek stránky Oneplay neuvádějí, platí se po 30 dnech a službu lze zrušit. Níže je přehled, co dostanete za kolik.
