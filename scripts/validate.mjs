@@ -30,5 +30,9 @@ if (obce.length < 6000) errs.push(`obce.json has only ${obce.length} rows`);
 const slugs = new Set();
 for (const o of obce) { if (slugs.has(o.slug)) errs.push(`duplicate obec slug ${o.slug}`); slugs.add(o.slug); }
 if (Object.keys(cov.obce).length < 3000) errs.push('coverage.json looks incomplete');
+import { readdirSync } from 'node:fs';
+const reviewDir = new URL('../src/content/recenze/', import.meta.url);
+const reviewed = new Set(readdirSync(reviewDir).filter((f) => f.endsWith('.md')).map((f) => readFileSync(new URL(f, reviewDir), 'utf8').match(/^provider:\s*"?([a-z0-9-]+)/m)?.[1]));
+for (const p of providers) if ((p.aff || p.affUrl) && !reviewed.has(p.id)) errs.push(`partner ${p.id}: missing review in src/content/recenze`);
 if (errs.length) { console.error('Data validation failed:\n- ' + errs.join('\n- ')); process.exit(1); }
 console.log(`data ok: ${providers.length} providers, ${tariffs.length} tariffs, ${obce.length} obce, ${Object.keys(cov.obce).length} with coverage`);

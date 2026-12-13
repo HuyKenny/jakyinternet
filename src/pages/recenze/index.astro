@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { getCollection } from 'astro:content';
+import { providerById, tariffs, kc, crumbsLd, faqLd, clientProviders, TECH } from '../../lib/data';
+const cp = clientProviders();
+const rv = (await getCollection('recenze')).sort((a, b) => a.data.provider.localeCompare(b.data.provider));
+const ORDER = ['vodafone', 'poda', 'uvt', 'nejpripojeni', 'oneplay', 'telly', 'lepsitv', 'canalplus', 'skyshowtime'];
+rv.sort((a, b) => ORDER.indexOf(a.data.provider) - ORDER.indexOf(b.data.provider));
+const rows = rv.map((r) => {
+  const p = providerById[r.data.provider];
+  const ts = tariffs.filter((t) => t.provider === p.id);
+  const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+  return { r, p, from: prices.length ? kc(Math.min(...prices)) : 'dle webu', tv: p.techs.every((t) => t === 'iptv'), techs: p.techs.map((t) => TECH[t].short).join(', '), commit: ts.length && ts.every((t) => t.commitment === 0) ? 'bez závazku' : 'dle tarifu' };
+});
+const internet = rows.filter((x) => !x.tv);
+const tv = rows.filter((x) => x.tv);
+const faq: [string, string][] = [
+  ['Testujete služby sami?', 'Ne. Recenze vycházejí z oficiálních webů a ceníků poskytovatelů, z našich ověřených dat o cenách a z naměřených rychlostí ČTÚ NetTest. U každé recenze je datum ověření a výslovně píšeme, co se nám ověřit nepodařilo.'],
+  ['Jsou recenze placené?', 'Odkazy na partnery jsou provizní: když si službu přes ně objednáte, web dostane provizi a cena se vám nezmění. Obsah recenze poskytovatel neovlivňuje a každá má i sekci nevýhod. Jak web vydělává, je na stránce <a href="/o-nas/">O webu</a>.'],
+  ['Jak často se recenze aktualizují?', 'Ceny v tabulkách se berou přímo z našeho ceníku, takže se mění s aktualizací dat. Text procházíme při každé větší změně nabídky poskytovatele a datum aktualizace je nahoře u každé recenze.'],
+];
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Recenze partnerů' }];
+---
+<Base title="Recenze poskytovatelů internetu a TV: Vodafone, PODA, Oneplay" description="Podrobné recenze internetu a televize: Vodafone, PODA, ÚVTnet, NejPřipojení, Oneplay, Telly, Lepší.TV, CANAL+ a SkyShowtime. Ceny, podmínky, výhody a nevýhody." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Recenze poskytovatelů internetu a televize" lead="Devět služeb, se kterými spolupracujeme, na jednom místě: kolik stojí, co je v ceně, kde jsou háčky a pro koho se hodí. Bez vlastního testování, ale s ověřenými údaji a naměřenými daty." />
+  <section class="section-tight">
+    <div class="wrap">
+      <h2>Internet</h2>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Poskytovatel</th><th>Technologie</th><th class="num">Cena od</th><th>Závazek</th><th>Verdikt</th></tr></thead>
+        <tbody>
+          {internet.map(({ r, p, from, techs, commit }) => (
+            <tr><th><a href={`/recenze/${p.id}/`}>{p.name}</a></th><td>{techs}</td><td class="num">{from}</td><td>{commit}</td><td>{r.data.verdict}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
+      <h2 style="margin-top:36px">Televize a streaming</h2>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Služba</th><th class="num">Cena od</th><th>Závazek</th><th>Verdikt</th></tr></thead>
+        <tbody>
+          {tv.map(({ r, p, from, commit }) => (
+            <tr><th><a href={`/recenze/${p.id}/`}>{p.name}</a></th><td class="num">{from}</td><td>{commit}</td><td>{r.data.verdict}</td></tr>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:10px">Ceny z našeho ceníku, u CANAL+ z tisku (oficiální web se nám nepodařilo načíst). Přehled všech poskytovatelů včetně těch, se kterými nespolupracujeme, je ve <a href="/srovnani-poskytovatelu/">srovnání poskytovatelů</a>.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Jak recenzujeme</h2>
+      <div class="prose" style="max-width:760px">
+        <p>Každá recenze má stejnou kostru: rychlý přehled z dat, pro koho se služba hodí a pro koho ne, tabulka cen včetně součtu za 24 měsíců, co je v ceně a co ne, výhody a nevýhody, alternativy a časté otázky. Čísla berou z oficiálních ceníků a z našich dat. Co jsme nemohli ověřit, říkáme výslovně. Víc o metodě je na stránce <a href="/jak-srovnavame/">Jak srovnáváme</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Časté otázky</h2>
+      <div style="margin-top:18px"><Faq items={faq} /></div>
+    </div>
+  </section>
+</Base>

@@ -5,6 +5,7 @@ import { obceIndexed, obce, providers, TECH, VERIFIED, coverage, krajSlug, hasKr
 // tariff pages = last price check, town and region pages = last coverage data, articles = their date, static pages none.
 export async function GET() {
   const posts = (await getCollection('poradna')).filter((p) => p.id !== 'opticky-internet-vs-5g');
+  const reviews = await getCollection('recenze');
   const dataDate = coverage.meta.generated;
   const kraje = [...new Set(obce.map((o) => o.kraj))].filter(hasKrajHub);
   const urls: [string, string | null][] = [
@@ -16,8 +17,9 @@ export async function GET() {
     ...kraje.map((k) => [`/internet/kraj/${krajSlug(k)}/`, dataDate] as [string, string]),
     ...obceIndexed.map((o) => [`/internet/${o.slug}/`, dataDate] as [string, string]),
     ...posts.map((p) => [`/poradna/${p.id}/`, (p.data.updated ?? p.data.date).toISOString().slice(0, 10)] as [string, string]),
+    ...reviews.map((r) => [`/recenze/${r.data.provider}/`, (r.data.updated ?? r.data.date).toISOString().slice(0, 10)] as [string, string]),
     ...['/wifi-test/', '/ping-test/', '/vypadek-internetu/', '/vypadek-internetu/o2/', '/vypadek-internetu/vodafone/', '/vypadek-internetu/t-mobile/', '/vypadek-internetu/poda/',
-      '/poradna/', '/jak-srovnavame/', '/kontakt/', '/o-nas/', '/nejrychlejsi-internet-v-obcich/', '/ochrana-osobnich-udaju/'].map((u) => [u, null] as [string, null]),
+      '/poradna/', '/recenze/', '/jak-srovnavame/', '/kontakt/', '/o-nas/', '/nejrychlejsi-internet-v-obcich/', '/ochrana-osobnich-udaju/'].map((u) => [u, null] as [string, null]),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map(([u, d]) => `<url><loc>https://jakyinternet.cz${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`)

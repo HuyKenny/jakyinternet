@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Faq from '../../components/Faq.astro';
+import { getCollection, render } from 'astro:content';
+import { providerById, tariffs, nationalStats, coverage, TECH, kc, mbps, cost24, czDate, crumbsLd, faqLd } from '../../lib/data';
+
+export async function getStaticPaths() {
+  return (await getCollection('recenze')).map((r) => ({ params: { id: r.data.provider }, props: { r } }));
+}
+const { r } = Astro.props;
+const d = r.data;
+const p = providerById[d.provider];
+const { Content } = await render(r);
+const ts = tariffs.filter((t) => t.provider === p.id);
+const nat = nationalStats()[p.id];
+const obceCount = Object.values(coverage.obce).filter((c) => c.p.some((x) => x.id === p.id)).length;
+const prices = ts.map((t) => t.promo?.price ?? t.price).filter((v): v is number => v != null);
+const tvOnly = p.techs.every((t) => t === 'iptv');
+const verified = ts.reduce((m, t) => (t.verified > m ? t.verified : m), '');
+const faq: [string, string][] = d.faq.map((x) => [x.q, x.a]);
+const updated = d.updated ?? d.date;
+const others = (await getCollection('recenze')).filter((x) => x.data.provider !== p.id);
+const crumbs = [{ name: 'Úvod', url: '/' }, { name: 'Recenze', url: '/recenze/' }, { name: p.name }];
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
+  datePublished: d.date.toISOString().slice(0, 10), dateModified: updated.toISOString().slice(0, 10), mainEntityOfPage: `https://jakyinternet.cz/recenze/${p.id}/`,
+  author: { '@type': 'Organization', name: 'Jaký internet', url: 'https://jakyinternet.cz/' },
+  publisher: { '@type': 'Organization', name: 'Jaký internet', url: 'https://jakyinternet.cz/' },
+  image: new URL(d.image, 'https://jakyinternet.cz').toString(),
+}, crumbsLd(crumbs), ...(faq.length ? [faqLd(faq)] : [])];
+const priceOf = (t: (typeof ts)[number]) => t.promo ? `${kc(t.promo.price)} (${t.promo.months} měs.), poté ${t.price != null ? kc(t.price) : 'dle ceníku'}` : t.price != null ? kc(t.price) : 'cena na webu poskytovatele';
+---
+<Base title={d.seoTitle ?? d.title} description={d.description} jsonld={jsonld} ogImage={d.image}>
+  <PageHead crumbs={crumbs} title={d.title} lead={d.verdict} />
+  <article class="section-tight">
+    <div class="wrap prose">
+      <p class="muted small">Aktualizováno {updated.getDate()}. {updated.getMonth() + 1}. {updated.getFullYear()}{verified && <> · ceny z ceníku ověřeny {czDate(verified)}</>}</p>
+      <figure class="figure">
+        <img src={d.image} alt={d.imageAlt} width="1200" height="675" fetchpriority="high" />
+        {d.imageCredit && <figcaption>Foto: {d.imageCredit}</figcaption>}
+      </figure>
+      <div class="note"><p style="margin:0"><b>Poctivě o recenzi:</b> službu jsme nezkoušeli na vlastní přípojce. Recenze vychází z oficiálních webů a ceníků poskytovatele, z našich dat o cenách a z naměřených rychlostí ČTÚ NetTest. Odkazy na {p.name} jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění a obsah recenze to neovlivňuje.</p></div>
+
+      <div class="stats" style="margin:24px 0">
+        <div class="stat"><b>{prices.length ? kc(Math.min(...prices)) : 'dle webu'}</b><span>cena od (měsíčně)</span></div>
+        <div class="stat"><b>{ts.length}</b><span>{tvOnly ? 'balíčků' : 'tarifů'} v našem srovnání</span></div>
+        {!tvOnly && nat && <div class="stat"><b>{mbps(nat.down)}</b><span>medián naměřeného stahování</span></div>}
+        {!tvOnly && nat && <div class="stat"><b>{obceCount.toLocaleString('cs-CZ')}</b><span>obcí s měřením za rok</span></div>}
+        <div class="stat"><b>{ts.length && ts.every((t) => t.commitment === 0) ? 'bez závazku' : 'dle tarifu'}</b><span>závazek</span></div>
+      </div>
+
+      <h2>Pro koho ano a pro koho ne</h2>
+      <div class="grid grid-2">
+        <div class="card"><h3>Hodí se, když</h3><ul class="checks">{d.forWho.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card"><h3>Raději jinde, když</h3><ul class="checks checks-x">{d.notForWho.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+
+      {ts.length > 0 && (
+        <>
+          <h2>{tvOnly ? `Balíčky ${p.name} a ceny` : `Tarify ${p.name} a ceny`}</h2>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>{tvOnly ? 'Balíček' : 'Tarif'}</th><th>Typ</th>{!tvOnly && <th class="num">Rychlost</th>}<th class="num">Cena měsíčně</th><th class="num">Za 24 měsíců</th></tr></thead>
+            <tbody>
+              {ts.map((t) => (
+                <tr>
+                  <th>{t.name}</th>
+                  <td>{TECH[t.tech].short}</td>
+                  {!tvOnly && <td class="num">{t.down ? mbps(t.down) : '—'}</td>}
+                  <td class="num">{priceOf(t)}</td>
+                  <td class="num">{cost24(t) != null ? kc(cost24(t)!) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+          <p class="small muted">Ceny z ceníku poskytovatele, ověřeno {czDate(verified)}. „Za 24 měsíců“ je součet měsíčních plateb včetně konce akce, bez modemu a jednorázových poplatků. Aktuální nabídku vždy potvrdí poskytovatel.</p>
+        </>
+      )}
+
+      <Content />
+
+      <h2>Výhody a nevýhody</h2>
+      <div class="grid grid-2">
+        <div class="card"><h3>Výhody</h3><ul class="checks">{d.pros.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card"><h3>Nevýhody</h3><ul class="checks checks-x">{d.cons.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+
+      {faq.length > 0 && (<><h2>Časté otázky</h2><Faq items={faq} /></>)}
+
+      <div class="note" style="margin-top:36px">
+        <p style="margin:0 0 12px"><b>{tvOnly ? `Chcete ${p.name} vyzkoušet?` : `Chcete vědět, jestli ${p.name} funguje u vás?`}</b> {tvOnly ? 'Aktuální nabídku a podmínky uvidíte u poskytovatele.' : 'Dostupnost na adrese potvrdí poskytovatel, naše měření ukáže, co zákazníci v okolí opravdu naměřili.'}</p>
+        <a class="btn btn-primary btn-sm" href={`/go/${p.id}/?f=recenze-${p.id}`} rel="sponsored nofollow noopener" target="_blank">{tvOnly ? `Přejít na ${p.name}` : `Ověřit dostupnost u ${p.name}`}</a>
+        <a class="btn btn-sm" href={`/poskytovatele/${p.id}/`} style="margin-left:8px">Profil a všechny tarify</a>
+      </div>
+
+      <h2>Další recenze</h2>
+      <div class="grid grid-3">
+        {others.map((o) => (
+          <a class="card card-link" href={`/recenze/${o.data.provider}/`}><h3>{providerById[o.data.provider].name}</h3><p class="small muted">{o.data.verdict}</p></a>
+        ))}
+      </div>
+    </div>
+  </article>
+</Base>
