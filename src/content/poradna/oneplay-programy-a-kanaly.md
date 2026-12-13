@@ -60,3 +60,5 @@ Na chytré televizi, v mobilu, tabletu nebo ve webovém prohlížeči. Podporova
 3. Zda stačí zdarma Mini, pokud máte internet O2: [Oneplay zdarma k internetu](/poradna/oneplay-zdarma-k-o2-internetu/).
 
 Pokud chcete vidět vše vlastníma očima, <a href="/go/oneplay/?f=clanek-oneplay-programy" rel="sponsored nofollow">aktivujte zkušební týden</a> a zrušte, kdyby nenabídl, co hledáte.
+
+Pro celkový pohled na službu viz [hodnocení Oneplay](/recenze/oneplay/).

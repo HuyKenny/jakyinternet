@@ -63,3 +63,5 @@ Ano, při zrušení v průběhu 7 dnů se platí 0 Kč. Zda zkouška vyžaduje p
 3. **Kvalita:** obraz a Wi-Fi. Pokud se zasekává, viz [televize přes internet](/poradna/televize-pres-internet-jak-na-to/).
 
 Kdo má jistotu, může <a href="/go/oneplay/?f=clanek-oneplay-zkouska" rel="sponsored nofollow">začít zkušební týden hned</a>.
+
+Jestli se Oneplay po zkoušce vyplatí, shrnuje [naše hodnocení Oneplay](/recenze/oneplay/).

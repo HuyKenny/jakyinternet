@@ -61,3 +61,5 @@ Balíčky jdou podle poskytovatele využít přes satelit i přes internet. Co p
 ## Srovnání s jinými službami
 
 Pokud nechcete satelit, podívejte se na internetové televize ve [srovnání](/internet-a-televize/), například [Oneplay](/poradna/oneplay-cena-a-balicky/) od 199 Kč. Aktuální nabídku CANAL+ ověříte na <a href="/go/canalplus/?f=clanek-balicky" rel="sponsored nofollow">jejich webu</a>.
+
+Kdy se CANAL+ hodí a kdy ne, popisuje [recenze CANAL+](/recenze/canalplus/).

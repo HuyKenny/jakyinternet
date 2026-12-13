@@ -45,3 +45,5 @@ Sledujte oznámení služby a svůj e-mail. Pokud máte závazek, ověřte u pos
 Chcete-li film a seriály, které SkyShowtime nabízí, hledejte po vypnutí u jiných služeb, až bude jasné, kam se přesunou. Pro televizi, sport a filmy porovnejte [Oneplay](/poradna/oneplay-cena-a-balicky/), [CANAL+](/poradna/canal-plus-balicky-a-cena/) a další ve [srovnání internetové televize](/internet-a-televize/).
 
 Službu najdete na <a href="/go/skyshowtime/?f=clanek-konci" rel="sponsored nofollow">webu SkyShowtime</a>.
+
+Než službu zrušíte nebo prodloužíte, projděte si [recenzi SkyShowtime](/recenze/skyshowtime/).

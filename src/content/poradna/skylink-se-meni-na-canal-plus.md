@@ -49,3 +49,5 @@ CANAL+ je pořád dvojí služba: satelit potřebuje parabolu a přijímač, int
 ## Kde zjistit aktuální nabídku
 
 Podmínky, ceny a objednávku najdete na <a href="/go/canalplus/?f=clanek-prejmenovani" rel="sponsored nofollow">webu CANAL+</a> (partnerský odkaz). Další služby porovnává [srovnání internetové televize](/internet-a-televize/).
+
+Naše shrnutí nabídky najdete v [recenzi CANAL+](/recenze/canalplus/).

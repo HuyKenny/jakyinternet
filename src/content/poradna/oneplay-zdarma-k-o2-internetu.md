@@ -62,3 +62,5 @@ Dřívější služby Voyo a O2 TV se spojily do platformy Oneplay. Podrobnosti 
 ## Shrnutí
 
 Máte-li internet O2, využijte Mini zdarma. Když vám začne chybět obsah, přidejte placený balíček. Nemáte-li O2, vyzkoušejte zkušební týden. Další možnosti televize přes internet porovnává [srovnání internetové televize](/internet-a-televize/).
+
+Pokud zvažujete i placené balíčky, přečtěte si [recenzi Oneplay](/recenze/oneplay/) s výhodami a nevýhodami.

@@ -67,3 +67,5 @@ Záleží na srovnání. Komfort je cenově v pásmu základních internetových
 | Je závazek? | Stránky ho neuvádějí, platí se po 30 dnech |
 | Víc zařízení? | Rodinné sledování 99 Kč, nebo Maximum |
 | Kde objednat? | <a href="/go/oneplay/?f=clanek-oneplay-cena" rel="sponsored nofollow">na webu Oneplay</a> |
+
+Celkové hodnocení služby včetně zařízení, podmínek a alternativ najdete v [recenzi Oneplay](/recenze/oneplay/).

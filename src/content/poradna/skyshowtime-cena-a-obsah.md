@@ -63,3 +63,5 @@ Podle oficiálního seznamu zařízení: televize Samsung (modely 2017 a nověj�
 - **Chcete živou televizi:** SkyShowtime nestačí, doplňte ji televizí z [přehledu](/internet-a-televize/).
 
 Službu najdete na <a href="/go/skyshowtime/?f=clanek-skyshowtime" rel="sponsored nofollow">webu SkyShowtime</a>.
+
+Pro koho se SkyShowtime vyplatí, shrnuje [recenze SkyShowtime](/recenze/skyshowtime/).
