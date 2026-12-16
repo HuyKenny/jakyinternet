@@ -13,7 +13,7 @@ Ve městech je výběr velký, na vesnici jde hlavně o to, **co u vás vůbec f
 
 ## Bezdrátový internet od místního poskytovatele
 
-V Česku jsou stovky malých poskytovatelů s anténami na střechách a komínech. Na vesnici bývají nejrychlejší a mají dobrou podporu, protože technik bydlí kousek od vás. Kdo u vás působí, uvidíte na stránce [vaší obce](/internet/) v části Místní a regionální sítě. Data jsou z měření rychlosti, takže tam nejsou firmy, které o vaší obci jen píšou.
+V Česku jsou stovky malých poskytovatelů s anténami na střechách a komínech. Na vesnici bývají nejrychlejší a mají dobrou podporu, protože technik bydlí kousek od vás. Kdo u vás působí, uvidíte na stránce [vaší obce](/internet/) v části Místní a regionální sítě. Data jsou z měření rychlosti, takže tam nejsou firmy, které o vaší obci jen píšou. Pro rekreační objekt, kde nechcete platit celý rok, se hodí jiné řešení: viz [internet na chatu](/internet-na-chatu/).
 
 ## DSL po telefonní lince
 

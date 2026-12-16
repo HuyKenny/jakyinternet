@@ -15,7 +15,7 @@ faq:
     a: "Ne, Live TV potřebuje internet. Satelitní příjem při výpadku internetu funguje."
 ---
 
-**Skylink Live TV je internetová televize, kterou zákazníci Skylinku sledují v aplikaci na chytré televizi, mobilu nebo tabletu místo satelitního přijímače.** Po přejmenování Skylinku na CANAL+ (22. 10. 2026) služba podle tisku pokračuje pod novou značkou. Co přesně obsahuje dnes, jsme z oficiálního webu neověřili.
+**Skylink Live TV je internetová televize, kterou zákazníci Skylinku sledují v aplikaci na chytré televizi, mobilu nebo tabletu místo satelitního přijímače.** Po přejmenování Skylinku na CANAL+ (22. 10. 2026) služba podle tisku pokračuje pod novou značkou (co změna značky znamená pro zákazníky, shrnuje [Skylink se mění na CANAL+](/poradna/skylink-se-meni-na-canal-plus/)). Co přesně obsahuje dnes, jsme z oficiálního webu neověřili.
 
 *Odkazy na CANAL+ jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka CANAL+ ani Skylinku. Údaje jsou z tisku (MediaGuru, Lupa, E15) z října 2026, oficiální web se nám nepodařilo načíst. Ceny a podmínky si před objednáním ověřte.*
 

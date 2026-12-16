@@ -26,7 +26,7 @@ Kdo má **internet O2, dostává Oneplay Mini zdarma**. Je to základní nabídk
 ## Co je Oneplay Mini
 
 - **Cena:** bonus k internetu O2 bez příplatku. Na zákazníka je jen jedno Mini, bez ohledu na počet přípojek.
-- **Obsah:** 53 TV programů (FAQ uvádí „50+"): ČT, Nova, Prima, Barrandov, filmové, dětské a dokumentární kanály a 5 titulů z videotéky měsíčně.
+- **Obsah:** 53 TV programů (FAQ uvádí „50+", [seznam programů Oneplay](/poradna/oneplay-programy-a-kanaly/)): ČT, Nova, Prima, Barrandov, filmové, dětské a dokumentární kanály a 5 titulů z videotéky měsíčně.
 - **Zařízení:** 1 zařízení najednou. Na 3 zařízeních jde sledovat přes Rodinné sledování za 99 Kč.
 - **Aktivace:** automaticky s novým internetem O2, pokud nemáte placený plán Oneplay. Přihlašujete se údaji z Moje O2.
 - **Pozor:** pokud službu delší dobu nepoužíváte, deaktivuje se (podle smluvních podmínek po 30 po sobě jdoucích dnech). Nárok na znovuaktivaci zůstává.

@@ -8,7 +8,7 @@ imageAlt: "Skupina přátel společně sleduje sportovní zápas v televizi"
 imageCredit: "Vitaly Gariev / Pexels"
 ---
 
-Sport na Oneplay se kupuje **výběrem balíčku**, samostatný sportovní doplněk jsme na oficiálních stránkách nenašli. Základní sport (Nova Sport, ČT Sport, Prima Sport) je už v **Komfortu za 199 Kč**, víc kanálů přináší **Extra Sport za 599 Kč** a nejširší nabídku **Maximum za 799 Kč**. Údaje jsou ze 8. 12. 2026.
+Sport na Oneplay se kupuje **výběrem balíčku**, samostatný sportovní doplněk jsme na oficiálních stránkách nenašli. Základní sport (Nova Sport, ČT Sport, Prima Sport) je už v **Komfortu za 199 Kč** (všechny stanice balíčků v přehledu [programy a kanály Oneplay](/poradna/oneplay-programy-a-kanaly/)), víc kanálů přináší **Extra Sport za 599 Kč** a nejširší nabídku **Maximum za 799 Kč**. Údaje jsou ze 8. 12. 2026.
 
 *Odkazy na Oneplay jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka Oneplay. Údaje jsou ze 8. 12. 2026 (oneplay.cz, o2.cz), ceny a kanály se mění.*
 

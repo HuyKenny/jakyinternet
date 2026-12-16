@@ -63,4 +63,4 @@ Na jeden HD proud stačí jednotky Mb/s, doma se ale sčítá víc zařízení, 
 
 ## Vyzkoušet
 
-Nejjistější je ověřit na vlastní televizi. <a href="/go/oneplay/?f=clanek-oneplay-aplikace" rel="sponsored nofollow">Zkušební týden zdarma</a> vám ukáže, jak aplikace běží, a při zrušení v průběhu 7 dnů neplatíte nic. Pokud televize aplikaci nemá, projděte [televizi přes internet](/poradna/televize-pres-internet-jak-na-to/).
+Nejjistější je ověřit na vlastní televizi. <a href="/go/oneplay/?f=clanek-oneplay-aplikace" rel="sponsored nofollow">Zkušební týden zdarma</a> vám ukáže, jak aplikace běží, a při zrušení v průběhu 7 dnů neplatíte nic. Postup registrace popisuje [Oneplay: zkušební doba a aktivace](/poradna/oneplay-zkusebni-doba-a-aktivace/). Pokud televize aplikaci nemá, projděte [televizi přes internet](/poradna/televize-pres-internet-jak-na-to/).

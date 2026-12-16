@@ -41,7 +41,7 @@ Pronajatý modem nebo set-top box vraťte do termínu, který máte ve výpověd
 ## Jak vybrat nového poskytovatele
 
 1. Podívejte se, které sítě u vás lidé skutečně používají a jakou rychlost naměřili: [dostupnost internetu na adrese](/dostupnost-internetu/).
-2. Porovnejte tarify podle ceny za 24 měsíců, ne podle akční ceny: [srovnání tarifů](/srovnani/).
+2. Porovnejte tarify podle ceny za 24 měsíců, ne podle akční ceny: [srovnání tarifů](/srovnani/). Rychlost, pokrytí a hodnocení operátorů vedle sebe ukazuje [srovnání poskytovatelů internetu](/srovnani-poskytovatelu/).
 3. Ověřte si, jestli je tarif bez závazku. Když to nebude fungovat, můžete rychle zase odejít.
 4. Zeptejte se na cenu modemu, instalace a na to, jestli můžete použít vlastní router.
 

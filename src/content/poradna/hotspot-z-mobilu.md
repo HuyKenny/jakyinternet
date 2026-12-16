@@ -49,4 +49,4 @@ Rychlost můžete zjistit [měřením rychlosti](/mereni-rychlosti-internetu/).
 
 ## Hotspot, nebo 5G modem?
 
-Hotspot je pro příležitostné použití. Pokud potřebujete mobilní internet pro celou domácnost, je vhodnější 5G nebo LTE modem. Podívejte se na [5G modem na SIM](/5g-modem-na-sim/) a [5G internet domů](/5g-internet-domu/). Na chatu nebo na venkově řeší problém [internet na vesnici](/poradna/internet-na-vesnici/).
+Hotspot je pro příležitostné použití. Pokud potřebujete mobilní internet pro celou domácnost, je vhodnější 5G nebo LTE modem. Podívejte se na [5G modem na SIM](/5g-modem-na-sim/) a [5G internet domů](/5g-internet-domu/). Na venkově řeší problém [internet na vesnici](/poradna/internet-na-vesnici/), na víkendy mimo domov [připojení na chatě a chalupě](/internet-na-chatu/).

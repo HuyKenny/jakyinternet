@@ -37,7 +37,7 @@ Televize se dnes většinou nekupuje se satelitem nebo kabelem, ale jako služba
 | Lepší.TV Mini | 149 Kč | 1 788 Kč |
 | Oneplay Komfort | 199 Kč | 2 388 Kč |
 
-Chcete-li platit méně nebo nic, podívejte se, jestli televizi nedostanete v balíčku: O2 přidává k internetu Oneplay Mini zdarma. Přehled je v článku [internetová televize zdarma](/poradna/internetova-televize-zdarma/) a podrobné ceny v průvodci [Oneplay: cena a balíčky](/poradna/oneplay-cena-a-balicky/). Všechny televizní tarify seřazené vedle sebe jsou na stránce [internet a televize](/internet-a-televize/).
+Chcete-li platit méně nebo nic, podívejte se, jestli televizi nedostanete v balíčku: O2 přidává k internetu [Oneplay Mini zdarma](/poradna/oneplay-zdarma-k-o2-internetu/). Přehled je v článku [internetová televize zdarma](/poradna/internetova-televize-zdarma/) a podrobné ceny v průvodci [Oneplay: cena a balíčky](/poradna/oneplay-cena-a-balicky/). Všechny televizní tarify seřazené vedle sebe jsou na stránce [internet a televize](/internet-a-televize/).
 
 ## A streamování navíc
 

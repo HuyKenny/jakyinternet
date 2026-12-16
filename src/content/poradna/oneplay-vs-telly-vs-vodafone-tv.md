@@ -8,7 +8,7 @@ imageAlt: "Šťastná rodina sedí na pohovce a sleduje televizi"
 imageCredit: "RDNE Stock project / Pexels"
 ---
 
-Internetových televizí je v Česku víc a ceny začínají zhruba na **149 Kč měsíčně** (Lepší.TV Mini). Oneplay stojí od 199 Kč, Telly od 290 Kč, Vodafone TV+ od 299 Kč a T-Mobile MAGENTA TV od 399 Kč. Která se hodí, záleží na tom, co sledujete. Ceny jsou z **8. 12. 2026** a týkají se běžných cen bez akcí.
+Internetových televizí je v Česku víc a ceny začínají zhruba na **149 Kč měsíčně** (Lepší.TV Mini). Oneplay stojí od 199 Kč (k internetu O2 je [základní Oneplay Mini v ceně](/poradna/oneplay-zdarma-k-o2-internetu/)), Telly od 290 Kč, Vodafone TV+ od 299 Kč a T-Mobile MAGENTA TV od 399 Kč. Která se hodí, záleží na tom, co sledujete. Ceny jsou z **8. 12. 2026** a týkají se běžných cen bez akcí.
 
 *Odkazy na Oneplay jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka Oneplay. Údaje jsou ze 8. 12. 2026 (oneplay.cz, o2.cz), ceny a kanály se mění.*
 

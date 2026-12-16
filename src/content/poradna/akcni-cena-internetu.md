@@ -39,7 +39,7 @@ Akční cena je nejlevnější způsob, jak získat zákazníka. Operátor poč�
 ## Co dělat, když akce skončí
 
 1. **Podívejte se, co platí noví zákazníci.** Pokud je to výrazně méně, zavolejte operátorovi a řekněte si o stejnou cenu. Často ji dostanete na oddělení pro udržení zákazníků.
-2. **Porovnejte konkurenci na své adrese.** [Dostupnost internetu](/dostupnost-internetu/) ukáže, které sítě u vás lidé skutečně používají a jaké rychlosti naměřili.
+2. **Porovnejte konkurenci na své adrese.** [Dostupnost internetu](/dostupnost-internetu/) ukáže, které sítě u vás lidé skutečně používají a jaké rychlosti naměřili. Jak si jednotliví operátoři stojí v měřeních, shrnuje [přehled poskytovatelů](/srovnani-poskytovatelu/).
 3. **Přejděte jinam.** U tarifů bez závazku stačí výpověď s 30denní lhůtou. Postup bez výpadku popisujeme v článku [Jak změnit poskytovatele internetu](/poradna/jak-zmenit-poskytovatele-internetu/).
 
 ## Levnější neznamená horší

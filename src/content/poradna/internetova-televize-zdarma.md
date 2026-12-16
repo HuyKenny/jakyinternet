@@ -16,7 +16,7 @@ Televizi přes internet lze sledovat zdarma a zcela legálně, ale s jedním ome
 
 **Prima+.** Základní verze s reklamou je podle dostupných informací zdarma, vyšší tarify jsou placené. Rozsah (kanály, kvalita obrazu, archiv) se mění, ověřte ho v aplikaci.
 
-**Zkušební doby placených služeb.** Například Oneplay nabízí po registraci zkušební týden zdarma. Na zkoušku stačí, ale hlídejte si konec zkušební doby, aby se nezačalo platit.
+**Zkušební doby placených služeb.** Například Oneplay nabízí po registraci [zkušební týden zdarma](/poradna/oneplay-zkusebni-doba-a-aktivace/). Na zkoušku stačí, ale hlídejte si konec zkušební doby, aby se nezačalo platit.
 
 ## Co zdarma není
 

@@ -8,7 +8,7 @@ imageAlt: "Vysílač mobilní sítě na stožáru proti modré obloze"
 imageCredit: "Ulrick Trappschuh / Pexels"
 ---
 
-Internet bez kabelu máte v zásadě třemi cestami: **mobilní síť** (5G nebo LTE modem), **bezdrátový internet z antény** místního poskytovatele nebo **satelit**. Nejpohodlnější je 5G modem, který stačí zapojit do zásuvky. Kvalita ale závisí na signálu u vás doma, takže si ho před koupí ověřte.
+Internet bez kabelu máte v zásadě třemi cestami: **mobilní síť** (5G nebo LTE modem), **bezdrátový internet z antény** místního poskytovatele nebo **satelit**. Nejpohodlnější je 5G modem, který stačí zapojit do zásuvky. Kvalita ale závisí na signálu u vás doma, takže si ho před koupí ověřte. Na sezónní bydlení se podívejte na [možnosti internetu na chatu](/internet-na-chatu/).
 
 ## Přehled možností
 
