@@ -8,27 +8,27 @@ imageAlt: "Muž sedí na pohovce a sleduje televizi"
 imageCredit: "Andrea Piacquadio / Pexels"
 faq:
   - q: "Jak aktivovat Oneplay zkoušku na 7 dní?"
-    a: "Zvolte Vyzkoušet na 7 dní, zadejte e-mail a telefon a služba se aktivuje hned po objednávce. Pak se přihlaste v aplikaci nebo na webu. Televizi přidáte ve správě zařízení, postup s kódem na obrazovce se u značek liší, řiďte se pokyny v aplikaci."
+    a: "Zvolte Vyzkoušet na 7 dní, vyplňte e-mail a telefon a zadejte platební kartu. Zkouška běží 168 hodin od aktivace. Pak se přihlaste v aplikaci nebo na webu. Televizi přidáte ve správě zařízení, postup s kódem na obrazovce se u značek liší, řiďte se pokyny v aplikaci."
   - q: "Je Oneplay na 7 dní opravdu zdarma?"
-    a: "Ano, při zrušení v průběhu 7 dnů se platí 0 Kč. Zda zkouška vyžaduje platební kartu, jsme na stránkách neověřili, podmínky si před objednáním přečtěte."
+    a: "Ano, pokud zkoušku zrušíte nejpozději hodinu před koncem, předplatné se nestrhne. K aktivaci je potřeba karta. Banka může dočasně zablokovat malou částku kvůli ověření karty."
   - q: "Co se stane po 7 dnech zkoušky?"
-    a: "Když nic neuděláte, služba přejde na Komfort za 199 Kč. Když zrušíte před koncem, neplatíte nic. Když zvolíte vyšší balíček, platíte jeho cenu. Dejte si připomínku na 6. den."
+    a: "Pokud zkoušku nezrušíte nejpozději hodinu před koncem, automaticky se aktivuje Komfort za 199 Kč na 30 dní. Pokud nechcete pokračovat, nastavte si připomínku na 6. den."
   - q: "Jak zrušit zkoušku Oneplay?"
     a: "Přímé předplatné se ruší na webu oneplay.cz (ne v aplikaci): profil, Správa služeb a platby, Zrušit Plán, nejméně 1 hodinu před koncem období. Zkoušku z O2 zrušíte v Moje O2. Podrobně: <a href=\"/poradna/jak-zrusit-oneplay/\">jak zrušit Oneplay</a>."
 ---
 
-Oneplay nabízí **7 dní zdarma bez závazku**. Zkouška se po týdnu automaticky změní na **Komfort za 199 Kč měsíčně, pokud ji nezrušíte**. Zrušit lze kdykoli, při zrušení v průběhu 7 dnů se nic neplatí. Údaje jsou z oneplay.cz a o2.cz ze **8. 12. 2026**.
+Oneplay nabízí **7 dní zdarma (168 hodin od aktivace)**. Potřebujete platební kartu. Pokud nechcete pokračovat, **zrušte zkoušku nejpozději hodinu před koncem**. Jinak se automaticky aktivuje **Komfort za 199 Kč na 30 dní**. Viz [oficiální podmínky zkoušky](https://www.oneplay.cz/faq/24-sluzba-a-plany-predplatneho/225-jak-funguje-aktivace-oneplay-na-zkousku).
 
 *Odkazy na Oneplay jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka Oneplay. Údaje jsou ze 8. 12. 2026 (oneplay.cz, o2.cz), ceny a kanály se mění.*
 
 ## Co je ve zkoušce
 
-Zhruba 60 kanálů a 1 zařízení najednou. Po 7 dnech se zkouška změní na Komfort (68–72 kanálů, videotéka s více než 2 000 filmy a pořady). Přehled balíčků a cen: [Oneplay cena a balíčky](/poradna/oneplay-cena-a-balicky/).
+Vyzkoušet můžete videotéku a přehrávání na jednom zařízení. [Přehled plánů Oneplay](https://www.oneplay.cz/faq/59-plany-predplatneho/209-jake-plany-predplatneho-oneplay-nabizi) u zkoušky uvádí omezení televizního vysílání a sportu. Pokud vám jde o konkrétní stanici nebo zápas, ověřte dostupnost v placeném plánu. Přehled balíčků a cen: [Oneplay cena a balíčky](/poradna/oneplay-cena-a-balicky/).
 
 ## Jak zkoušku aktivovat
 
 1. Otevřete <a href="/go/oneplay/?f=clanek-oneplay-zkouska" rel="sponsored nofollow">Oneplay</a> a zvolte **Vyzkoušet na 7 dní**.
-2. Zadejte e-mail a telefon.
+2. Vyplňte e-mail a telefon a zadejte platební kartu v platební bráně.
 3. Služba se aktivuje hned po objednávce.
 4. Přihlaste se v aplikaci nebo na webu.
 
@@ -42,8 +42,8 @@ Po přihlášení se televize přidá ve správě zařízení. Podporované jsou
 
 | Co uděláte | Výsledek |
 |---|---|
-| Nic | služba přejde na Komfort za 199 Kč |
-| Zrušíte před koncem | neplatíte nic |
+| Nezrušíte včas | automaticky se aktivuje Komfort za 199 Kč na 30 dní |
+| Zrušíte nejpozději hodinu před koncem | předplatné se nestrhne |
 | Zvolíte vyšší balíček | platíte jeho cenu |
 
 Nejbezpečnější je si hned po aktivaci **dát do kalendáře připomínku** na 6. den.
@@ -54,12 +54,12 @@ Přímé předplatné se ruší na webu oneplay.cz (ne v aplikaci): profil, **Sp
 
 ## Je zkouška opravdu zdarma
 
-Ano, při zrušení v průběhu 7 dnů se platí 0 Kč. Zda zkouška vyžaduje platební kartu, jsme na stránkách neověřili, podmínky si před objednáním přečtěte.
+Ano, pokud zkoušku zrušíte nejpozději hodinu před koncem, předplatné se nestrhne. K aktivaci je potřeba karta. Banka může dočasně zablokovat malou částku kvůli ověření karty.
 
 ## Co sledovat ve zkoušce
 
-1. **Kanály:** jsou tam vaše stanice? Porovnejte s [přehledem kanálů](/poradna/oneplay-programy-a-kanaly/).
-2. **Sport:** základní je v Komfortu, víc v [Extra Sportu a Maximu](/poradna/oneplay-sport-kanaly-a-cena/).
+1. **Kanály:** pokud hledáte konkrétní stanici, ověřte ji v placených plánech podle [přehledu kanálů](/poradna/oneplay-programy-a-kanaly/).
+2. **Sport:** na živý zápas se zkouškou nespoléhejte. Přenosy si ověřte v placených plánech [Extra Sport a Maximum](/poradna/oneplay-sport-kanaly-a-cena/).
 3. **Kvalita:** obraz a Wi-Fi. Pokud se zasekává, viz [televize přes internet](/poradna/televize-pres-internet-jak-na-to/).
 
 Kdo má jistotu, může <a href="/go/oneplay/?f=clanek-oneplay-zkouska" rel="sponsored nofollow">začít zkušební týden hned</a>.
