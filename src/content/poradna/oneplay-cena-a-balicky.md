@@ -8,7 +8,7 @@ imageAlt: "Popcorn u televize při sledování seriálu doma"
 imageCredit: "Stefan Coders / Pexels"
 faq:
   - q: "Kolik stojí Oneplay?"
-    a: "Komfort stojí 199 Kč měsíčně, Extra Zábava 399 Kč, Extra Sport 599 Kč a Maximum 799 Kč. První týden je zdarma, poté se zkouška automaticky mění na Komfort. Údaje jsou z oficiálních webů."
+    a: "Komfort stojí 199 Kč, Extra Zábava 399 Kč, Extra Sport 599 Kč a Maximum 799 Kč, vždy za 30 dní. K aktivaci zkoušky na 7 dní potřebujete platební kartu. Bez zrušení nejpozději hodinu před koncem se automaticky aktivuje Komfort za 199 Kč na 30 dní."
   - q: "Kolik zařízení v ceně má Oneplay?"
     a: "V Komfortu, Extra Zábavě a Extra Sportu 1 zařízení najednou, v Maximu 3. Rodinné sledování za 99 Kč na 30 dní přidá až 3 zařízení a 5 profilů."
   - q: "Kolik stojí Oneplay Mini?"
@@ -17,7 +17,7 @@ faq:
     a: "Na české stanice a filmy stačí Komfort, rodinám se hodí Extra Zábava, fanouškům sportu Extra Sport a kdo chce všechno včetně Premier League, vybere Maximum. Podrobné srovnání: <a href=\"/recenze/oneplay/\">recenze Oneplay</a>."
 ---
 
-Oneplay stojí od **199 Kč měsíčně** (Komfort) do **799 Kč měsíčně** (Maximum). Mezi tím jsou Extra Zábava za 399 Kč a Extra Sport za 599 Kč. Nejdřív si můžete vyzkoušet 7 dní zdarma ([jak zkušební doba a aktivace fungují](/poradna/oneplay-zkusebni-doba-a-aktivace/)). Závazek stránky Oneplay neuvádějí, platí se po 30 dnech a službu lze zrušit. Níže je přehled, co dostanete za kolik.
+Oneplay stojí od **199 Kč měsíčně** (Komfort) do **799 Kč měsíčně** (Maximum). Mezi tím jsou Extra Zábava za 399 Kč a Extra Sport za 599 Kč. Oneplay můžete nejdřív vyzkoušet na 7 dní zdarma s platební kartou ([jak zkušební doba a aktivace fungují](/poradna/oneplay-zkusebni-doba-a-aktivace/)). Závazek stránky Oneplay neuvádějí, platí se po 30 dnech a službu lze zrušit. Níže je přehled, co dostanete za kolik.
 
 *Odkazy na Oneplay jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka Oneplay. Údaje jsou ze 8. 12. 2026 (oneplay.cz, o2.cz), ceny a kanály se mění.*
 
@@ -25,7 +25,7 @@ Oneplay stojí od **199 Kč měsíčně** (Komfort) do **799 Kč měsíčně** (
 
 | Balíček | Cena měsíčně | Kanály | Pro koho |
 |---|---|---|---|
-| Na zkoušku | 0 Kč na 7 dní | zhruba 60 | vyzkoušet, než začnete platit |
+| Na zkoušku | 0 Kč na 7 dní | omezená nabídka | vyzkoušet aplikaci a videotéku |
 | **Komfort** | 199 Kč | 68–72 | základ: české stanice, filmy a pořady |
 | **Extra Zábava** | 399 Kč | 109–113 | rodiny, dětské a dokumentární kanály, víc sportu |
 | **Extra Sport** | 599 Kč | 106–113 | fanoušci sportu |
@@ -52,7 +52,7 @@ Zákazníci s mobilním tarifem O2 Spolu mají podle O2 slevy: Extra Zábava 349
 
 ## Zkouška na 7 dní
 
-Na zkoušku stačí e-mail a telefon. Po 7 dnech se služba automaticky změní na Komfort za 199 Kč, **pokud ji nezrušíte**. Kdo nechce platit, musí zrušit včas, postup je v článku [jak zrušit Oneplay](/poradna/jak-zrusit-oneplay/). Pokud chcete začít, <a href="/go/oneplay/?f=clanek-oneplay-cena" rel="sponsored nofollow">vyzkoušejte Oneplay na jeho webu</a>.
+Zkouška trvá 7 dní (168 hodin) a k aktivaci potřebujete platební kartu. Pokud nechcete pokračovat, zrušte ji na Oneplay.cz nejpozději hodinu před koncem. Jinak se automaticky aktivuje plán Komfort za 199 Kč na 30 dní. Podrobnosti uvádí [nápověda Oneplay](https://www.oneplay.cz/faq/24-sluzba-a-plany-predplatneho/225-jak-funguje-aktivace-oneplay-na-zkousku). Postup najdete v článku [jak zrušit Oneplay](/poradna/jak-zrusit-oneplay/). Pokud chcete začít, <a href="/go/oneplay/?f=clanek-oneplay-cena" rel="sponsored nofollow">vyzkoušejte Oneplay na jeho webu</a>.
 
 ## Je Oneplay levný?
 
@@ -63,7 +63,7 @@ Záleží na srovnání. Komfort je cenově v pásmu základních internetových
 | Otázka | Odpověď |
 |---|---|
 | Nejlevnější placený balíček? | Komfort, 199 Kč měsíčně |
-| Je zkouška zdarma? | Ano, 7 dní, pak Komfort, pokud nezrušíte |
+| Je zkouška zdarma? | Ano, 7 dní s kartou. Zrušte ji nejpozději hodinu před koncem, jinak se aktivuje Komfort za 199 Kč na 30 dní. |
 | Je závazek? | Stránky ho neuvádějí, platí se po 30 dnech |
 | Víc zařízení? | Rodinné sledování 99 Kč, nebo Maximum |
 | Kde objednat? | <a href="/go/oneplay/?f=clanek-oneplay-cena" rel="sponsored nofollow">na webu Oneplay</a> |
