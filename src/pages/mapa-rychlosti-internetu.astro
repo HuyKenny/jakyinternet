@@ -1,0 +1,26 @@
+---
+import Tool from '../layouts/Tool.astro';
+import AddressMap from '../islands/AddressMap';
+import {providers,coverage,monthName} from '../lib/data';
+const m=coverage.meta.months;
+---
+<Tool title="Mapa rychlosti internetu podle adresy" description="Zadejte adresu nebo obec. Na mapě uvidíte skutečně naměřené rychlosti stahování jednotlivých sítí v okolí, počet testů i sousední lokality.">
+  <AddressMap names={Object.fromEntries(providers.map(p=>[p.id,p.name]))} client:load/>
+  <div class="narrow prose">
+    <h2>Jak mapu číst</h2>
+    <p>Každé pole má rozměr 1 × 1 km. Klepněte na něj a zobrazí se sítě s měřeními. Číslo v poli je medián hodnot jednotlivých sítí vážený počtem testů. Když vyberete jedinou síť, uvidíte přímo její medián. Výsledky ovlivňuje zvolený tarif, domácí Wi-Fi i to, kdo test spustil.</p>
+    <p>Hodnoty vycházejí z otevřených dat <a href="https://nettest.ctu.gov.cz/cs/Opendata">ČTÚ NetTest (CC BY 4.0)</a> za období {monthName(m[0])} až {monthName(m.at(-1)!)}. Měření v okolí nedokazuje dostupnost přípojky v konkrétním domě. <a href="/mereni-rychlosti-internetu/">Změřte vlastní rychlost</a>.</p>
+  </div>
+</Tool>
+<style is:global>
+.speed-grid{position:relative;display:grid;aspect-ratio:1;grid-auto-rows:1fr;isolation:isolate;background:#e8eff4;border:1px solid #91aac5;border-radius:8px;overflow:hidden}
+.speed-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.speed-grid button{position:relative;border:1px solid #0a326144;cursor:pointer;padding:0;display:grid;place-items:center;min-width:0}
+.speed-grid button[aria-pressed=true],.speed-grid button:hover{box-shadow:inset 0 0 0 3px #091c38}
+.speed-grid button:focus-visible{outline:3px solid #002784;outline-offset:-5px}
+.speed-grid button span{font-size:clamp(.65rem,1.3vw,1.03rem);font-weight:800;line-height:1.55;border-radius:4px;padding-inline:4px;color:#fff;box-shadow:0 0 0 1px #fffd}
+.speed-grid button.origin:before{content:'';position:absolute;top:3%;left:50%;transform:translateX(-50%);width:10%;min-width:6px;max-width:14px;aspect-ratio:1;border-radius:100%;background:#ffe04d;box-shadow:0 0 0 2px #091c38}
+.legend-bar{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:.84rem;margin:10px 0}
+.legend-bar i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.tools .tool-search-row>label{max-width:100%}
+</style>

@@ -1,0 +1,11 @@
+---
+import Savings from '../islands/Savings';
+import {clientProviders,internetTariffs,regional} from '../lib/data';
+const {compare=false}=Astro.props;
+---
+<Savings client:load compare={compare} initial={internetTariffs} providers={clientProviders()} regional={regional}/>
+<div class="narrow prose">
+  <h2>Co zahrnout do výpočtu</h2>
+  <p>Pokud máte slevu na celý balíček služeb, spočítejte i to, o kolik se po odchodu změní cena telefonu nebo televize. Do nákladů na přechod patří například jednorázový doplatek zařízení či souběh dvou připojení. Instalaci nového tarifu už zahrnuje jeho cena.</p>
+  <p>Částky zůstávají ve vašem prohlížeči. Za některé objednávky můžeme získat provizi. <a href="/jak-srovnavame/#naklady">Jak počítáme ceny</a></p>
+</div>

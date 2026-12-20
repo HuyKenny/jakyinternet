@@ -20,11 +20,12 @@
    "included": true
   },
   "note": "Podle adresy po DSL, nebo přes 5G/4G. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=57",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "ve výši 200 Kč",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-max-50",
@@ -47,11 +48,12 @@
    "included": true
   },
   "note": "Podle adresy po DSL, nebo přes 5G/4G. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=57",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "ve výši 200 Kč",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-max-100",
@@ -74,11 +76,12 @@
    "included": true
   },
   "note": "Podle adresy po DSL, nebo přes 5G/4G. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=57",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "ve výši 200 Kč",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-max-250",
@@ -101,11 +104,12 @@
    "included": true
   },
   "note": "Podle adresy po DSL, nebo přes 5G/4G. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=57",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "ve výši 200 Kč",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-max-500",
@@ -128,11 +132,12 @@
    "included": true
   },
   "note": "Podle adresy po DSL, nebo přes 5G/4G. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=57",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "ve výši 200 Kč",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-opticky-250",
@@ -155,11 +160,12 @@
    "included": true
   },
   "note": "Akční cena platí pro objednávky do 31. 12. 2026. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=58",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "50 Kč u O2 Internet Optický 250",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-opticky-500",
@@ -182,11 +188,12 @@
    "included": true
   },
   "note": "Akční cena platí pro objednávky do 31. 12. 2026. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=58",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "150 Kč u O2 Internet Optický 500",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-opticky-1000",
@@ -209,11 +216,12 @@
    "included": true
   },
   "note": "Akční cena platí pro objednávky do 31. 12. 2026. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=58",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "200 Kč u O2 Internet Optický 1000",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-opticky-2000",
@@ -236,11 +244,12 @@
    "included": true
   },
   "note": "Akční cena platí pro objednávky do 31. 12. 2026. Se slevou O2 Spolu o 100 Kč méně.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=58",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "500 Kč u O2 Internet Optický 2000",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-kabelovy-100",
@@ -284,11 +293,12 @@
    "included": true
   },
   "note": "Jen v domech s kabelovým rozvodem, který O2 využívá.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=58",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "50 Kč u O2 Internet Kabelový 300",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "o2-kabelovy-500",
@@ -310,11 +320,12 @@
    "included": true
   },
   "note": "Jen v domech s kabelovým rozvodem, který O2 využívá.",
-  "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
+  "source": "https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-12.-2026/Cenik_zakladnich_sluzeb_01_12_2026.pdf#page=58",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "promoText": "150 Kč u O2 Internet Kabelový 500",
-  "installFee": 0
+  "installFee": 0,
+  "promoUntil": "2026-12-31"
  },
  {
   "id": "tm-fiber-250",
@@ -334,14 +345,16 @@
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemPromo": {
    "price": 1,
    "months": 12
   },
   "modemMonthly": 75,
-  "feeSource": "https://www.t-mobile.cz/internet-modemy"
+  "feeSource": "https://www.t-mobile.cz/internet-modemy",
+  "promoUntil": "2026-12-31",
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-fiber-500",
@@ -361,14 +374,16 @@
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemPromo": {
    "price": 1,
    "months": 12
   },
   "modemMonthly": 75,
-  "feeSource": "https://www.t-mobile.cz/internet-modemy"
+  "feeSource": "https://www.t-mobile.cz/internet-modemy",
+  "promoUntil": "2026-12-31",
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-fiber-1000",
@@ -388,14 +403,16 @@
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemPromo": {
    "price": 1,
    "months": 12
   },
   "modemMonthly": 75,
-  "feeSource": "https://www.t-mobile.cz/internet-modemy"
+  "feeSource": "https://www.t-mobile.cz/internet-modemy",
+  "promoUntil": "2026-12-31",
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-fiber-2000",
@@ -415,14 +432,16 @@
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemPromo": {
    "price": 1,
    "months": 12
   },
   "modemMonthly": 75,
-  "feeSource": "https://www.t-mobile.cz/internet-modemy"
+  "feeSource": "https://www.t-mobile.cz/internet-modemy",
+  "promoUntil": "2026-12-31",
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-cable-250",
@@ -444,7 +463,8 @@
   "modemPromo": {
    "price": 1,
    "months": 12
-  }
+  },
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-cable-500",
@@ -466,7 +486,8 @@
   "modemPromo": {
    "price": 1,
    "months": 12
-  }
+  },
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-cable-1000",
@@ -488,7 +509,8 @@
   "modemPromo": {
    "price": 1,
    "months": 12
-  }
+  },
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-cable-2000",
@@ -510,7 +532,8 @@
   "modemPromo": {
    "price": 1,
    "months": 12
-  }
+  },
+  "modemUntil": "2026-12-31"
  },
  {
   "id": "tm-xdsl-20",
@@ -686,7 +709,7 @@
   "source": "https://www.vodafone.cz/internet/internet-250mb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0
  },
  {
@@ -708,7 +731,7 @@
   "source": "https://www.vodafone.cz/internet/internet-500mb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0
  },
  {
@@ -729,7 +752,7 @@
   "source": "https://www.vodafone.cz/internet/internet-1gb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemMonthly": 100
  },
@@ -751,7 +774,7 @@
   "source": "https://www.vodafone.cz/internet/internet-2gb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemMonthly": 120
  },
@@ -790,7 +813,7 @@
   "source": "https://www.poda.cz/internet/opticky-internet-do-bytu/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemMonthly": 90,
   "feeSource": "https://www.poda.cz/internet/wifi-max/"
@@ -817,7 +840,7 @@
   "note": "Internet s televizí, víc než 160 kanálů.",
   "source": "https://www.poda.cz/internet/opticky-internet-do-bytu/",
   "commitment": 0,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemMonthly": 90,
   "feeSource": "https://www.poda.cz/internet/wifi-max/"
@@ -840,7 +863,7 @@
   "source": "https://www.poda.cz/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07",
+  "verified": "2026-12-20",
   "installFee": 0,
   "modemMonthly": 0
  },

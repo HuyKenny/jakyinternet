@@ -7,7 +7,8 @@ export const TECH_SHORT: Record<string, string> = { optika: 'Optika', kabel: 'Ka
 export const kc = (n: number) => n.toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč';
 export const mbps = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString('cs-CZ')} Gb/s` : `${n} Mb/s`);
 
-import { cost24, fullCost24 } from '../lib/costs';
+import { tradeoffs, missingFees } from '../lib/advice';
+import { cost24, fullCost24, monthly24 } from '../lib/costs';
 export { cost24 } from '../lib/costs';
 
 function czDate(iso: string) {
@@ -38,6 +39,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
 }) {
   const total = cost24(t);
   const combined = fullCost24(t);
+  const {benefits, limits} = tradeoffs(t);
   const go = `/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from)}`;
   const [sv, su] = t.down ? speedParts(t.down) : ['', ''];
   const facts: string[] = [];
@@ -68,23 +70,35 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
         <div class="tcard-speed"><strong>{t.tv.channels}<small>kanálů</small></strong></div>
       ) : null}
       <div class="tcard-price">
-        {t.price == null && !t.promo ? (
+        {combined!=null && t.tech!=='iptv' ? <>
+          <div class="price">{kc(monthly24(t)!)}<small> / měs. v průměru</small></div>
+          <div class="after">Za 24 měsíců s modemem a instalací <b>{kc(combined)}</b></div>
+          <div class="after">Samotný tarif {t.promo?kc(t.promo.price)+' na '+t.promo.months+' měs., pak ':''}{t.price==null?'dle adresy':kc(t.price)+' měsíčně'}</div>
+          <a class="offer-average" href={'/kalkulacka-ceny-internetu/?tarif='+t.id}>Rozpis ceny za 2 roky →</a>
+        </> : t.price == null && !t.promo ? (
           <>
             <div class="ask">Cena podle adresy</div>
             <div class="after">Poskytovatel ji ukáže po zadání adresy.</div>
           </>
         ) : (
           <>
-            <div class="price">{kc(t.promo ? t.promo.price : t.price!)}<small> /měs.</small></div>
+            <div class="price">{kc(t.promo ? t.promo.price : t.price!)}<small> / měs.{t.tech!=='iptv'?' za tarif':''}</small></div>
             {t.promo && <div class="after">prvních {t.promo.months} měs., pak <b>{t.price != null ? kc(t.price) : 'cena dle adresy'}</b></div>}
-            {combined != null && <div class="after">S modemem a instalací za 2 roky <b>{kc(combined)}</b></div>}
-            {total != null && <span class="total">Samotný tarif za 2 roky: {kc(total)}</span>}
+            {total != null && <span class="total">Samotný tarif za 2 roky {kc(total)}</span>}
           </>
         )}
+        {t.tech!=='iptv' && combined==null && <div class="after">Pro průměr chybí {missingFees(t)}.
+          <br/><a href={'/kalkulacka-ceny-internetu/?tarif='+t.id}>Doplnit poplatky →</a></div>}
       </div>
-      {t.tech !== 'iptv' && <div style={{padding:'6px 22px 0'}} class="small"><a href={'/kalkulacka-ceny-internetu/?tarif=' + t.id}>{combined == null ? 'Doplnit poplatky' : 'Rozpis ceny'} za 2 roky →</a></div>}
       <ul class="checks">{facts.map((f) => <li>{f}</li>)}</ul>
       {t.note && <p class="small muted" style={{ padding: '10px 22px 0', margin: 0 }}>{t.note}</p>}
+      <details class="pros-cons">
+        <summary>Výhody a nevýhody</summary>
+        <b>Výhody</b>
+        {benefits.map(x=><p>{x}</p>)}
+        <b>Na co si dát pozor</b>
+        {limits.map(x=><p>{x}</p>)}
+      </details>
       <div class="tcard-cta">
         <a class="btn btn-primary btn-block" href={go} rel="sponsored nofollow noopener" target="_blank" data-go={p.id} data-rec={rec ? '1' : partner ? 'p' : undefined}>
           {t.price == null ? 'Ověřit cenu' : t.tech === 'iptv' ? 'Vyzkoušet televizi' : 'Ověřit dostupnost'} · {p.name}

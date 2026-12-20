@@ -1,0 +1,15 @@
+---
+import Tool from '../layouts/Tool.astro';
+import SpeedTest from '../islands/SpeedTest';
+---
+<Tool title="Test internetu pro hraní a streaming" description="Změřte ping, kolísání odezvy a rychlost v obou směrech. Zjistěte, jak připojení zvládá online hry, cloudové hraní, sledování 4K videa a vlastní vysílání.">
+  <p>Test přenese přes Cloudflare přibližně 32 MB dat. Na velmi rychlých linkách může krátké měření maximální rychlost podhodnotit. Před spuštěním zastavte stahování a pozastavte ostatní streamy.</p>
+  <SpeedTest client:load mode="quality"/>
+  <div class="narrow prose">
+    <h2>Jak číst výsledky</h2>
+    <p>U běžných her hodnotíme jako příznivou kombinaci odezvy do 40 ms a kolísání do 10 ms. Nad 80 ms nebo při kolísání přes 20 ms upozorníme na možná zpoždění. Jsou to naše orientační hranice. Ztrátu paketů ani spojení s konkrétním herním serverem zde nehodnotíme.</p>
+    <p>Pro cloudové hraní ve Full HD porovnáváme výsledek s 25 Mb/s a odezvou pod 80 ms podle <a href="https://www.nvidia.com/cs-cz/geforce-now/system-reqs/">požadavků GeForce NOW</a>. Pro video počítáme podle <a href="https://help.netflix.com/cs/node/306">doporučení Netflixu</a> s 3 Mb/s pro HD, 5 Mb/s pro Full HD a 15 Mb/s pro 4K na jeden stream.</p>
+    <p>U vlastního vysílání porovnáváme naměřenou rychlost odesílání s modelovým datovým tokem 6 Mb/s. Od 10 Mb/s počítáme s rezervou. Obraz může ovlivnit i nastavení enkodéru a zátěž počítače.</p>
+    <p><a href="/ping-test/">Test odezvy</a> · <a href="/kalkulacka-pokryti-wifi/">Pokrytí domácí Wi-Fi</a></p>
+  </div>
+</Tool>

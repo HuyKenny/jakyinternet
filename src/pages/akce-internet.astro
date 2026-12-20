@@ -1,0 +1,24 @@
+---
+import Tool from '../layouts/Tool.astro';
+import Promotions from '../islands/Promotions';
+import { internetTariffs,clientProviders } from '../lib/data';
+import { pragueDay } from '../lib/costs';
+---
+<Tool title="Aktuální akce operátorů na domácí internet" description="Porovnejte slevy na domácí internet podle poskytovatele a technologie. Zkontrolujte cenu po akci, délku slevy a náklady za dva roky.">
+  <Promotions initial={internetTariffs.filter(t=>t.promo)} providers={clientProviders()} day={pragueDay()} client:load/>
+  <div class="prose narrow">
+    <h2>Kolik na akci skutečně ušetříte?</h2>
+    <p>Sleva za službu je rozdíl mezi běžným a akčním paušálem za všechny zvýhodněné měsíce. Skutečná úspora proti vašemu tarifu se může lišit. Zohledněte také pronájem modemu, cenu instalace a případné náklady na změnu.</p>
+    <p>U časově omezených akcí hlídáme poslední den objednávky. Nabídky bez známého data ukončení zobrazujeme v přehledu 30 dnů od poslední kontroly. Poskytovatel může změnit nabídku dříve. Před objednáním ověřte dostupnost technologie a nárok na akci na své adrese.</p>
+    <p><a href="/kalkulacka-uspory-internetu/">Spočítat úsporu</a> · <a href="/historie-cen-internetu/">Historie cen</a></p>
+  </div>
+</Tool>
+<style is:global>
+.promo-item {display:grid;grid-template-columns:1.3fr 1fr 1fr auto;align-items:center;gap:6px 24px;padding:20px 0;border-top:1px solid var(--line-2)}
+.promo-item h3 {margin:0;font-size:1.08rem}
+.promo-item small {display:block;margin-top:3px;color:var(--ink-2)}
+.promo-item b {color:var(--blue);font-size:1.14rem}
+.tools .promo-item details {grid-column:1/-1;border:none;padding-block:4px;font-size:.93rem}
+@media(max-width:980px){.promo-item {grid-template-columns:1fr 1fr;gap:15px}}
+@media(max-width:590px){.promo-item {grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>

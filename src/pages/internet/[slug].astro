@@ -20,10 +20,11 @@ const ts = tariffsIn(o);
 const locals = localIsps(o);
 const months = coverage.meta.months;
 const period = `${monthName(months[0])} – ${monthName(months[months.length - 1])}`;
-const bars = cov.p.slice(0, 10);
+const qualified = cov.p.filter(p=>p.n>=10 && p.down>0).sort((a,b)=>b.down-a.down || b.n-a.n || (providerById[a.id!]?.name||a.name||'').localeCompare(providerById[b.id!]?.name||b.name||'','cs'));
+const bars = (qualified.length>1 ? qualified : cov.p).slice(0, 10);
 const maxDown = Math.max(...bars.map((b) => b.down), 1);
-const solid = cov.p.filter((p) => p.n >= 10);
-const fastest = (solid.length ? solid : cov.p).reduce((a, b) => (b.down > a.down ? b : a), cov.p[0]);
+
+const fastest = qualified.length>1 ? qualified[0] : undefined;
 const fastestName = fastest ? (fastest.id ? providerById[fastest.id].name : fastest.name) : '';
 const most = cov.p[0];
 const mostName = most ? (most.id ? providerById[most.id].name : most.name) : '';
@@ -96,7 +97,8 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
   <section class="section alt">
     <div class="wrap split">
       <div class="card">
-        <h2 style="font-size:1.35rem">Naměřené rychlosti podle sítě</h2>
+        <h2 style="font-size:1.35rem">{qualified.length>1?'Žebříček sítí podle rychlosti':'Naměřené rychlosti podle sítě'}</h2>
+        {qualified.length>1 && <p class="small">Řadíme podle mediánu stahování, alespoň 10 měření na síť. <a href={'/zebricek-poskytovatelu/?obec='+o.kod}>Porovnat i odesílání →</a></p>}
         <p class="small muted">Medián rychlosti stahování z měření ČTÚ NetTest, {period}. Měří se i přes Wi-Fi a s levnějšími tarify, takže tarif umí víc.</p>
         <div class="mbars" style="margin-top:16px">
           {bars.map((b) => {

@@ -1,0 +1,77 @@
+.partner-deals {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.partner-deals article {display:grid;gap:15px;align-content:space-between;padding-inline:clamp(14px,2.25vw,34px);border-left:1px solid #d5deeb}
+.partner-deals article:first-child {padding-left:0;border:0}
+.partner-deals article:last-child {padding-right:0}
+.offer-id h3 {display:flex;align-items:center;gap:10px;font-size:clamp(1.07rem,1.54vw,1.35rem);letter-spacing:-.03em;margin:0 0 8px}
+.offer-id img {object-fit:contain;flex:none;border-radius:5px}
+.partner-deals p {margin:0;color:var(--ink-2);line-height:1.4}
+.offer-cost b {font-weight:800;font-size:clamp(1.7rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.03em}
+.offer-cost small {font-size:1rem;font-weight:600;letter-spacing:0}
+.offer-cost .ask-price {font-size:clamp(1.2rem,1.85vw,1.55rem);line-height:1.45}
+.offer-cost p {font-size:.87rem;margin-top:4px}
+.partner-deals .btn {color:var(--blue);border:1.5px solid var(--blue);height:44px;padding:0 14px;justify-content:space-between}
+.partner-deals .btn:hover {background:var(--blue);color:white;text-decoration:none}
+@media(max-width:1040px){
+  .partner-deals {grid-template-columns:1fr 1fr;row-gap:30px}
+  .partner-deals article:nth-child(odd){padding-left:0;border:0}
+  .partner-deals article:nth-child(even){padding-right:0}
+}
+@media(max-width:620px){
+  .partner-deals {grid-template-columns:1fr;gap:0}
+  .partner-deals article:nth-child(n){border:0;border-bottom:1px solid var(--line-2);padding:16px 0;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+  .partner-deals article:first-child {padding-top:0}
+  .partner-deals .btn {grid-column:1/-1;height:39px}
+  .offer-id h3 {font-size:1rem;gap:6px;margin-bottom:3px}
+  .offer-id img{width:30px;height:30px}
+  .offer-cost{text-align:right}
+  .offer-cost b{font-size:1.36rem}
+  .offer-cost .ask-price{font-size:1.06rem}
+  .offer-cost small,.partner-deals p{font-size:.8rem;text-wrap:pretty}
+}
+.pros-cons {margin:14px 22px 0;font-size:.88rem}
+.pros-cons summary,.city-partners summary {cursor:pointer;color:var(--blue);font-weight:730}
+.pros-cons b {display:block;margin:10px 0 2px;color:#096741}
+.pros-cons b:last-of-type {color:#92400e}
+.pros-cons p {margin:4px 0;line-height:1.42}
+.as-rows .pros-cons {grid-column:1/3}
+.profile-bar,.profile-tabs,.location-links,.home-quick,.location-pick {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-bar {justify-content:space-between;margin:-6px 0 26px}
+.profile-tabs button,.location-pick {border-radius:6px;padding:8px 14px;border:1px solid #c9d6ec;background:white;font-size:.95rem;font-weight:660;cursor:pointer}
+.profile-tabs button:hover,.location-pick:hover {background:#f1f6ff}
+.profile-tabs button[aria-pressed=true] {color:white;background:var(--blue);border-color:var(--blue)}
+.location-pick {color:var(--blue)}
+.location-form {margin:-8px 0 22px;background:#eef5ff;padding:18px;border-radius:7px}
+.location-form p,.selection-info {font-size:.92rem}
+.offer-average {color:var(--blue);font-size:.88rem;margin-top:5px;display:inline-block;font-weight:670}
+.home-quick,.location-links {gap:8px 24px;font-size:.94rem;margin-top:16px}
+.location-links {margin-block:14px}
+.location-links a{font-weight:650}
+.evidence {display:inline-block;padding:3px 7px;background:#eef2fa;border-radius:4px;color:#334662;font-weight:680;line-height:1.3}
+.evidence.near {color:#055b3d;background:#dcf6e8}
+.city-partners {margin:18px 0 25px;border:1px solid var(--line-2);border-radius:8px;padding:14px 18px}
+.city-partners>p {font-size:.9rem;color:var(--ink-2);margin:8px 0 16px}
+.compact-deals article {padding-inline:15px;gap:10px}
+.compact-deals .offer-id h3 {font-size:1.1rem}
+.compact-deals .offer-cost b {font-size:1.3rem}
+.compact-deals .offer-cost small {font-size:.82rem}
+.local-choice {background:#f1f7ff;border:2px solid #154ab6;padding:22px;border-radius:10px;display:grid;grid-template-columns:1fr minmax(210px,30%);gap:24px;margin-top:16px;align-items:center}
+.local-choice h3 {font-size:1.38rem;margin-block:6px}
+.local-choice p {font-size:.94rem;color:var(--ink-2);margin:3px 0 8px;line-height:1.4}
+.local-choice b {font-size:1.6rem;letter-spacing:-.03em}
+.choice-label {font-size:.9rem;color:#0439a0;font-weight:750}
+.local-choice small {display:block;margin-top:5px;color:var(--ink-2)}
+.mobile-check {display:none}
+@media(max-width:740px) {
+  .profile-tabs button,.location-pick {padding:6px 10px;font-size:.88rem}
+  .home-title .linkbtn{font-size:.85rem;text-align:right}
+  .home-title:has(+ .profile-bar) {flex-wrap:wrap}
+  .profile-bar {margin-bottom:20px;gap:10px}
+  .offer-average {font-size:.8rem;line-height:1.4}
+  .local-choice {grid-template-columns:1fr;gap:8px;padding:16px}
+  .city-partners {padding:12px}
+  body:not(:has(.consent.show,.tray,.modal,.nav.open,input:focus,textarea:focus,select:focus,.st-go:focus)) .mobile-check:not([hidden]) {
+    display:flex;align-items:center;gap:12px;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:16px;z-index:37;padding:11px 18px;font-weight:720;color:#082043;background:#ffe34a;border:1px solid #e8c82c;box-shadow:0 4px 16px #132f5440;border-radius:7px
+  }
+  .site-footer {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .st-metrics b {font-size:1.1rem}
+}
