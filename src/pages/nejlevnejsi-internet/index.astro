@@ -64,6 +64,7 @@ const faq: [string, string][] = [
   <section class="section-tight">
     <div class="wrap">
       <div class="sec-head"><div><h2>Všechny tarify od nejlevnějšího</h2><p>Zúžit můžete podle poskytovatele, rychlosti a ceny.</p></div><a class="btn" href="/dostupnost-internetu/">Co funguje na mé adrese</a></div>
+      <p class="wrap"><a href="/kalkulacka-ceny-internetu/">Připočítat modem a instalaci</a> · <a href="/historie-cen-internetu/">Historie cen tarifů</a></p>
       <Compare client:visible tariffs={priced} providers={cp} from="nejlevnejsi" syncUrl={false} limit={9} init={{ sort: 'total' }} />
     </div>
   </section>

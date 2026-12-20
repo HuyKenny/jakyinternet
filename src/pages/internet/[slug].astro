@@ -75,7 +75,7 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
     <p class="lead">
       {o.nazev} ({o.kraj}, okres {o.okres}). Za posledních 12 měsíců tu lidé změřili pevné připojení {cov.n.toLocaleString('cs-CZ')}×, měření pochází od {cov.p.length} různých sítí.
       Nejčastěji u {mostName}{fastest && fastestName !== mostName ? <>, nejvyšší medián měli zákazníci sítě {fastestName} ({mbps(fastest.down)}, {fastest.n.toLocaleString('cs-CZ')} měření)</> : null}.
-      Medián stahování {o.v} ({mbps(cov.down)}) je {vs(diff(cov.down, krajM.down))} kraj {o.kraj} ({mbps(krajM.down)}), v celé republice je to {mbps(nationalMedian)}; <a href="/nejrychlejsi-internet-v-obcich/">žebříček obcí a krajů</a>.
+      Medián stahování {o.v} je {mbps(cov.down)}, v celé ČR je vážený medián obcí {mbps(nationalMedian)}. <a href="/nejrychlejsi-internet-v-obcich/">Žebříček obcí a krajů</a>
     </p>
     <div class="stats" style="margin-top:24px">
       <div class="stat"><b>{mbps(cov.down)}</b><span>medián stahování v obci</span></div>
@@ -88,7 +88,8 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
   <section class="section-tight">
     <div class="wrap">
       <div class="sec-head"><div><h2>Najděte internet {o.v}</h2><p>Porovnejte tarify pro svou obec. Měření ukazují sítě používané v okolí, dostupnost konkrétního tarifu v domě potvrdí poskytovatel.</p></div></div>
-      <Finder client:visible tariffs={ts} partial providers={cp} regional={regional} from={`obec-${o.slug}`} preset={preset} limit={6} />
+      {o.slug === "praha" && <p><a class="btn" href="/internet/praha/mestske-casti/">Internet podle městské části Prahy →</a></p>}
+      <Finder client:load tariffs={ts} providers={cp} regional={regional} from={`obec-${o.slug}`} preset={preset} limit={6} />
     </div>
   </section>
 
@@ -145,12 +146,12 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
     <div class="wrap narrow prose">
       <h2>Jak je na tom internet {o.v}</h2>
       <p>
-        Medián naměřeného stahování {o.v} je {mbps(cov.down)}{upMed ? <> a odesílání {mbps(upMed)}</> : null}. Internet je tu {vs(diff(cov.down, okresM.down))} průměr okresu {o.okres} ({mbps(okresM.down)})
-        {o.kraj !== o.okres && <> a {vs(diff(cov.down, krajM.down))} {o.kraj} jako celek ({mbps(krajM.down)})</>}.
+        Medián naměřeného stahování {o.v} je {mbps(cov.down)}{upMed ? <> a odesílání {mbps(upMed)}</> : null}. {krajTowns.length > 1 && <>Medián je tu {vs(diff(cov.down, okresM.down))} medián okresu {o.okres} ({mbps(okresM.down)})
+        {o.kraj !== o.okres && <> a {vs(diff(cov.down, krajM.down))} {o.kraj} jako celek ({mbps(krajM.down)})</>}.</>}
         {rank > 0 && krajTowns.length > 1 && <> Mezi {krajTowns.length} obcemi kraje, pro které máme dost dat, je {o.nazev} na {rank}. místě podle rychlosti.</>}
       </p>
       <p>
-        Nejvíc měření ({share} %) pochází ze sítě {mostName}. {bigShare >= 70 ? <>Trhu tu dominují velcí operátoři O2, T-Mobile a Vodafone ({bigShare} % měření).</> : bigShare >= 30 ? <>Velcí operátoři mají {bigShare} % měření, zbytek připadá na menší a regionální sítě.</> : <>Velcí operátoři tu mají jen {bigShare} % měření, většinu internetu dodávají menší a regionální sítě.</>}
+        Nejvíc měření ({share} %) pochází ze sítě {mostName}. {bigShare >= 70 ? <>Na O2, T-Mobile a Vodafone připadá {bigShare} % měření.</> : bigShare >= 30 ? <>Velcí operátoři mají {bigShare} % měření, zbytek připadá na menší a regionální sítě.</> : <>Velcí operátoři tu mají jen {bigShare} % měření, ostatní měření pocházejí z dalších sítí.</>}
         {locals.length > 0 && <> V obci jsme zachytili {locals.length} {locals.length === 1 ? 'místního poskytovatele' : locals.length < 5 ? 'místní poskytovatele' : 'místních poskytovatelů'}, nejčastěji {locals.slice(0, 3).map((l) => l.name).join(', ')}.</>}
       </p>
       <p>
@@ -176,6 +177,7 @@ const desc = clip(`Kdo nabízí internet ${o.v} (okres ${o.okres})? ${cov.p.leng
       <GuideLinks ids={hasFiber ? ['jakou-rychlost-internetu-potrebuji', 'akcni-cena-internetu', 'zesilovac-wifi-signalu'] : ['internet-na-vesnici', 'jakou-rychlost-internetu-potrebuji', 'jak-zmenit-poskytovatele-internetu']} />
       <h2 style="font-size:1.35rem">Hledáte jinou adresu?</h2>
       <PlaceSearch client:idle />
+      <p><a href="/regionalni-poskytovatele/">Databáze regionálních sítí podle obce</a></p>
     </div>
   </section>
 </Base>

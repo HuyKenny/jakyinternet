@@ -1,0 +1,28 @@
+---
+import Tool from '../layouts/Tool.astro';
+import {history} from '../lib/history';
+import {kc, czDate, providerById} from '../lib/data';
+---
+<Tool title="Historie cen internetových tarifů" description="Jak se mění běžné a akční ceny internetu? Prohlédněte si doložené ceny tarifů v jednotlivých dnech a původní ceníky operátorů.">
+  <div class="narrow prose">
+    <h2>Jak se měnila cena optiky O2</h2>
+    <p>Optický internet 250 stál v srpnu 2025 běžně 399 Kč měsíčně. Od prvního zúčtovacího období po 11. březnu 2026 se paušál zvýšil na 449 Kč. Podmínky najdete v <a href="https://www.o2.cz/osobni/podpora/ceniky-a-dokumenty/cenik-zakladnich-sluzeb/platnost-od-1.-2.-2026/Cenik_zakladnich_sluzeb_01_02_2026.pdf#page=51">ceníku O2</a>.</p>
+    <p>Každý řádek je datovaný záznam, mezery mezi záznamy nedopočítáváme. V archivu ceníků O2 sledujeme běžné ceny. Od prosince 2026 ukládáme i akce z našeho srovnání. U jediného záznamu zatím nelze určit vývoj.</p>
+  </div>
+  <label>Poskytovatel<select id="history-filter"><option value="">Všichni</option>{[...new Set(history.map(x=>x.t.provider))].map(id=><option value={id}>{providerById[id].name}</option>)}</select></label>
+  {history.map(({t,points},i)=><details data-provider={t.provider} open={i===0}>
+    <summary>{providerById[t.provider].name} · {t.name} · {points.length===1 ? 'první záznam' : 'počet záznamů '+points.length}</summary>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th>Datum</th><th>Běžná cena za měsíc</th><th>Akční cena za měsíc</th><th>Zdroj</th></tr></thead>
+      <tbody>{points.map(p=><tr><td>{czDate(p.verified)}</td><td>{kc(p.price!)}</td><td>{p.promo===undefined?'Nesledováno':p.promo?kc(p.promo.price)+' na '+p.promo.months+' měs.':'Bez akce'}</td><td><a href={p.source}>Ceník</a></td></tr>)}</tbody>
+    </table></div>
+    <a href={'/kalkulacka-ceny-internetu/?tarif='+t.id}>Spočítat dnešní nabídku na dva roky →</a>
+  </details>)}
+  <script>
+    const select=document.querySelector<HTMLSelectElement>('#history-filter')!;
+    select.onchange=()=>{
+      for(const row of document.querySelectorAll<HTMLDetailsElement>('details[data-provider]'))
+        row.hidden=!!select.value && row.dataset.provider!==select.value;
+    };
+  </script>
+</Tool>

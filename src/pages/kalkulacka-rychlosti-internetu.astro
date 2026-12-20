@@ -1,0 +1,11 @@
+---
+import Tool from '../layouts/Tool.astro';
+import Needs from '../islands/Needs';
+---
+<Tool title="Kalkulačka rychlosti internetu pro domácnost" heading="Jak rychlý internet potřebuji?" description="Zadejte počet zařízení, která doma současně používáte. Spočítejte si potřebnou rychlost stahování i odesílání pro filmy, práci a hry.">
+  <Needs client:load />
+  <div class="prose narrow"><h2>Jak rychlost odhadujeme</h2>
+    <p>U každé činnosti uvádíme náš pracovní odhad pro jedno zařízení. Počítáme součet zvlášť pro oba směry a přidáváme 30 % rezervu na kolísání provozu. Výsledek zaokrouhlujeme nahoru na celé Mb/s. Skutečná potřeba závisí na kvalitě videa i používaných službách.</p>
+    <p>U hraní rozhoduje i <a href="/ping-test/">odezva</a>. Rychlost internetové přípojky a signál domácí Wi-Fi si ověřte <a href="/mereni-rychlosti-internetu/">měřením rychlosti</a>.</p>
+  </div>
+</Tool>

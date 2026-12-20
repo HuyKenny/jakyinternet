@@ -1,0 +1,53 @@
+---
+import Tool from '../layouts/Tool.astro';
+import {obce,obcePages,providerById,coverage,monthName,mbps,NATIONAL} from '../lib/data';
+const pages = new Set(obcePages.map(o=>o.kod));
+const list=obce.flatMap(o=>(coverage.obce[o.kod]?.p||[]).filter(p=>!p.id||!NATIONAL.includes(p.id)).map(p=>({
+  name:p.name || providerById[p.id!]?.name, town:o.nazev, county:o.okres, region:o.kraj, n:p.n, down:p.down,
+  href:pages.has(o.kod)?'/internet/'+o.slug+'/':'/internet/obec/?kod='+o.kod
+}))).filter(p=>p.name);
+const groups=Array.from(new Set(list.map(x=>x.name))).sort((a,b)=>a.localeCompare(b,'cs')).map(name=>({name,rows:list.filter(p=>p.name===name).sort((a,b)=>b.n-a.n)}));
+const regions=Array.from(new Set(list.map(p=>p.region))).sort((a,b)=>a.localeCompare(b,'cs'));
+const m=coverage.meta.months;
+---
+<Tool title="Regionální poskytovatelé internetu podle obcí" description="Databáze místních sítí v Česku. Najděte poskytovatele podle obce nebo kraje a porovnejte naměřenou rychlost stahování a počet měření.">
+  <p>Celkem <b>{groups.length} sítí</b> mimo hlavní celostátní nabídky. Název sítě v měření se může lišit od obchodní značky. Některé sítě slouží firmám a institucím. Dostupnost u vás doma vždy ověřte.</p>
+  <div class="tool-inputs">
+    <label>Název sítě, obec nebo okres<input type="search" id="network-q" placeholder="Například Tlapnet nebo Kolín" /></label>
+    <label>Kraj<select id="region"><option value="">Všechny kraje</option>{regions.map(r=><option>{r}</option>)}</select></label>
+  </div>
+  <p class="small muted">ČTÚ NetTest (CC BY 4.0), {monthName(m[0])} až {monthName(m.at(-1)!)}. U každé obce uvádíme medián stahování a počet měření.</p>
+  <p aria-live="polite" id="network-count"></p>
+  {groups.map(g=><details class="network-entry"><summary>{g.name} <span class="muted small">({g.rows.length})</span></summary>
+    {g.rows.map(r=><p data-region={r.region}><a href={r.href}>{r.town}</a> (okres {r.county}) · <b>{mbps(r.down)}</b> · {r.n} měření</p>)}
+  </details>)}
+  <script>
+    import { norm } from '../islands/geo';
+    const q=document.querySelector<HTMLInputElement>('#network-q')!;
+    const region=document.querySelector<HTMLSelectElement>('#region')!;
+    const groups=Array.from(document.querySelectorAll<HTMLDetailsElement>('.network-entry')).map(el=>({
+      el,name:norm(el.querySelector('summary')!.firstChild!.textContent||''),
+      rows:Array.from(el.querySelectorAll('p')).map(p=>({p,term:norm(p.textContent||'')}))
+    }));
+    q.value=new URLSearchParams(location.search).get('q')||'';
+    function update(){
+      let total=0;
+      const term=norm(q.value.trim());
+      for (const {el,name,rows} of groups) {
+        const match=name.includes(term);
+        let count=0;
+        for(const {p,term:town} of rows){
+          p.hidden=!!((region.value && p.dataset.region!==region.value) || (!match && !town.includes(term)));
+          if(!p.hidden) count++;
+        }
+        el.hidden=!count;
+        if(count) total++;
+        el.querySelector('span')!.textContent='('+count+')';
+        el.open=!!term && count>0 && (count<9 || name===term);
+      }
+      document.querySelector('#network-count')!.textContent=total?'Počet nalezených sítí je '+total+'.':'Nic jsme nenašli. Zkuste jiný název nebo kraj.';
+    }
+    q.oninput=region.onchange=update;
+    update();
+  </script>
+</Tool>

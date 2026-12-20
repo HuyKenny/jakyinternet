@@ -7,16 +7,8 @@ export const TECH_SHORT: Record<string, string> = { optika: 'Optika', kabel: 'Ka
 export const kc = (n: number) => n.toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč';
 export const mbps = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString('cs-CZ')} Gb/s` : `${n} Mb/s`);
 
-export function cost24(t: Tariff): number | null {
-  if (t.price == null) return null;
-  const m = t.promo ? Math.min(t.promo.months, 24) : 0;
-  return (t.promo ? t.promo.price * m : 0) + t.price * (24 - m);
-}
-
-export function withRental24(t: Tariff): number | null {
-  const base = cost24(t);
-  return base == null || t.modemMonthly == null ? null : base + 24 * t.modemMonthly;
-}
+import { cost24, fullCost24 } from '../lib/costs';
+export { cost24 } from '../lib/costs';
 
 function czDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number);
@@ -45,7 +37,7 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
   t: Tariff; p: P; from: string; compare?: boolean; onCompare?: (id: string) => void; featured?: string; partner?: boolean; rec?: boolean;
 }) {
   const total = cost24(t);
-  const rentalTotal = withRental24(t);
+  const combined = fullCost24(t);
   const go = `/go/${p.id}/?t=${t.id}&f=${encodeURIComponent(from)}`;
   const [sv, su] = t.down ? speedParts(t.down) : ['', ''];
   const facts: string[] = [];
@@ -85,11 +77,12 @@ export default function TariffCard({ t, p, from, compare, onCompare, featured, p
           <>
             <div class="price">{kc(t.promo ? t.promo.price : t.price!)}<small> /měs.</small></div>
             {t.promo && <div class="after">prvních {t.promo.months} měs., pak <b>{t.price != null ? kc(t.price) : 'cena dle adresy'}</b></div>}
-            {rentalTotal != null && <div class="after">S pronájmem modemu za 2 roky <b>{kc(rentalTotal)}</b></div>}
+            {combined != null && <div class="after">S modemem a instalací za 2 roky <b>{kc(combined)}</b></div>}
             {total != null && <span class="total">Samotný tarif za 2 roky: {kc(total)}</span>}
           </>
         )}
       </div>
+      {t.tech !== 'iptv' && <div style={{padding:'6px 22px 0'}} class="small"><a href={'/kalkulacka-ceny-internetu/?tarif=' + t.id}>{combined == null ? 'Doplnit poplatky' : 'Rozpis ceny'} za 2 roky →</a></div>}
       <ul class="checks">{facts.map((f) => <li>{f}</li>)}</ul>
       {t.note && <p class="small muted" style={{ padding: '10px 22px 0', margin: 0 }}>{t.note}</p>}
       <div class="tcard-cta">

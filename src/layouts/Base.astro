@@ -21,13 +21,12 @@ const ga = import.meta.env.PUBLIC_GA_ID || '';
 const gtm = import.meta.env.PUBLIC_GTM_ID || 'GTM-M8ZS2MKG';
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/srovnani/', label: 'Srovnání' },
-  { href: '/nejlevnejsi-internet/', label: 'Nejlevnější' },
-  { href: '/dostupnost-internetu/', label: 'Podle adresy' },
+  { href: '/srovnani/', label: 'Srovnání tarifů' },
+  { href: '/dostupnost-internetu/', label: 'Podle adresy', also: '/internet/' },
   { href: '/srovnani-poskytovatelu/', label: 'Poskytovatelé', also: '/poskytovatele/' },
-  { href: '/internet-a-televize/', label: 'Internet + TV' },
-  { href: '/mereni-rychlosti-internetu/', label: 'Měření rychlosti' },
+  { href: '/nastroje/', label: 'Nástroje' },
   { href: '/poradna/', label: 'Poradna' },
+  { href: '/jak-srovnavame/', label: 'Jak srovnáváme' },
 ];
 import { obcePages, clip } from '../lib/data';
 const desc = clip(description, 158);
@@ -86,11 +85,11 @@ const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(
     <header class="site-header">
       <div class="wrap">
         <a href="/" class="logo" aria-label="Jaký internet – úvod"><Logo /></a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true" stroke="currentColor" stroke-width="2"><path d="M0 2H20M0 8H20M0 14H20"/></svg> Menu</button>
         <nav class="nav" id="nav" aria-label="Hlavní menu">
           {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) || (n.also && path.startsWith(n.also)) ? 'page' : undefined}>{n.label}</a>)}
         </nav>
-        <a class="btn btn-primary btn-sm header-cta" href="/#najit">Najít internet</a>
+
       </div>
     </header>
     <main id="obsah"><slot /></main>
@@ -109,6 +108,8 @@ const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(
               <li><a href="/nejlepsi-internet-na-doma/">Nejlepší internet na doma</a></li>
               <li><a href="/dostupnost-internetu/">Dostupnost podle adresy</a></li>
               <li><a href="/internet-a-televize/">Internet a televize</a></li>
+              <li><a href="/vodafone-vs-o2-vs-t-mobile/">Vodafone, O2 a T-Mobile</a></li>
+              <li><a href="/historie-cen-internetu/">Historie cen</a></li>
               <li><a href="/internet-na-chatu/">Internet na chatu</a></li>
             </ul>
           </div>
@@ -126,6 +127,9 @@ const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(
           <div>
             <p class="foot-h">Rady a nástroje</p>
             <ul>
+              <li><a href="/nastroje/">Všechny nástroje</a></li>
+              <li><a href="/kalkulacka-rychlosti-internetu/">Potřebná rychlost</a></li>
+              <li><a href="/kalkulacka-ceny-internetu/">Cena za 2 roky</a></li>
               <li><a href="/wifi-test/">Wi-Fi test</a></li>
               <li><a href="/ping-test/">Ping test</a></li>
               <li><a href="/vypadek-internetu/">Výpadek internetu</a></li>

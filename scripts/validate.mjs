@@ -20,6 +20,11 @@ for (const t of tariffs) {
   if (!pids.has(t.provider)) errs.push(`${t.id}: unknown provider ${t.provider}`);
   if (!TECH.has(t.tech)) errs.push(`${t.id}: bad tech ${t.tech}`);
   if (t.price != null && (t.price < 1 || t.price > 5000)) errs.push(`${t.id}: price out of range`);
+  for (const value of [t.installFee, t.modemMonthly, t.modemPromo?.price]) {
+    if (value != null && (!Number.isFinite(value) || value < 0)) errs.push(`${t.id}: invalid equipment or installation cost`);
+  }
+  if (t.modemPromo && (!Number.isInteger(t.modemPromo.months) || t.modemPromo.months < 1 || t.modemPromo.months > 24 || t.modemPromo.price == null)) errs.push(`${t.id}: invalid modem promotion`);
+  if (t.feeSource && !t.feeSource.startsWith('https://')) errs.push(`${t.id}: invalid fee source`);
   if (t.promo && (t.promo.months < 1 || t.promo.months > 24)) errs.push(`${t.id}: promo months`);
   if (!/^https:\/\//.test(t.source)) errs.push(`${t.id}: source must be https`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(t.verified)) errs.push(`${t.id}: verified date`);

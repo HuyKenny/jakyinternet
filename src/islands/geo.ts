@@ -76,3 +76,38 @@ export async function nearby(x: number, y: number): Promise<{ n: number; p: Near
   }).sort((a, b) => b.n - a.n);
   return { n: p.reduce((t, v) => t + v.n, 0), p };
 }
+
+// Pass only a coarse NetTest cell to the destination tab, never an address or exact coordinates.
+const cellKey = 'ji-nettest-cell';
+export function goToTown(p: {kod:string; slug:string; hasPage:boolean; x?:number; y?:number} | null, keepFilters = false) {
+  const url = new URL(!p ? '/srovnani/' : p.hasPage ? '/internet/' + p.slug + '/' : '/internet/obec/?kod=' + p.kod, location.origin);
+  if (keepFilters) {
+    const current = new URLSearchParams(location.search);
+    for (const name of ['min','max','tech','sort','tv']) {
+      const value = current.get(name);
+      if (value) url.searchParams.set(name, value);
+    }
+  }
+  try {
+    sessionStorage.removeItem(cellKey);
+    if (p?.x != null && p?.y != null) {
+      sessionStorage.setItem(cellKey, JSON.stringify([p.kod, Math.floor(p.x / GRID), Math.floor(p.y / GRID), Date.now()]));
+    }
+  } catch { /* municipality results still work with storage blocked */ }
+  if (p?.x != null) url.hash = 'najit';
+  if (location.pathname === url.pathname && location.search === url.search) {
+    history.replaceState(null, '', url.href);
+    location.reload();
+  } else location.assign(url.href);
+}
+
+export function takeCell(kod: string) {
+  try {
+    const raw = sessionStorage.getItem(cellKey);
+    if (!raw) return;
+    sessionStorage.removeItem(cellKey);
+    const [id, x, y, when] = JSON.parse(raw);
+    if (id === kod && Date.now() - when < 60000 && Number.isInteger(x) && Number.isInteger(y))
+      return {x:x*GRID,y:y*GRID};
+  } catch { /* optional handoff */ }
+}

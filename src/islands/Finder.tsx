@@ -3,18 +3,16 @@ import type { Tariff } from '../lib/data';
 import { BrandTile, kc, mbps, type P } from './TariffCard';
 import Results from './Results';
 import PlaceSearch, { type Place } from './PlaceSearch';
-import { nearby, type Near } from './geo';
+import { goToTown, takeCell, nearby, type Near } from './geo';
 import { readUrl, writeUrl } from './Compare';
 import { DEF, SPEEDS, TECHS, applyFilters, loadObec, partnersFirst, nowPrice, plural, providersAt, tariffsAt, type Filters, type Loc, type Why } from './logic';
 
 const STEPS = ['Kde', 'Poskytovatel', 'Rychlost', 'Typ internetu', 'Cena'];
 const PRICE_MAX = 1000;
 
-export default function Finder({ tariffs: initial, partial = false, providers, regional, from, preset, limit = 9, title = true }: {
-  tariffs: Tariff[]; partial?: boolean; providers: Record<string, P>; regional: Record<string, string[]>; from: string; preset?: Loc; limit?: number; title?: boolean;
+export default function Finder({ tariffs, townPage = false, providers, regional, from, preset, limit = 9, title = true }: {
+  tariffs: Tariff[]; townPage?: boolean; providers: Record<string, P>; regional: Record<string, string[]>; from: string; preset?: Loc; limit?: number; title?: boolean;
 }) {
-  // town pages ship only the town's tariffs; the full list is fetched once the visitor picks another place
-  const [tariffs, setTariffs] = useState<Tariff[]>(initial);
   const [place, setPlace] = useState<Loc | null>(preset ?? null);
   const [near, setNear] = useState<{ n: number; p: Near[] } | null>(null);
   const [f, setF] = useState<Filters>(DEF);
@@ -27,7 +25,12 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
     const s = readUrl(DEF);
     setF(s);
     const qs = new URLSearchParams(location.search);
-    const kod = qs.get('obec') || qs.get('kod');
+    const kod = preset?.kod || (townPage ? qs.get('kod') : qs.get('obec') || qs.get('kod'));
+    const cell = kod && takeCell(kod);
+    if (cell) {
+      const id = requestId.current;
+      nearby(cell.x, cell.y).then(info => { if (id === requestId.current) setNear(info); }).catch(() => {});
+    }
     if (kod && !preset) {
       const id = requestId.current;
       loadObec(kod).then((l) => {
@@ -38,7 +41,7 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
       setReady(true);
     }
   }, []);
-  useEffect(() => { if (ready) writeUrl(f, DEF, preset ? {} : { obec: place?.kod || '' }); }, [f, place, ready]);
+  useEffect(() => { if (ready) writeUrl(f, DEF, preset ? {obec:'', kod:''} : townPage ? {obec:''} : { kod:'', obec: place?.kod || '' }); }, [f, place, ready]);
 
   const providerIds = useMemo(() => Object.keys(providers).filter((id) => providers[id].internet !== false), [providers]);
   const avail = useMemo(() => (place ? providersAt(place, providerIds, regional) : null), [place]);
@@ -49,13 +52,12 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
 
   async function chooseArea(p: Place | null) {
     const id = ++requestId.current;
-    const loc = p && await loadObec(p.kod);
-    if (p && !loc) throw new Error('Municipality unavailable');
-    if (partial && tariffs === initial) {
-      const response = await fetch('/data/tariffs.json');
-      if (!response.ok) throw new Error('Tariffs unavailable');
-      setTariffs(await response.json());
+    if ((preset || townPage) && (!p || p.kod !== place?.kod)) {
+      goToTown(p, true);
+      return;
     }
+    const loc = p && (p.kod === place?.kod ? place : await loadObec(p.kod));
+    if (p && !loc) throw new Error('Municipality unavailable');
     if (id !== requestId.current) return;
     setPlace(loc && p ? { ...loc, slug: p.slug, hasPage: p.hasPage, x: p.x, y: p.y, addr: p.address } : null);
     setNear(null);
@@ -72,7 +74,7 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
   const nearLocals = near ? near.p.filter((x) => x.key.startsWith('isp:')).slice(0, 6) : [];
 
   const summary = [
-    place ? place.nazev : 'celá ČR',
+    place ? place.addr || place.nazev : 'celá ČR',
     f.prov.length ? f.prov.map((id) => providers[id]?.name).join(', ') : 'všichni',
     f.min ? mbps(f.min) + '+' : 'jakákoli',
     f.tech.length || f.tv ? [...f.tech.map((t) => TECHS.find((x) => x.v === t)?.label), f.tv ? 'TV' : ''].filter(Boolean).join(', ') : 'jakýkoli',
@@ -95,7 +97,7 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
             <>
               {title && <h3>Kde internet potřebujete?</h3>}
               <p>Zadejte adresu nebo obec. Ukážeme tarify pro danou oblast. Adresu neukládáme.</p>
-              <PlaceSearch onPick={chooseArea} cta="Zobrazit nabídky" />
+              <PlaceSearch inputId="finder-search" onPick={chooseArea} cta="Zobrazit nabídky" />
               <p class="small" style={{ marginTop: 14 }}><button type="button" class="linkbtn" onClick={() => chooseArea(null).catch(() => { location.href = '/srovnani/'; })}>Přeskočit a srovnat tarify v celé ČR →</button></p>
             </>
           )}
@@ -106,12 +108,6 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
               <p>{place
                 ? <>{place.addr ? <>Adresa <b>{place.addr}</b>. </> : null}Vyberte jednoho nebo víc poskytovatelů, nebo pokračujte se všemi. {place.hasPage && place.slug && <a href={`/internet/${place.slug}/`}>Celý přehled obce →</a>}</>
                 : 'Vyberte jednoho nebo víc, nebo pokračujte se všemi. Bez zadané obce ukazujeme všechny tarify, dostupnost ověříte u poskytovatele.'}</p>
-              {near && near.n > 0 && (
-                <div class="note" style={{ marginBottom: 16 }}>
-                  <b>V okolí vaší adresy (asi do 1,5 km) lidé za poslední rok změřili pevné připojení {near.n.toLocaleString('cs-CZ')}×.</b>{' '}
-                  Nejčastěji: {near.p.slice(0, 4).map((x) => `${x.key.startsWith('isp:') ? x.key.slice(4) : providers[x.key]?.name || x.key} ${x.n}×`).join(', ')}.
-                </div>
-              )}
               <div class="pgrid">
                 <button type="button" class="ptile" aria-pressed={!f.prov.length} onClick={() => set({ prov: [] })}>
                   <span class="brand" style={{ '--c': 'var(--blue-2)', '--i': 'var(--blue)' } as any}>Vše</span>
@@ -213,12 +209,26 @@ export default function Finder({ tariffs: initial, partial = false, providers, r
         </div>}
         {step === -1 && <p class="finder-location" aria-live="polite">
           {place ? <>Nabídky {place.v}. Dostupnost v domě ověří poskytovatel.</> : 'Nabídky pro celou ČR'}
-          {near && near.n > 0 && <> V okolí adresy evidujeme {near.n.toLocaleString('cs-CZ')} měření.</>}
+
         </p>}
       </div>
 
       <div>
-        <Results list={list} providers={providers} from={from + (place ? `-${place.kod}` : '')} sort={f.sort} onSort={(sort) => set({ sort })} limit={limit}
+        {near && <section class="local-networks" aria-live="polite">
+          <h3>Sítě naměřené v okolí adresy</h3>
+          {near.n ? <>
+            <p>ČTÚ NetTest eviduje {near.n.toLocaleString('cs-CZ')} měření v devíti sousedících čtvercích po 1 km². Rychlost je vážený medián stahování. Dostupnost v konkrétním domě ověřte u poskytovatele.</p>
+            <div class="network-grid">{near.p.map(x => {
+              const name = x.key.startsWith('isp:') ? x.key.slice(4) : providers[x.key]?.name || x.key;
+              const active = f.prov.includes(x.key);
+              const label = <><b>{name}</b><span>{mbps(x.down)} · {x.n} měření</span></>;
+              return pool.some(t => t.provider === x.key)
+                ? <button type="button" aria-pressed={active} onClick={() => set({prov:active ? [] : [x.key]})}>{label}<small>{active ? 'Zrušit filtr' : 'Vybrat síť'}</small></button>
+                : <div>{label}<small>Bez tarifu ve srovnání</small></div>;
+            })}</div>
+          </> : <p>Pro tento čtverec a jeho okolí nemáme dost měření. Níže jsou nabídky pro celou obec.</p>}
+        </section>}
+        <Results near={near?.p} list={list} providers={providers} from={from + (place ? `-${place.kod}` : '')} sort={f.sort} onSort={(sort) => set({ sort })} limit={limit}
           empty={<div class="note">S tímhle výběrem nic nemáme. <button type="button" class="linkbtn" onClick={() => setF({ ...DEF, sort: f.sort })}>Zrušit výběr</button> a zkusit to znovu.</div>} />
       </div>
     </div>

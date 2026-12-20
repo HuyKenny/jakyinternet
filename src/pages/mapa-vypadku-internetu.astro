@@ -1,0 +1,46 @@
+---
+import Tool from '../layouts/Tool.astro';
+import {obce,czDate} from '../lib/data';
+import {OUTAGES} from '../lib/outages';
+const reports=[
+  {id:'568449',date:'2026-10-14',net:'KlimNet',description:'Ve Zbyslavicích po přerušení dodávky elektřiny nenaběhlo síťové zařízení. Poskytovatel potvrdil obnovení provozu v 11.10.',source:'https://klimnet.org/index.php'},
+  {id:'593630',date:'2026-07-08',net:'INFOS Art',description:'Porucha dálkového optického kabelu ovlivnila Topolany a několik dalších obcí na Vyškovsku. Bod označuje jednu z dotčených obcí.',source:'https://www.infos.cz/vsechny_zpravy.php'},
+  {id:'542288',date:'2026-02-26',net:'Křivonet',description:'V Pustovětech přerušila připojení porucha rozvodu elektřiny. Síť byla podle provozovatele opět dostupná ve 12.15.',source:'https://www.krivonet.eu/vypadky'}
+];
+const coords=obce.filter(o=>o.lon!=null && o.lat!=null).map(o=>({id:o.kod,name:o.nazev,x:Math.round((o.lon!-12.09)*800/6.77),y:Math.round((51.06-o.lat!)*800/6.77/Math.cos(49.8*Math.PI/180))}));
+const events=reports.map(r=>({...r,...coords.find(p=>p.id===r.id)!}));
+const links:Record<string,string>={o2:'o2/mapa',vodafone:'vodafone/map',tmobile:'t-mobile/map'};
+---
+<Tool title="Mapa výpadků internetu v ČR a stav u operátorů" description="Ověřte aktuální výpadky u operátorů a na mapách uživatelských hlášení. Na naší mapě najdete výběr starších výpadků doložených poskytovateli.">
+  <h2>Funguje připojení právě teď?</h2>
+  <div class="grid grid-4">
+    {OUTAGES.map(o=><div class="card"><h3>{o.name}</h3>
+      <a href={o.page.url}>Stav a hlášení u operátora ↗</a>
+      {links[o.provider] && <p style="margin:10px 0 0"><a href={'https://downdetector.cz/problem/'+links[o.provider]+'/'}>Mapa hlášení ↗</a></p>}
+    </div>)}
+  </div>
+  <p style="margin-top:14px" class="muted small">Mapy služby Downdetector vycházejí z uživatelských hlášení. Mohou zahrnovat i jiné služby operátora. Pro ověření konkrétní adresy využijte přímo operátora.</p>
+  <h2>Archiv vybraných výpadků</h2>
+  <p>Čísla na mapě odkazují na starší oznámení poskytovatelů. Mapa nezobrazuje živý stav. Prázdné místo neznamená bezporuchový provoz.</p>
+  <div class="tool-duo">
+    <svg viewBox="-12 -12 824 488" role="group" aria-label="Mapa doložených historických výpadků v ČR">
+      <path d={coords.map(p=>'M'+p.x+' '+p.y+'h.1').join('')} stroke="#cdddee" stroke-width="7" stroke-linecap="round"/>
+      {events.map((r,i)=><a href={'#udalost-'+r.id} aria-label={r.name+' '+r.date}>
+        <circle cx={r.x} cy={r.y} r="23" stroke="white" stroke-width="3" fill="var(--blue)"/>
+        <text x={r.x} y={r.y+9} fill="white" font-size="26" font-weight="800" text-anchor="middle">{i+1}</text>
+      </a>)}
+    </svg>
+    <div>{events.map((r,i)=><article id={'udalost-'+r.id}>
+      <h3>{i+1}. {r.name} · {czDate(r.date)}</h3>
+      <p>{r.description} <a href={r.source}>Zdroj {r.net} ↗</a></p>
+    </article>)}</div>
+  </div>
+  <p><a href="/vypadek-internetu/">Co dělat při výpadku</a> · <a href="/wifi-test/">Otestovat Wi-Fi</a></p>
+</Tool>
+<style>
+  svg{width:100%;height:auto}
+  article{padding:12px 16px;border-bottom:1px solid var(--line);font-size:.95rem}
+  article:target{background:var(--blue-2)}
+  article p{margin:0}
+  svg a:hover circle{fill:var(--ink)}
+</style>
