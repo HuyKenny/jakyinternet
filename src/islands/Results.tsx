@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
+import { fullCost24, modem24 } from '../lib/costs';
+import type { Near } from './geo';
 import type { Tariff } from '../lib/data';
-import TariffCard, { BrandTile, cost24, withRental24, kc, mbps, type P } from './TariffCard';
+import TariffCard, { BrandTile, cost24, kc, mbps, type P } from './TariffCard';
 import { nowPrice, plural, topPerPartner, sortTariffs, type Sort } from './logic';
 
-export default function Results({ list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
-  list: Tariff[]; providers: Record<string, P>; from: string; sort: Sort; onSort?: (s: Sort) => void; limit?: number; summary?: boolean; empty?: preact.ComponentChildren;
+export default function Results({ near, list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
+  near?: Near[]; list: Tariff[]; providers: Record<string, P>; from: string; sort: Sort; onSort?: (s: Sort) => void; limit?: number; summary?: boolean; empty?: preact.ComponentChildren;
 }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [open, setOpen] = useState(false);
@@ -13,9 +15,11 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
 
   const byRule = useMemo(() => sortTariffs(list, sort), [list, sort]);
   const top = useMemo(() => sort === 'recommended' ? topPerPartner(byRule, providers) : [], [sort, byRule, providers]);
-  const pinned = new Set(top.map((t) => t.id));
-  const rec = top[0] && cost24(top[0]) != null ? top[0].id : '';
-  const sorted = useMemo(() => [...top, ...byRule.filter((t) => !pinned.has(t.id))], [byRule, top]);
+  const local = useMemo(() => sort === 'recommended' && near
+    ? near.flatMap(x => byRule.filter(t => t.provider === x.key).slice(0, 1)) : [], [near, sort, byRule]);
+  const pinned = new Set([...local, ...top].map((t) => t.id));
+  const rec = !local.length && top[0] && cost24(top[0]) != null ? top[0].id : '';
+  const sorted = useMemo(() => [...local, ...top.filter(t => !local.includes(t)), ...byRule.filter((t) => !pinned.has(t.id))], [byRule, top, local]);
   const priced = sorted.filter((t) => cost24(t) != null);
   const cheapest = priced.length ? priced.reduce((a, b) => (cost24(a)! <= cost24(b)! ? a : b)).id : '';
   const fast = priced.filter((t) => (t.down ?? 0) >= 500);
@@ -57,12 +61,12 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
         </div>
       )}
 
-      {top.length > 0 && <p class="small muted">Nejprve nabízíme jeden odpovídající tarif od každého našeho partnera. <a href="/jak-srovnavame/#provize">Jak nabídky vybíráme</a></p>}
+      {local.length > 0 ? <p class="small muted">Nejprve jeden tarif z každé naměřené sítě podle počtu měření v okolí, pak další nabídky včetně <a href="/jak-srovnavame/#provize">partnerských tarifů</a>.</p> : top.length > 0 && <p class="small muted">Nejprve nabízíme jeden odpovídající tarif od každého našeho partnera. <a href="/jak-srovnavame/#provize">Jak nabídky vybíráme</a></p>}
       <div class={`cmp-list${rows ? ' as-rows' : ''}`}>
         {shown.map((t) => (
           <TariffCard key={t.id} t={t} p={providers[t.provider]} from={from} compare={picked.includes(t.id)} onCompare={togglePick}
             partner={!!providers[t.provider]?.aff} rec={t.id === rec}
-            featured={t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
+            featured={near?.some(x => x.key === t.provider) ? 'Síť naměřená v okolí' : t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
         ))}
       </div>
       {!sorted.length && (empty ?? <div class="note">Zkuste povolit vyšší cenu, nižší rychlost nebo jiný typ připojení.</div>)}
@@ -103,15 +107,16 @@ export default function Results({ list, providers, from, sort, onSort, limit = 0
                   <Row label="Cena teď" vals={pickedT.map(nowPrice)} fmt={(v) => (v != null ? kc(v) : 'dle adresy')} best="min" />
                   <Row label="Běžná cena" vals={pickedT.map((t) => t.price)} fmt={(v) => (v != null ? kc(v) : 'dle adresy')} best="min" />
                   <Row label="Samotný tarif za 2 roky" vals={pickedT.map(cost24)} fmt={(v) => (v != null ? kc(v) : '—')} best="min" />
-                  {pickedT.some((t) => t.modemMonthly != null) && <tr><th>S uvedeným pronájmem za 2 roky</th>{pickedT.map((t) => {
-                    const total = withRental24(t);
-                    return <td>{total == null ? 'bez údaje' : kc(total)}</td>;
-                  })}</tr>}
+                  {pickedT.some(t => t.tech !== 'iptv') && <>
+                    <tr><th>Modem za 24 měsíců</th>{pickedT.map(t => <td>{modem24(t)==null ? 'neznámá cena' : kc(modem24(t)!)}</td>)}</tr>
+                    <tr><th>Instalace</th>{pickedT.map(t => <td>{t.installFee == null ? t.install || 'neznámá cena' : kc(t.installFee) + ' (' + t.install + ')'}</td>)}</tr>
+                    <tr><th>Celkem s modemem a instalací</th>{pickedT.map(t => <td><b>{fullCost24(t)==null ? 'Chybí údaje' : kc(fullCost24(t)!)}</b><br/><a href={'/kalkulacka-ceny-internetu/?tarif=' + t.id}>Upravit poplatky</a></td>)}</tr>
+                  </>}
                   <tr><th>Akce</th>{pickedT.map((t) => <td>{t.promo ? `${t.promo.months} měsíců za ${kc(t.promo.price)}` : 'bez akce'}</td>)}</tr>
                   <tr><th>Závazek</th>{pickedT.map((t) => <td>{t.commitment ? `${t.commitment} měsíců` : 'bez závazku'}</td>)}</tr>
                   <tr><th>Televize</th>{pickedT.map((t) => <td>{t.tv ? `${t.tv.name} (${t.tv.channels}+ kanálů)` : '—'}</td>)}</tr>
-                  <tr><th>Modem</th>{pickedT.map((t) => <td>{t.router}</td>)}</tr>
-                  <tr><th>Instalace</th>{pickedT.map((t) => <td>{t.install}</td>)}</tr>
+                  <tr><th>Modem</th>{pickedT.map((t) => <td>{t.router || 'neuvedeno'}</td>)}</tr>
+
                   <tr><th></th>{pickedT.map((t) => <td><a class="btn btn-primary btn-sm" href={`/go/${t.provider}/?t=${t.id}&f=${encodeURIComponent(from + '-porovnani')}`} rel="sponsored nofollow noopener" target="_blank">Ověřit dostupnost</a></td>)}</tr>
                 </tbody>
               </table>

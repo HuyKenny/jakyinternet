@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const tools = [
+ ['kalkulacka-rychlosti-internetu','Jak rychlý internet potřebuji?','Započítejte videohovory, streamování i hry ve stejnou chvíli.'],
+ ['kalkulacka-ceny-internetu','Cena internetu za dva roky','Zkontrolujte akční cenu, modem, instalaci a další poplatky.'],
+ ['vodafone-vs-o2-vs-t-mobile','Vodafone vs. O2 vs. T-Mobile','Porovnejte stejnou rychlost, běžnou cenu i náklady za 24 měsíců.'],
+ ['internet/praha/mestske-casti','Internet v pražských čtvrtích','Vyberte jednu z 57 městských částí a prohlédněte si místní měření.'],
+ ['historie-cen-internetu','Historie cen tarifů','Sledujte běžné ceny a změny akcí v dostupných cenících.'],
+ ['regionalni-poskytovatele','Regionální poskytovatelé','Hledejte i malé sítě podle názvu, obce a kraje.'],
+ ['zkusenosti-s-poskytovateli','Zkušenosti s poskytovateli','Přečtěte si konkrétní zkušenosti a předejte redakci vlastní poznatky.'],
+ ['mapa-vypadku-internetu','Mapa výpadků internetu','Projděte doložené události a ověřte aktuální stav u operátora.'],
+ ['mereni-rychlosti-internetu','Měření rychlosti internetu','Změřte, jak rychle stahujete a odesíláte data.'],
+ ['wifi-test','Test domácí Wi-Fi','Zjistěte, ve které místnosti slábne připojení.'],
+ ['ping-test','Ping test','Zkontrolujte odezvu sítě pro videohovory a hraní.'],
+ ['nejrychlejsi-internet-v-obcich','Rychlosti v obcích a krajích','Srovnejte výsledky měření ČTÚ ve své části republiky.']
+];
+---
+<Base title="Nástroje a kalkulačky pro výběr internetu" description="Spočítejte si rychlost a cenu internetu za dva roky. Srovnejte operátory, zjistěte místní sítě a ověřte výpadky připojení.">
+<PageHead crumbs={[{name:'Úvod',url:'/'},{name:'Nástroje'}]} title="Nástroje pro výběr internetu" lead="Od prvního odhadu rychlosti po kontrolu měsíčního účtu."/>
+<section class="section-tight"><div class="wrap grid grid-3">
+  {tools.map(([slug,name,description])=><a href={'/'+slug+'/'} class="card card-link"><h2 style="font-size:1.25rem">{name} →</h2><span class="muted">{description}</span></a>)}
+</div></section>
+</Base>

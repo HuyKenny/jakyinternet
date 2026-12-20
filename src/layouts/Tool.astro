@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { crumbsLd } from '../lib/data';
+interface Props { title:string; description:string; heading?:string; lead?:string }
+const { title, description, heading=title, lead=description } = Astro.props;
+const crumbs = [{name:'Úvod',url:'/'},{name:'Nástroje',url:'/nastroje/'},{name:heading}];
+---
+<Base title={title} description={description} jsonld={crumbsLd(crumbs)}>
+  <PageHead title={heading} crumbs={crumbs} lead={lead} />
+  <section class="section-tight"><div class="wrap tools">
+    <slot />
+    <p style="margin-top:32px"><a href="/nastroje/">Všechny nástroje</a> · <a href="/srovnani/">Srovnání tarifů</a> · <a href="/dostupnost-internetu/">Ověřit adresu</a></p>
+  </div></section>
+</Base>

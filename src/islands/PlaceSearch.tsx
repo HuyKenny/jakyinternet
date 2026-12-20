@@ -1,32 +1,35 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { loadIndex, locateAddress, norm, obecForAddress, suggest, type Row, type Suggestion } from './geo';
+import { goToTown, loadIndex, locateAddress, norm, obecForAddress, suggest, type Row, type Suggestion } from './geo';
 
 export interface Place { kod: string; nazev: string; okres: string; slug: string; hasPage: boolean; x?: number; y?: number; address?: string }
 
 const rowPlace = (r: Row): Place => ({ nazev: r[0], okres: r[1], slug: r[2], hasPage: !!r[3], kod: r[4] });
 
 /** Address (ČÚZK) or municipality search. Calls onPick; without onPick it navigates to the municipality page. */
-export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = true, placeholder, cta = 'Najít internet' }: {
-  onPick?: (p: Place) => void | Promise<void>; mode?: 'adresa' | 'obec'; tabs?: boolean; placeholder?: string; cta?: string;
+export default function PlaceSearch({ onPick, inputId = 'location', mode: initMode = 'adresa', tabs = true, placeholder, cta = 'Najít internet' }: {
+  onPick?: (p: Place) => void | Promise<void>; inputId?: string; mode?: 'adresa' | 'obec' | 'auto'; tabs?: boolean; placeholder?: string; cta?: string;
 }) {
   const [mode, setMode] = useState(initMode);
   const [q, setQ] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
-  const [hits, setHits] = useState<{ label: string; sub: string; row?: Row; sug?: Suggestion }[]>([]);
+  type Hit = { label: string; sub: string; row?: Row; sug?: Suggestion };
+  const [hits, setHits] = useState<Hit[]>([]);
   const [sel, setSel] = useState(0);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const ctl = useRef<AbortController | null>(null);
 
-  const ensure = () => { if (!rows.length) loadIndex().then(setRows); };
+  const ensure = () => { if (!rows.length) loadIndex().then(setRows).catch(()=>setErr('Seznam obcí se nepodařilo načíst. Zkuste to znovu.')); };
 
   useEffect(() => {
     const term = q.trim();
+    ctl.current?.abort();
+    if (!open) return;
     setErr('');
     if (term.length < 2) { setHits([]); return; }
-    if (mode === 'obec') {
-      if (!rows.length) return;
+    let towns: Hit[] = [];
+    if (mode !== 'adresa' || rows.length) {
       const n = norm(term);
       const starts: Row[] = [], inside: Row[] = [];
       for (const r of rows) {
@@ -35,9 +38,11 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
         else if (k.includes(n)) inside.push(r);
         if (starts.length > 12) break;
       }
-      setHits([...starts, ...inside].slice(0, 10).map((r) => ({ label: r[0], sub: `okres ${r[1]}`, row: r })));
+      if (mode === 'adresa' && !starts.some(r=>norm(r[0])===n)) starts.length = inside.length = 0;
+      towns = [...starts, ...inside].sort((a,b)=>Number(norm(b[0])===n)-Number(norm(a[0])===n)).slice(0, mode === 'auto' ? 4 : 10).map((r) => ({ label: r[0], sub: 'okres ' + r[1], row: r }));
+      setHits(towns);
       setSel(0);
-      return;
+      if (mode === 'obec' || towns.some(h => norm(h.label) === n)) return;
     }
     if (term.length < 3) return;
     const t = setTimeout(async () => {
@@ -46,14 +51,15 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
       ctl.current = c;
       try {
         const s = await suggest(term, c.signal);
-        setHits(s.map((x) => ({ label: x.text, sub: x.type === 'AdresniMisto' ? 'adresa' : x.type === 'Ulice' ? 'ulice' : 'obec', sug: x })));
+        if (c.signal.aborted) return;
+        setHits([...towns, ...s.filter(x => !towns.length || x.type !== 'Obec').map((x) => ({ label: x.text, sub: x.type === 'AdresniMisto' ? 'adresa' : x.type === 'Ulice' ? 'ulice' : 'obec', sug: x }))]);
         setSel(0);
       } catch (e: any) {
-        if (e?.name !== 'AbortError') setErr('Vyhledávání adres teď nefunguje. Zkuste vybrat obec.');
+        if (!towns.length && e?.name !== 'AbortError') setErr('Vyhledávání adres teď nefunguje. Zkuste vybrat obec.');
       }
     }, 220);
-    return () => clearTimeout(t);
-  }, [q, rows, mode]);
+    return () => { clearTimeout(t); ctl.current?.abort(); };
+  }, [q, rows, mode, open]);
 
   async function pick(h?: (typeof hits)[number]) {
     if (!h) {
@@ -61,6 +67,7 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
       return;
     }
     setOpen(false);
+    setErr('');
     let place: Place | null = null;
     if (h.row) place = rowPlace(h.row);
     else if (h.sug) {
@@ -69,7 +76,7 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
         const loc = await locateAddress(h.sug);
         if (loc) {
           const r = await obecForAddress(loc.address, loc.x, loc.y);
-          if (r) place = { ...rowPlace(r), x: loc.x, y: loc.y, address: loc.address };
+          if (r) place = h.sug.type === 'Obec' ? rowPlace(r) : { ...rowPlace(r), x: loc.x, y: loc.y, address: loc.address };
         }
       } catch { /* handled below */ }
       setBusy(false);
@@ -83,7 +90,7 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
       catch { setErr('Nabídky se nepodařilo načíst. Zkuste to prosím znovu.'); }
       finally { setBusy(false); }
     }
-    else location.href = place.hasPage ? `/internet/${place.slug}/` : `/internet/obec/?kod=${place.kod}`;
+    else goToTown(place);
   }
 
   const ph = placeholder ?? (mode === 'adresa' ? 'Ulice a číslo domu, obec' : 'Napište obec, třeba Kolín');
@@ -95,17 +102,19 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
           <button type="button" aria-pressed={mode === 'obec'} onClick={() => { setMode('obec'); ensure(); setHits([]); }}>Obec</button>
         </div>
       )}
-      <form class="osearch" role="search" onSubmit={(e) => { e.preventDefault(); pick(hits[sel]); }}>
-        <label class="sr-only" for={`ps-${mode}`}>{mode === 'adresa' ? 'Vaše adresa' : 'Vaše obec'}</label>
+      <form class="osearch" role="search" onSubmit={(e) => { e.preventDefault(); const value = norm(q.trim());
+        const exact = rows.find(r => norm(r[0]) === value);
+        pick(hits[sel] ?? (exact ? {label:exact[0],sub:exact[1],row:exact} : undefined)); }}>
+        <label class="sr-only" for={inputId}>{mode === 'adresa' ? 'Vaše adresa' : mode === 'auto' ? 'Vaše adresa nebo obec' : 'Vaše obec'}</label>
         <div class="osearch-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
           <input
-            id={`ps-${mode}`} type="text" autocomplete="off" spellcheck={false} placeholder={ph} value={q}
-            role="combobox" aria-expanded={open && hits.length > 0} aria-controls={`ps-list-${mode}`} aria-autocomplete="list"
+            id={inputId} type="text" autocomplete="off" spellcheck={false} placeholder={ph} value={q}
+            role="combobox" aria-expanded={open && hits.length > 0} aria-controls={inputId + '-list'} aria-autocomplete="list"
             onFocus={() => { ensure(); setOpen(true); }}
-            onInput={(e) => { ensure(); setQ((e.target as HTMLInputElement).value); setOpen(true); }}
+            onInput={(e) => { ensure(); setHits([]); setSel(0); setQ((e.target as HTMLInputElement).value); setOpen(true); }}
             onKeyDown={(e) => {
-              if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(s + 1, hits.length - 1)); }
+              if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.max(0, Math.min(s + 1, hits.length - 1))); }
               if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
               if (e.key === 'Escape') setOpen(false);
             }}
@@ -114,9 +123,9 @@ export default function PlaceSearch({ onPick, mode: initMode = 'adresa', tabs = 
           <button class="btn btn-primary" type="submit" disabled={busy}>{busy ? <span class="spin" /> : cta}</button>
         </div>
         {open && hits.length > 0 && (
-          <ul class="osearch-list" id={`ps-list-${mode}`} role="listbox">
+          <ul class="osearch-list" id={inputId + '-list'} role="listbox">
             {hits.map((h, i) => (
-              <li role="option" aria-selected={i === sel} onMouseDown={() => pick(h)} onMouseEnter={() => setSel(i)}>
+              <li role="option" aria-selected={i === sel} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(h)} onMouseEnter={() => setSel(i)}>
                 <span>{h.label}</span><small>{h.sub}</small>
               </li>
             ))}

@@ -1,3 +1,4 @@
+import { districts } from '../lib/prague';
 import { getCollection } from 'astro:content';
 import { obceIndexed, obce, providers, TECH, VERIFIED, coverage, krajSlug, hasKrajHub } from '../lib/data';
 
@@ -18,6 +19,8 @@ export async function GET() {
     ...obceIndexed.map((o) => [`/internet/${o.slug}/`, dataDate] as [string, string]),
     ...posts.map((p) => [`/poradna/${p.id}/`, (p.data.updated ?? p.data.date).toISOString().slice(0, 10)] as [string, string]),
     ...reviews.map((r) => [`/recenze/${r.data.provider}/`, (r.data.updated ?? r.data.date).toISOString().slice(0, 10)] as [string, string]),
+    ...districts.filter(d=>d.indexed).map(d=>['/internet/praha/'+d.slug+'/', dataDate] as [string,string]),
+    ...['/nastroje/','/kalkulacka-rychlosti-internetu/','/kalkulacka-ceny-internetu/','/vodafone-vs-o2-vs-t-mobile/','/internet/praha/mestske-casti/','/historie-cen-internetu/','/regionalni-poskytovatele/','/zkusenosti-s-poskytovateli/','/mapa-vypadku-internetu/'].map(u=>[u,null] as [string,null]),
     ...['/wifi-test/', '/ping-test/', '/vypadek-internetu/', '/vypadek-internetu/o2/', '/vypadek-internetu/vodafone/', '/vypadek-internetu/t-mobile/', '/vypadek-internetu/poda/',
       '/poradna/', '/recenze/', '/jak-srovnavame/', '/kontakt/', '/o-nas/', '/nejrychlejsi-internet-v-obcich/', '/ochrana-osobnich-udaju/'].map((u) => [u, null] as [string, null]),
   ];

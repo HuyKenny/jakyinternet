@@ -29,7 +29,7 @@ const faq: [string, string][] = [
 const ld = [faqLd(faq), crumbsLd([{ name: 'Úvod', url: '/' }, { name: 'Nejrychlejší internet v obcích' }])];
 ---
 <Base title={`Nejrychlejší internet v obcích ${new Date().getFullYear()}: žebříček`} description={`Žebříček naměřené rychlosti internetu: medián Česka ${nat.down} Mb/s, nejrychlejší a nejpomalejší obce a kraje. Data ČTÚ NetTest, CSV ke stažení.`} jsonld={ld}>
-  <PageHead crumbs={[{ name: 'Úvod', url: '/' }, { name: 'Nejrychlejší internet v obcích' }]} title="Nejrychlejší internet v českých obcích" lead={`Medián naměřené rychlosti stahování v Česku je <b>${nat.down} Mb/s</b>. Podívejte se, kde lidé měří nejvíc a nejméně, a jak se liší kraje a velikost obce. Data ČTÚ NetTest, ${period}, ${cz(tests)} měření.`} />
+  <PageHead crumbs={[{ name: 'Úvod', url: '/' }, { name: 'Nejrychlejší internet v obcích' }]} title="Nejrychlejší internet v českých obcích" lead={`Celostátní medián stahování, vypočtený z mediánů obcí s váhou podle počtu měření, je <b>${nat.down} Mb/s</b>. Podívejte se, kde lidé měří nejvíc a nejméně, a jak se liší kraje a velikost obce. Data ČTÚ NetTest, ${period}, ${cz(tests)} měření.`} />
   <section class="section-tight">
     <div class="wrap prose">
       <h2>Kraje podle naměřené rychlosti</h2>

@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import PlaceSearch from '../../../islands/PlaceSearch';
+import {districts} from '../../../lib/prague';
+import {fullCost24} from '../../../lib/costs';
+import {coverage,monthName,mbps,crumbsLd,internetTariffs, cost24, kc, monthlyNow, providerById} from '../../../lib/data';
+export function getStaticPaths(){
+  return districts.map(d=>({params:{cast:d.slug},props:{d}}));
+}
+const { d }=Astro.props;
+const crumbs=[{name:'Úvod',url:'/'},{name:'Praha',url:'/internet/praha/'},{name:'Městské části',url:'/internet/praha/mestske-casti/'},{name:d.name}];
+const m=coverage.meta.months;
+const measured=d.nets.filter((x:typeof d.nets[number])=>x.n>=10);
+const main=measured[0];
+const best=[...measured].sort((a,b)=>b.down-a.down)[0];
+const city=coverage.obce['554782'].p.find(x=>main && (x.id ? x.id===main.key : x.name===main.name));
+const offers=measured.flatMap((x:typeof d.nets[number])=>internetTariffs.filter(t=>t.provider===x.key && t.price!=null).sort((a,b)=>cost24(a)!-cost24(b)!).slice(0,1));
+
+
+---
+<Base title={`Internet ${d.name} | Rychlosti a sítě`} description={`${d.name} a místní internet. Počet měření ČTÚ je ${d.n}, počet zachycených sítí ${d.nets.length}. Porovnejte rychlosti a ověřte dostupnost ve svém domě.`} jsonld={crumbsLd(crumbs)} noindex={!d.indexed}>
+  <PageHead crumbs={crumbs} title={'Internet '+d.name} lead={`ČTÚ NetTest, ${monthName(m[0])} až ${monthName(m.at(-1)!)}. Počet měření pevného připojení v přiřazených polích je ${d.n.toLocaleString('cs-CZ')}.`}/>
+  <section class="section-tight"><div class="wrap">
+    <h2>Naměřené sítě v městské části {d.name}</h2>
+    {main && <p>Nejvíce měření pochází ze sítě <b>{main.name}</b>. Připadá na ni {Math.round(100*main.n/d.n)} % všech zaznamenaných testů v této části Prahy. Místní medián stahování v této síti je <b>{mbps(main.down)}</b>{city && <>, pro stejnou síť v celé Praze vychází {mbps(city.down)}</>}. Podíl testů neodpovídá podílu zákazníků.</p>}
+    {measured.length>1 && <p>Nejvyšší medián mezi sítěmi s alespoň deseti měřeními má {best.name} ({mbps(best.down)}, celkem {best.n} měření). Do tohoto srovnání vstoupilo {measured.length} sítí. Připojení v sousedních domech se může lišit podle technologie a tarifu.</p>}
+    {!d.indexed && <p class="note">Pro spolehlivé srovnání je tu málo měření nebo sítí. Podívejte se také na <a href="/internet/praha/">celou Prahu</a>.</p>}
+    {!!d.nets.length && <div class="table-wrap"><table class="table">
+      <thead><tr><th>Síť</th><th>Měření</th><th>Stahování</th><th>Tarify pro Prahu</th></tr></thead>
+      <tbody>{d.nets.map((x:typeof d.nets[number])=><tr><th>{x.name}</th><td>{x.n.toLocaleString('cs-CZ')}</td><td>{mbps(x.down)}</td>
+        <td>{internetTariffs.some(t=>t.provider===x.key)?<a href={'/internet/praha/?p='+x.key+'#najit'}>Porovnat tarify</a>:<a href={'/regionalni-poskytovatele/?q='+encodeURIComponent(x.name)}>Vyhledat síť</a>}</td>
+      </tr>)}</tbody>
+    </table></div>}
+    <p class="small muted" style="margin-top:12px">Jde o vážené mediány z polí o rozměru 1 × 1 km. Počet polí se středem uvnitř hranice městské části je {d.cells}. Okrajová pole mohou zahrnout i sousední čtvrť. Zdroje <a href="https://nettest.ctu.gov.cz/cs/Opendata">ČTÚ NetTest (CC BY 4.0)</a> a <a href="https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer/8">ČÚZK, RÚIAN</a>.</p>
+    {!!offers.length && <>
+      <h2 style="margin-top:32px">Kolik stojí tarify naměřených sítí?</h2>
+      <p>Pro každou síť s alespoň deseti měřeními a známým ceníkem vybíráme nejlevnější tarif podle součtu měsíčních paušálů za první dva roky. Jde o příklad z nabídky operátora. Naměřenou rychlost nelze přiřadit ke konkrétnímu produktu ani technologii.</p>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Síť a tarif</th><th>Měsíčně na začátku</th><th>Samotný tarif za 2 roky</th><th>Se zařízením a instalací</th></tr></thead>
+        <tbody>{offers.map(t=><tr><td><a href={'/poskytovatele/'+t.provider+'/'}>{providerById[t.provider].name}</a> · {t.name}</td>
+          <td>{kc(monthlyNow(t)!)}{t.promo && <><br/>{t.promo.months} měsíců, pak {kc(t.price!)}</>}</td><td>{kc(cost24(t)!)}</td><td><a href={'/kalkulacka-ceny-internetu/?tarif='+t.id}>{fullCost24(t)==null?'Doplnit poplatky':kc(fullCost24(t)!)}</a></td></tr>)}</tbody>
+      </table></div>
+      <p style="margin-top:14px">Kliknutím na částku v posledním sloupci otevřete podrobný výpočet. Pokud použijete vlastní zařízení, upravte náklady na modem. Před objednáním si potvrďte, zda v domě nebudete potřebovat nový rozvod a kolik by stál.</p>
+    </>}
+    <h2 style="margin-top:32px">Ověřte svůj dům</h2>
+    <p>Měření dokládají přítomnost sítě v okolí. Konkrétní tarif potvrdí operátor podle adresy.</p>
+    <PlaceSearch client:load tabs={false} />
+    <p style="margin-top:22px"><a href="/internet/praha/mestske-casti/">Všech 57 městských částí</a> · <a href="/kalkulacka-ceny-internetu/">Spočítat cenu za 2 roky</a></p>
+  </div></section>
+</Base>

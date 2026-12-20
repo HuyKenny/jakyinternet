@@ -1,0 +1,43 @@
+---
+import Tool from '../layouts/Tool.astro';
+import {internetProviders} from '../lib/data';
+const stories=[
+  ['Vodafone','Kabelový internet','Uživatel gigabitového připojení přes koaxiální kabel byl spokojený s rychlostí i stabilitou. Výhrady měl k dodanému routeru.','czech/comments/1n81hgr/'],
+  ['O2','Brno, Židenice','Po stěhování zákazník řešil kolísání odezvy a krátké výpadky. V diskusi proto hledal zkušenosti přímo ze své čtvrti.','Brno/comments/1wmmbow/'],
+  ['PODA','Ostrava, Hrabůvka','Diskutující hodnotil službu příznivě, ale u starších instalací upozornil na způsob vedení kabelu po bytě. Trasu je dobré domluvit předem.','Ostrava/comments/1hssfjn/'],
+  ['T-Mobile','Podpora a balíček služeb','Zákazník s více službami zmiňuje výhodnější cenu internetu v balíčku a přijatelnou zkušenost se zákaznickou podporou.','czech/comments/1ux2iwj/']
+];
+---
+<Tool title="Zkušenosti s poskytovateli internetu" description="Přečtěte si konkrétní zkušenosti s připojením, instalací a podporou operátorů. Popište také svou zkušenost s internetem doma.">
+  <h2>Co řeší zákazníci</h2>
+  <p>Jde o redakční shrnutí veřejných diskusí. Totožnost autorů ani jejich smlouvy jsme neověřovali. Z jednotlivých příspěvků nelze odvodit kvalitu sítě v celé obci.</p>
+  <div class="grid grid-2">{stories.map(([name,topic,text,path])=><article class="card">
+    <h3>{name} · {topic}</h3><p>{text}</p><a href={'https://www.reddit.com/r/'+path} rel="noopener noreferrer">Původní diskuse na Redditu ↗</a>
+  </article>)}</div>
+  <h2>Jak funguje internet u vás?</h2>
+  <div class="tool-duo">
+    <form id="experience">
+      <div class="tool-inputs">
+        <label>Poskytovatel<select name="provider">{internetProviders.map(p=><option>{p.name}</option>)}<option>Jiný poskytovatel</option></select></label>
+        <label>Obec (nepovinné)<input name="town" maxlength="70" autocomplete="off"/></label>
+      </div>
+      <label>Vaše zkušenost<textarea name="story" required minlength="20" maxlength="700" placeholder="Jak dlouho službu používáte, jak funguje večer a jak operátor řešil případnou poruchu?"></textarea></label>
+      <p class="small muted">Vynechte přesnou adresu, číslo smlouvy a kontaktní údaje. Zprávu ještě zkontrolujete ve svém e-mailovém programu.</p>
+      <button type="submit" class="btn btn-primary">Připravit e-mail redakci</button>
+    </form>
+    <div class="tool-output"><h3>Co se stane se zprávou?</h3>
+      <p>Text se skládá jen ve vašem prohlížeči. Odeslání potvrdíte ve své poště. Po odeslání redakce uvidí i vaši e-mailovou adresu. Příspěvek se na webu automaticky neobjeví.</p>
+      <p>Poštu můžete napsat i přímo na <a href="mailto:info@jakyinternet.cz">info@jakyinternet.cz</a>.</p>
+    </div>
+  </div>
+  <noscript><style>#experience{display:none}</style></noscript>
+  <script>
+    const form=document.querySelector<HTMLFormElement>('#experience')!;
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const f=new FormData(form);
+      const body=[f.get('provider'), f.get('town'), f.get('story')].filter(Boolean).join('\n\n');
+      location.href='mailto:info@jakyinternet.cz?subject='+encodeURIComponent('Zkušenost s poskytovatelem')+'&body='+encodeURIComponent(body);
+    });
+  </script>
+</Tool>

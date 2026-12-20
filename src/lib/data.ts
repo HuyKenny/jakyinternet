@@ -32,8 +32,11 @@ export interface Tariff {
   promo: { price: number; months: number } | null;
   commitment: number;
   modemMonthly?: number;
+  modemPromo?: { price: number; months: number };
+  installFee?: number;
+  feeSource?: string;
   router: string | null;
-  install: string;
+  install: string | null;
   tv: { name: string; channels: number; included: boolean } | null;
   note: string;
   source: string;
@@ -85,12 +88,7 @@ export const TECH: Record<Tech, { label: string; short: string; slug: string; de
 export const NATIONAL = ['o2', 'tmobile', 'vodafone', 'nejpripojeni'];
 export const VERIFIED = tariffs.reduce((m, t) => (t.verified > m ? t.verified : m), '');
 
-/** Monthly fees for the first 24 months (tariff only, without modem). */
-export function cost24(t: Tariff): number | null {
-  if (t.price == null) return null;
-  const m = t.promo ? Math.min(t.promo.months, 24) : 0;
-  return (t.promo ? t.promo.price * m : 0) + t.price * (24 - m);
-}
+export { cost24 } from './costs';
 
 export function monthlyNow(t: Tariff): number | null {
   return t.promo ? t.promo.price : t.price;

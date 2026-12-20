@@ -23,7 +23,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "ve výši 200 Kč"
+  "promoText": "ve výši 200 Kč",
+  "installFee": 0
  },
  {
   "id": "o2-max-50",
@@ -49,7 +50,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "ve výši 200 Kč"
+  "promoText": "ve výši 200 Kč",
+  "installFee": 0
  },
  {
   "id": "o2-max-100",
@@ -75,7 +77,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "ve výši 200 Kč"
+  "promoText": "ve výši 200 Kč",
+  "installFee": 0
  },
  {
   "id": "o2-max-250",
@@ -101,7 +104,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "ve výši 200 Kč"
+  "promoText": "ve výši 200 Kč",
+  "installFee": 0
  },
  {
   "id": "o2-max-500",
@@ -127,7 +131,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "ve výši 200 Kč"
+  "promoText": "ve výši 200 Kč",
+  "installFee": 0
  },
  {
   "id": "o2-opticky-250",
@@ -153,7 +158,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "50 Kč u O2 Internet Optický 250"
+  "promoText": "50 Kč u O2 Internet Optický 250",
+  "installFee": 0
  },
  {
   "id": "o2-opticky-500",
@@ -179,7 +185,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "150 Kč u O2 Internet Optický 500"
+  "promoText": "150 Kč u O2 Internet Optický 500",
+  "installFee": 0
  },
  {
   "id": "o2-opticky-1000",
@@ -205,7 +212,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "200 Kč u O2 Internet Optický 1000"
+  "promoText": "200 Kč u O2 Internet Optický 1000",
+  "installFee": 0
  },
  {
   "id": "o2-opticky-2000",
@@ -231,7 +239,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "500 Kč u O2 Internet Optický 2000"
+  "promoText": "500 Kč u O2 Internet Optický 2000",
+  "installFee": 0
  },
  {
   "id": "o2-kabelovy-100",
@@ -252,7 +261,8 @@
   "note": "Jen v domech s kabelovým rozvodem, který O2 využívá.",
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0
  },
  {
   "id": "o2-kabelovy-300",
@@ -277,7 +287,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "50 Kč u O2 Internet Kabelový 300"
+  "promoText": "50 Kč u O2 Internet Kabelový 300",
+  "installFee": 0
  },
  {
   "id": "o2-kabelovy-500",
@@ -302,7 +313,8 @@
   "source": "https://www.o2.cz/osobni/ceniky-a-dokumenty",
   "commitment": 0,
   "verified": "2026-12-07",
-  "promoText": "150 Kč u O2 Internet Kabelový 500"
+  "promoText": "150 Kč u O2 Internet Kabelový 500",
+  "installFee": 0
  },
  {
   "id": "tm-fiber-250",
@@ -316,13 +328,20 @@
    "price": 299,
    "months": 12
   },
-  "router": "modem za 1 Kč/měs. na 12 měsíců při objednávce online",
+  "router": "prémiový modem online 1 Kč/měs. první rok, poté 75 Kč/měs.",
   "install": "profesionální instalace zdarma",
   "note": "Akce pro objednávky do 31. 12. 2026.",
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  },
+  "modemMonthly": 75,
+  "feeSource": "https://www.t-mobile.cz/internet-modemy"
  },
  {
   "id": "tm-fiber-500",
@@ -336,13 +355,20 @@
    "price": 299,
    "months": 12
   },
-  "router": "modem za 1 Kč/měs. na 12 měsíců při objednávce online",
+  "router": "prémiový modem online 1 Kč/měs. první rok, poté 75 Kč/měs.",
   "install": "profesionální instalace zdarma",
   "note": "Akce pro objednávky do 31. 12. 2026.",
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  },
+  "modemMonthly": 75,
+  "feeSource": "https://www.t-mobile.cz/internet-modemy"
  },
  {
   "id": "tm-fiber-1000",
@@ -356,13 +382,20 @@
    "price": 299,
    "months": 12
   },
-  "router": "modem za 1 Kč/měs. na 12 měsíců při objednávce online",
+  "router": "prémiový modem online 1 Kč/měs. první rok, poté 75 Kč/měs.",
   "install": "profesionální instalace zdarma",
   "note": "Akce pro objednávky do 31. 12. 2026.",
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  },
+  "modemMonthly": 75,
+  "feeSource": "https://www.t-mobile.cz/internet-modemy"
  },
  {
   "id": "tm-fiber-2000",
@@ -376,13 +409,20 @@
    "price": 299,
    "months": 12
   },
-  "router": "modem za 1 Kč/měs. na 12 měsíců při objednávce online",
+  "router": "prémiový modem online 1 Kč/měs. první rok, poté 75 Kč/měs.",
   "install": "profesionální instalace zdarma",
   "note": "Akce pro objednávky do 31. 12. 2026.",
   "source": "https://eshop.t-mobile.cz/tarify/internet",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  },
+  "modemMonthly": 75,
+  "feeSource": "https://www.t-mobile.cz/internet-modemy"
  },
  {
   "id": "tm-cable-250",
@@ -399,7 +439,12 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  }
  },
  {
   "id": "tm-cable-500",
@@ -416,7 +461,12 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  }
  },
  {
   "id": "tm-cable-1000",
@@ -433,7 +483,12 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  }
  },
  {
   "id": "tm-cable-2000",
@@ -450,7 +505,12 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemPromo": {
+   "price": 1,
+   "months": 12
+  }
  },
  {
   "id": "tm-xdsl-20",
@@ -604,7 +664,8 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0
  },
  {
   "id": "vf-cable-250",
@@ -625,7 +686,8 @@
   "source": "https://www.vodafone.cz/internet/internet-250mb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0
  },
  {
   "id": "vf-cable-500",
@@ -646,7 +708,8 @@
   "source": "https://www.vodafone.cz/internet/internet-500mb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0
  },
  {
   "id": "vf-cable-1000",
@@ -654,19 +717,21 @@
   "name": "Internet Cable+ 1000",
   "tech": "kabel",
   "down": 1000,
-  "up": null,
+  "up": 200,
   "price": 599,
   "promo": {
    "price": 299,
    "months": 12
   },
-  "router": "router s Wi-Fi 7",
+  "router": "Vodafone Station Wi-Fi 6 za 100 Kč/měs.",
   "install": "instalace u vás doma zdarma",
   "note": "Disney+ na 3 měsíce jako dárek.",
-  "source": "https://www.vodafone.cz/internet/",
+  "source": "https://www.vodafone.cz/internet/internet-1gb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemMonthly": 100
  },
  {
   "id": "vf-cable-2000",
@@ -680,13 +745,15 @@
    "price": 299,
    "months": 12
   },
-  "router": "router s Wi-Fi 7",
+  "router": "Ultra Hub 7 za 120 Kč/měs.",
   "install": "instalace u vás doma zdarma",
   "note": "Disney+ na 3 měsíce jako dárek.",
-  "source": "https://www.vodafone.cz/internet/",
+  "source": "https://www.vodafone.cz/internet/internet-2gb/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemMonthly": 120
  },
  {
   "id": "vf-gigacube",
@@ -717,13 +784,16 @@
    "price": 300,
    "months": 12
   },
-  "router": "možnost routeru Wi-Fi MAX 7",
+  "router": "volitelně jedna jednotka Wi-Fi MAX za 90 Kč/měs.",
   "install": "instalace zdarma",
   "note": "Akce pro nové zákazníky, bez závazku.",
   "source": "https://www.poda.cz/internet/opticky-internet-do-bytu/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemMonthly": 90,
+  "feeSource": "https://www.poda.cz/internet/wifi-max/"
  },
  {
   "id": "poda-2giga-byt-tv",
@@ -737,7 +807,7 @@
    "price": 440,
    "months": 12
   },
-  "router": "možnost routeru Wi-Fi MAX 7",
+  "router": "volitelně jedna jednotka Wi-Fi MAX za 90 Kč/měs.",
   "install": "instalace zdarma",
   "tv": {
    "name": "Mých 10 + TV",
@@ -747,7 +817,10 @@
   "note": "Internet s televizí, víc než 160 kanálů.",
   "source": "https://www.poda.cz/internet/opticky-internet-do-bytu/",
   "commitment": 0,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemMonthly": 90,
+  "feeSource": "https://www.poda.cz/internet/wifi-max/"
  },
  {
   "id": "poda-1giga-dum",
@@ -767,7 +840,9 @@
   "source": "https://www.poda.cz/",
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "installFee": 0,
+  "modemMonthly": 0
  },
  {
   "id": "uvt-optika",
@@ -784,7 +859,8 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "modemMonthly": 0
  },
  {
   "id": "uvt-bezdrat",
@@ -801,7 +877,8 @@
   "promo": null,
   "commitment": 0,
   "tv": null,
-  "verified": "2026-12-07"
+  "verified": "2026-12-07",
+  "modemMonthly": 0
  },
  {
   "id": "starnet-internet",

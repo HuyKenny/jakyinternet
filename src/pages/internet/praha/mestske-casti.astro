@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import {districts} from '../../../lib/prague';
+import {crumbsLd} from '../../../lib/data';
+const crumbs=[{name:'Úvod',url:'/'},{name:'Praha',url:'/internet/praha/'},{name:'Městské části'}];
+---
+<Base title="Internet v Praze podle městských částí" description="Všech 57 městských částí Prahy. Vyberte svou čtvrť a zjistěte, jaké místní sítě lidé využívají a jak rychlý internet tam naměřili." jsonld={crumbsLd(crumbs)}>
+  <PageHead crumbs={crumbs} title="Internet podle městských částí Prahy" lead="Vyberte čtvrť a podívejte se na počty měření a rychlosti jednotlivých sítí."/>
+  <section class="section-tight"><div class="wrap">
+    <p>Data ČTÚ NetTest přiřazujeme podle středu kilometrových polí. U hranic městských částí jsou výsledky orientační. Podle počtu měření poznáte, nakolik jsou výsledky podložené. Měření z jedné domácnosti se mohou opakovat. <a href="/dostupnost-internetu/">Vyhledat přesnou adresu</a></p>
+    <div class="grid grid-3">
+      {districts.map(d=><a href={'/internet/praha/'+d.slug+'/'} class="card card-link"><h2 style="font-size:1.2rem">{d.name} →</h2><span class="muted">{d.n ? d.n.toLocaleString('cs-CZ')+' měření · počet sítí '+d.nets.length : 'Bez dostatku měření'}</span></a>)}
+    </div>
+  </div></section>
+</Base>

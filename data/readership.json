@@ -1,0 +1,11 @@
+{
+  "from": "2026-12-13",
+  "until": "2026-12-19",
+  "source": "Cloudflare Analytics, httpRequestsAdaptiveGroups, sum.visits, origin paths /poradna/*, GET 200, UTC",
+  "visits": {
+    "jaky-wifi-router-vybrat": 10,
+    "oneplay-zdarma-k-o2-internetu": 8,
+    "oneplay-zkusebni-doba-a-aktivace": 8,
+    "oneplay-cena-a-balicky": 8
+  }
+}

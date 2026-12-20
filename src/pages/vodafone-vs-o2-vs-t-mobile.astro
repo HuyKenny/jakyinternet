@@ -1,0 +1,51 @@
+---
+import Tool from '../layouts/Tool.astro';
+import { internetTariffs, providerById, mbps, kc, cost24, monthlyNow, czDate } from '../lib/data';
+import { modem24, fullCost24 } from '../lib/costs';
+const providers=['vodafone','o2','tmobile'];
+const tiers=[1000,250,500,2000];
+const groups=tiers.map(down => providers.map(id=>internetTariffs.find(t=>t.provider===id && t.down===down && t.tech===(id==='vodafone'?'kabel':'optika'))!));
+const amount=(n:number|null)=>n==null?'Neznámá':kc(n);
+---
+<Tool title="Vodafone vs. O2 vs. T-Mobile | Internet na doma" heading="Vodafone vs. O2 vs. T-Mobile" description="Porovnejte pevný internet stejné rychlosti u tří operátorů. Zjistíte cenu po akci, náklady na modem i součet za první dva roky.">
+  <div class="row" id="tier">
+    {tiers.map((d,i)=><button type="button" class={'btn btn-sm'+(i===0?' btn-primary':'')} aria-controls={'tier-'+d} aria-pressed={i===0?'true':'false'}>{mbps(d)}</button>)}
+  </div>
+  {groups.map((plans,i)=>{
+    const best=plans.filter(t=>fullCost24(t)!=null).sort((a,b)=>fullCost24(a)!-fullCost24(b)!)[0];
+    return <section id={'tier-'+tiers[i]} hidden={i!==0}>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Stahování až {mbps(tiers[i])}</th>{plans.map(t=><th><a href={'/poskytovatele/'+t.provider+'/'}>{providerById[t.provider].name}</a></th>)}</tr></thead>
+          <tbody>
+            <tr><th>Tarif</th>{plans.map(t=><td>{t.name}</td>)}</tr>
+            <tr><th>Odesílání až</th>{plans.map(t=><td>{t.up ? mbps(t.up) : 'Neuvádí'}</td>)}</tr>
+            <tr><th>Měsíčně na začátku</th>{plans.map(t=><td>{amount(monthlyNow(t))}{t.promo?' na '+t.promo.months+' měs.':''}</td>)}</tr>
+            <tr><th>Běžná měsíční cena</th>{plans.map(t=><td>{amount(t.price)}</td>)}</tr>
+            <tr><th>Tarif za 2 roky</th>{plans.map(t=><td>{amount(cost24(t))}</td>)}</tr>
+            <tr><th>Zařízení za 2 roky</th>{plans.map(t=><td>{amount(modem24(t))}<br/><small>{t.router}</small></td>)}</tr>
+            <tr><th>Instalace</th>{plans.map(t=><td>{t.install || 'Ověřte cenu'}</td>)}</tr>
+            <tr><th>Celkem za 24 měsíců</th>{plans.map(t=><td class={best && fullCost24(t)===fullCost24(best)?'best':''}><b>{amount(fullCost24(t))}</b><br/><a href={'/kalkulacka-ceny-internetu/?tarif='+t.id}>Přepočítat</a></td>)}</tr>
+            <tr><th>Dostupnost</th>{plans.map(t=><td><a href={'/go/'+t.provider+'/?t='+t.id+'&f=tri-operatori'} rel="sponsored nofollow noopener" target="_blank">Ověřit adresu →</a></td>)}</tr>
+            <tr><th>Podklady</th>{plans.map(t=><td><a href={t.source}>Ceník {czDate(t.verified)}</a>{t.feeSource && <><br/><a href={t.feeSource}>Zařízení</a></>}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      {best && <p class="note">Při rychlosti {mbps(tiers[i])} vychází nejnižší známý součet na <b>{amount(fullCost24(best))}</b> s uvedeným zařízením a při splnění podmínek online objednávky.</p>}
+    </section>;
+  })}
+  <div class="narrow prose"><h2>Stejná rychlost, různé přípojky</h2>
+    <p>Porovnáváme kabelový internet Vodafone a optické tarify O2 a T-Mobile. U vlastní techniky nebo při sjednání více služeb se může pořadí změnit. Akční ceny a dostupnost ověřte před objednávkou. Za objednávku přes partnerský odkaz můžeme získat provizi.</p>
+    <p><a href="/zkusenosti-s-poskytovateli/">Zkušenosti zákazníků</a> · <a href="/regionalni-poskytovatele/">Místní alternativy</a></p>
+  </div>
+  <script>
+    const buttons=document.querySelectorAll<HTMLButtonElement>('#tier button');
+    for (const button of buttons) button.onclick=()=>{
+      for(const b of buttons) {
+        b.setAttribute('aria-pressed',String(b===button));
+        b.classList.toggle('btn-primary',b===button);
+        document.getElementById(b.getAttribute('aria-controls')!)!.hidden=b!==button;
+      }
+    };
+  </script>
+</Tool>
