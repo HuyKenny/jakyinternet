@@ -39,6 +39,7 @@ test('changing municipality drops stale provider and address, preserving filters
 test('homepage, city and country agree on the national statistic',()=>{
   const read=path=>readFileSync(new URL('../dist/'+path+'index.html',import.meta.url),'utf8');
   const home=read('');
+  assert.equal((home.match(/for="home-place"/g) ?? []).length,1);
   const median=home.match(/ČR <b>(\d+ Mb\/s)<\/b>/)?.[1];
   assert.ok(median);
   assert.ok(read('internet/brno/').includes('vážený medián obcí '+median));

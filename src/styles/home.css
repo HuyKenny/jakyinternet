@@ -4,7 +4,7 @@
 .home-search {width:52%;padding:clamp(48px,4.6vw,78px) clamp(30px,5vw,80px) clamp(40px,4vw,70px) 0}
 .home h1 {font-size:clamp(3.2rem,5vw,4.65rem);color:white;line-height:1.01;letter-spacing:-.047em;font-weight:800;margin:0}
 .home-search>p {font-size:clamp(1.09rem,1.5vw,1.32rem);margin:18px 0 28px;line-height:1.4}
-.home-search>label {display:block;font-weight:680;margin-bottom:7px}
+.home-search .search-label {display:block;font-weight:680;margin-bottom:7px}
 .home-search>a {display:inline-flex;gap:10px;align-items:center;color:white;margin-top:18px;text-decoration:underline;text-underline-offset:4px;font-size:.96rem}
 .home-search>a span {font-size:1.2rem}
 .home-search .osearch-box {padding:0 0 0 16px;border:0;gap:8px;color:var(--ink);box-shadow:none}
