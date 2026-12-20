@@ -61,6 +61,10 @@ export default function PlaceSearch({ onPick, inputId = 'location', mode: initMo
     return () => { clearTimeout(t); ctl.current?.abort(); };
   }, [q, rows, mode, open]);
 
+  useEffect(() => {
+    if (open && hits[sel]) document.getElementById(inputId + '-option-' + sel)?.scrollIntoView({block:'nearest'});
+  }, [sel]);
+
   async function pick(h?: (typeof hits)[number]) {
     if (!h) {
       setErr(q.trim() ? 'Vyberte některou z nabízených adres nebo obcí.' : 'Nejprve napište adresu nebo název obce.');
@@ -102,15 +106,16 @@ export default function PlaceSearch({ onPick, inputId = 'location', mode: initMo
           <button type="button" aria-pressed={mode === 'obec'} onClick={() => { setMode('obec'); ensure(); setHits([]); }}>Obec</button>
         </div>
       )}
+      <label class={mode === 'auto' ? 'search-label' : 'sr-only'} for={inputId}>{mode === 'adresa' ? 'Vaše adresa' : mode === 'auto' ? 'Vaše adresa nebo obec' : 'Vaše obec'}</label>
       <form class="osearch" role="search" onSubmit={(e) => { e.preventDefault(); const value = norm(q.trim());
         const exact = rows.find(r => norm(r[0]) === value);
         pick(hits[sel] ?? (exact ? {label:exact[0],sub:exact[1],row:exact} : undefined)); }}>
-        <label class="sr-only" for={inputId}>{mode === 'adresa' ? 'Vaše adresa' : mode === 'auto' ? 'Vaše adresa nebo obec' : 'Vaše obec'}</label>
         <div class="osearch-box">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
           <input
             id={inputId} type="text" autocomplete="off" spellcheck={false} placeholder={ph} value={q}
-            role="combobox" aria-expanded={open && hits.length > 0} aria-controls={inputId + '-list'} aria-autocomplete="list"
+            role="combobox" aria-expanded={open && hits.length > 0} aria-controls={open && hits.length ? inputId + '-list' : undefined} aria-autocomplete="list"
+            aria-activedescendant={open && hits[sel] ? inputId + '-option-' + sel : undefined}
             onFocus={() => { ensure(); setOpen(true); }}
             onInput={(e) => { ensure(); setHits([]); setSel(0); setQ((e.target as HTMLInputElement).value); setOpen(true); }}
             onKeyDown={(e) => {
@@ -125,14 +130,14 @@ export default function PlaceSearch({ onPick, inputId = 'location', mode: initMo
         {open && hits.length > 0 && (
           <ul class="osearch-list" id={inputId + '-list'} role="listbox">
             {hits.map((h, i) => (
-              <li role="option" aria-selected={i === sel} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(h)} onMouseEnter={() => setSel(i)}>
+              <li id={inputId + '-option-' + i} role="option" aria-selected={i === sel} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(h)} onMouseEnter={() => setSel(i)}>
                 <span>{h.label}</span><small>{h.sub}</small>
               </li>
             ))}
           </ul>
         )}
       </form>
-      {err && <p class="small" style={{ color: 'var(--amber)', margin: '8px 0 0' }}>{err}</p>}
+      {err && <p role="alert" class="small" style={{ color: 'var(--amber)', margin: '8px 0 0' }}>{err}</p>}
     </div>
   );
 }
