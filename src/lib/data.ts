@@ -1,3 +1,4 @@
+import { pragueDay, priceAt } from './costs';
 import providersJson from '../../data/providers.json';
 import tariffsJson from '../../data/tariffs.json';
 import obceJson from '../../data/obce.json';
@@ -31,6 +32,8 @@ export interface Tariff {
   price: number | null;
   promo: { price: number; months: number } | null;
   commitment: number;
+  promoUntil?: string;
+  modemUntil?: string;
   modemMonthly?: number;
   modemPromo?: { price: number; months: number };
   installFee?: number;
@@ -62,7 +65,8 @@ export interface CovProvider { id?: string; name?: string; n: number; down: numb
 export interface Cov { n: number; down: number; p: CovProvider[] }
 
 export const providers = providersJson as Provider[];
-export const tariffs = tariffsJson as Tariff[];
+const buildDay=pragueDay();
+export const tariffs = (tariffsJson as Tariff[]).map(t=>priceAt(t,buildDay));
 // Prefer the customary Czech locative where the registry supplies a variant.
 const locative: Record<string, string> = { Brno: 'v Brně', Chomutov: 'v Chomutově', Cheb: 'v Chebu' };
 export const obce = (obceJson as Obec[]).map((o) => ({

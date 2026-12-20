@@ -1,10 +1,11 @@
+import { quality } from '../lib/advice';
 import { useRef, useState } from 'preact/hooks';
 
 type Sum = { download?: number; upload?: number; latency?: number; jitter?: number };
 const mb = (bps?: number) => (bps == null ? '—' : bps >= 1e9 ? (bps / 1e9).toFixed(2).replace('.', ',') : String(Math.round(bps / 1e6)));
 const unit = (bps?: number) => (bps == null ? '' : bps >= 1e9 ? 'Gb/s' : 'Mb/s');
 
-export default function SpeedTest({ median, mode = 'internet' }: { median?: number; mode?: 'internet' | 'wifi' | 'ping' }) {
+export default function SpeedTest({ median, mode = 'internet' }: { median?: number; mode?: 'internet' | 'wifi' | 'ping' | 'quality' }) {
   const [state, setState] = useState<'idle' | 'run' | 'done' | 'err'>('idle');
   const [sum, setSum] = useState<Sum>({});
   const eng = useRef<any>(null);
@@ -14,7 +15,17 @@ export default function SpeedTest({ median, mode = 'internet' }: { median?: numb
     setSum({});
     try {
       const { default: SpeedTestEngine } = await import('@cloudflare/speedtest');
-      const e = new SpeedTestEngine({ autoStart: false, logAimApiUrl: null });
+      const options={autoStart:false,logAimApiUrl:null};
+      // A capped payload is enough to assess streaming without saturating gigabit lines.
+      const e = new SpeedTestEngine(mode!=='quality'?options:{...options, measurements:[
+        {type:'latency',numPackets:2},
+        {type:'download',bytes:100000,count:1,bypassMinDuration:true},
+        {type:'latency',numPackets:20},
+        {type:'download',bytes:1000000,count:4},
+        {type:'upload',bytes:1000000,count:4},
+        {type:'download',bytes:5000000,count:3},
+        {type:'upload',bytes:3000000,count:3}
+      ]});
       eng.current = e;
       e.onResultsChange = () => setSum({ ...e.results.getSummary() });
       e.onFinish = (r: any) => { setSum({ ...r.getSummary() }); setState('done'); };
@@ -65,7 +76,7 @@ export default function SpeedTest({ median, mode = 'internet' }: { median?: numb
       </div>
       <div class="row" style={{ justifyContent: 'center', marginTop: 18 }}>
         {state !== 'idle' && <button type="button" class="btn btn-primary" onClick={start} disabled={state === 'run'}>{state === 'run' ? <><span class="spin" /> Měřím</> : 'Změřit znovu'}</button>}
-        <span class="small muted">{state === 'run' ? 'Test trvá asi 20–40 sekund. Mezitím nic nestahujte.' : 'Měří se proti nejbližšímu serveru Cloudflare. Výsledek nikam neukládáme.'}</span>
+        <span class="small muted">{state === 'run' ? 'Během měření nic nestahujte.' : 'Měří se proti nejbližšímu serveru Cloudflare. Výsledek nikam neukládáme.'}</span>
       </div>
       {state === 'err' && <p style={{ marginTop: 14 }}>Test se nepodařilo dokončit. Zkuste vypnout blokování reklam, nebo to zkuste znovu.</p>}
       {mode === 'ping' && pingAdvice && (
@@ -73,7 +84,13 @@ export default function SpeedTest({ median, mode = 'internet' }: { median?: numb
           <p style={{ margin: 0 }}><b>{pingAdvice.t}</b> {pingAdvice.d}{jit != null ? ` Kolísání ${jit} ms ${jit < 10 ? 'je v pořádku' : 'je vyšší, hovory a hry se mohou trhat'}.` : ''}</p>
         </div>
       )}
-      {mode !== 'ping' && advice && (
+      {mode === 'quality' && state==='done' && <section class="tool-output" style={{marginTop:20,textAlign:'left'}} aria-live="polite">
+        <h2>Jak si vede vaše připojení</h2>
+        <dl>{quality(sum).map(([name,value])=><div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+        <p>Jde o měření vůči Cloudflare. Skutečná odezva na herním serveru se může lišit. Pro porovnání zopakujte test večer a přes kabel.</p>
+        <a href="/mapa-rychlosti-internetu/">Porovnat s okolím adresy →</a>
+      </section>}
+      {mode !== 'ping' && mode !== 'quality' && advice && (
         <div class="note" style={{ marginTop: 20, textAlign: 'left' }}>
           <p style={{ margin: 0 }}><b>{advice.t}</b> {advice.d}{wifiTip ? ` ${wifiTip}` : ''}{median ? ` Medián pevného připojení v Česku je podle ČTÚ ${median} Mb/s, vy máte ${down > median ? 'víc' : 'méně'}.` : ''}</p>
           <p class="row" style={{ margin: '12px 0 0' }}>

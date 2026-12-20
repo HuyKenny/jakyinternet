@@ -1,0 +1,17 @@
+---
+import Tool from '../layouts/Tool.astro';
+import CityRanking from '../islands/CityRanking';
+import {coverage,obce,monthName,providers} from '../lib/data';
+const town=obce.find(o=>o.slug==='praha')!;
+const c=coverage.obce[town.kod];
+const initial={...town,n:c.n,down:c.down,p:c.p.map(x=>[x.id||'',x.name||'',x.n,x.down,x.up] as [string,string,number,number,number])};
+const m=coverage.meta.months;
+---
+<Tool title="Žebříček poskytovatelů internetu podle města" description="Které sítě mají ve vašem městě nejlepší naměřené rychlosti? Porovnejte stahování, odesílání a počet měření internetu podle obce.">
+  <CityRanking client:load names={Object.fromEntries(providers.map(p=>[p.id,p.name]))} initial={initial}/>
+  <div class="prose narrow">
+    <h2>Jak vzniká pořadí sítí</h2>
+    <p>Porovnáváme mediány z měření pevného připojení <a href="https://nettest.ctu.gov.cz/cs/Opendata">ČTÚ NetTest (CC BY 4.0)</a> za období {monthName(m[0])} až {monthName(m.at(-1)!)}. Při shodě rozhoduje vyšší počet měření a poté název sítě. Obchodní spolupráce na pořadí nemá vliv.</p>
+    <p>Výsledky ovlivňuje domácí Wi-Fi, typ přípojky a objednaná rychlost. Více měření může pocházet ze stejné domácnosti. Žebříček nehodnotí zákaznickou podporu ani četnost poruch a nepotvrzuje dostupnost konkrétního tarifu.</p>
+  </div>
+</Tool>

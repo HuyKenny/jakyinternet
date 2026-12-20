@@ -1,15 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import PlaceSearch from '../islands/PlaceSearch';
+import HomeSelection from '../islands/Partners';
 import Faq from '../components/Faq.astro';
-import { topPerPartner, sortTariffs } from '../islands/logic';
-import { internetTariffs, clientProviders, obcePages, obce, groupMedian, mbps, kc, monthlyNow, czDate, faqLd, coverage, monthName } from '../lib/data';
+
+import { internetTariffs, clientProviders, obcePages, obce, groupMedian, mbps, regional, czDate, faqLd, coverage, monthName } from '../lib/data';
 import readership from '../../data/readership.json';
 import '../styles/home.css';
 
 const providers = clientProviders();
-const offers = topPerPartner(sortTariffs(internetTariffs, 'total'), providers);
+
 const posts = (await getCollection('poradna')).filter(p => p.id !== 'opticky-internet-vs-5g').sort((a,b) => +b.data.date - +a.data.date);
 const popular = Object.keys(readership.visits).flatMap(id => posts.filter(p => p.id === id));
 const towns = ['praha','brno','ostrava','plzen','liberec','olomouc'].flatMap(slug => obcePages.filter(o=>o.slug === slug));
@@ -30,36 +30,7 @@ const faq: [string,string][] = [
       location.replace('/srovnani/?' + new URLSearchParams([...params].filter(([k])=>['obec','kod','p','tech','min','max','sort','tv'].includes(k))) + '#najit');
   </script>
   <div class="home">
-    <section class="home-intro" id="najit">
-      <div class="wrap"><div class="home-search">
-        <h1>Jaký internet<br/>u vás doma?</h1>
-        <p>Porovnejte nabídky internetu ve svém okolí.</p>
-        <PlaceSearch client:load inputId="home-place" mode="auto" tabs={false} placeholder="Ulice a číslo domu, obec" />
-        <a href="/srovnani/">Prohlédnout všechny tarify <span aria-hidden="true">→</span></a>
-      </div></div>
-      <img src="/img/internet-doma.webp" width="1480" height="987" alt="Wi-Fi router na okně s výhledem na Prahu" fetchpriority="high" />
-    </section>
-    <section class="wrap home-block">
-      <div class="home-title"><h2>Doporučené nabídky</h2><a href="/srovnani/">Všechny tarify →</a></div>
-      <div class="home-offers">
-        {offers.map((t,i) => {
-          const p = providers[t.provider];
-          const price = monthlyNow(t);
-          return <article data-tariff={t.id}>
-            <div class="offer-id">
-              <h3>{p.logo && <img src={p.logo} width="42" height="42" alt="" />}{p.name}</h3>
-              <p>{t.name}</p>
-            </div>
-            <div class="offer-cost">
-              {price == null ? <b class="ask-price">Cena dle adresy</b> : <b>{kc(price)}<small> / měs.</small></b>}
-              <p>{t.promo ? `${t.promo.months} měs., pak ${kc(t.price!).replace(' ',' ')}` : t.modemMonthly ? `Modem +${kc(t.modemMonthly)}/měs.` : t.price == null ? 'Zapůjčení zařízení zdarma' : 'Měsíční cena tarifu'}</p>
-            </div>
-            <a class="btn" href={`/go/${p.id}/?t=${t.id}&f=home`} data-go={p.id} data-rec={i===0?'1':'p'} target="_blank" rel="sponsored nofollow noopener" aria-label={`Ověřit nabídku ${p.name}`}>{price == null ? 'Zjistit cenu' : 'Ověřit dostupnost'} <span aria-hidden="true">→</span></a>
-          </article>;
-        })}
-      </div>
-      <p class="home-note">Partnerské nabídky. Za objednávku můžeme získat provizi. <a href="/jak-srovnavame/#provize">Jak vybíráme tarify</a></p>
-    </section>
+    <HomeSelection client:load tariffs={internetTariffs} providers={providers} regional={regional}/>
     <section class="home-places"><div class="wrap">
       <div><h2>Internet ve vašem městě</h2>
         <p>Kolik místních sítí máte na výběr a jak rychle u vás internet funguje?</p>

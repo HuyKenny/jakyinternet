@@ -1,7 +1,7 @@
 ---
 import Tool from '../layouts/Tool.astro';
 import { internetTariffs, providerById, mbps, kc, cost24, monthlyNow, czDate } from '../lib/data';
-import { modem24, fullCost24 } from '../lib/costs';
+import { modem24, monthly24, fullCost24 } from '../lib/costs';
 const providers=['vodafone','o2','tmobile'];
 const tiers=[1000,250,500,2000];
 const groups=tiers.map(down => providers.map(id=>internetTariffs.find(t=>t.provider===id && t.down===down && t.tech===(id==='vodafone'?'kabel':'optika'))!));
@@ -26,6 +26,7 @@ const amount=(n:number|null)=>n==null?'Neznámá':kc(n);
             <tr><th>Zařízení za 2 roky</th>{plans.map(t=><td>{amount(modem24(t))}<br/><small>{t.router}</small></td>)}</tr>
             <tr><th>Instalace</th>{plans.map(t=><td>{t.install || 'Ověřte cenu'}</td>)}</tr>
             <tr><th>Celkem za 24 měsíců</th>{plans.map(t=><td class={best && fullCost24(t)===fullCost24(best)?'best':''}><b>{amount(fullCost24(t))}</b><br/><a href={'/kalkulacka-ceny-internetu/?tarif='+t.id}>Přepočítat</a></td>)}</tr>
+            <tr><th>Průměr měsíčně se zařízením a instalací</th>{plans.map(t=><td><b>{amount(monthly24(t))}</b></td>)}</tr>
             <tr><th>Dostupnost</th>{plans.map(t=><td><a href={'/go/'+t.provider+'/?t='+t.id+'&f=tri-operatori'} rel="sponsored nofollow noopener" target="_blank">Ověřit adresu →</a></td>)}</tr>
             <tr><th>Podklady</th>{plans.map(t=><td><a href={t.source}>Ceník {czDate(t.verified)}</a>{t.feeSource && <><br/><a href={t.feeSource}>Zařízení</a></>}</td>)}</tr>
           </tbody>

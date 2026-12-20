@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'preact/hooks';
-import { fullCost24, modem24 } from '../lib/costs';
+import { fullCost24, monthly24, modem24, localChoice, byCompleteCost } from '../lib/costs';
+import { Partners } from './Partners';
+import type { Loc } from './logic';
 import type { Near } from './geo';
 import type { Tariff } from '../lib/data';
 import TariffCard, { BrandTile, cost24, kc, mbps, type P } from './TariffCard';
 import { nowPrice, plural, topPerPartner, sortTariffs, type Sort } from './logic';
 
-export default function Results({ near, list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
-  near?: Near[]; list: Tariff[]; providers: Record<string, P>; from: string; sort: Sort; onSort?: (s: Sort) => void; limit?: number; summary?: boolean; empty?: preact.ComponentChildren;
+export default function Results({ town, near, list, providers, from, sort, onSort, limit = 0, summary = true, empty }: {
+  town?: Loc|null; near?: Near[]; list: Tariff[]; providers: Record<string, P>; from: string; sort: Sort; onSort?: (s: Sort) => void; limit?: number; summary?: boolean; empty?: preact.ComponentChildren;
 }) {
   const [picked, setPicked] = useState<string[]>([]);
   const [open, setOpen] = useState(false);
@@ -14,12 +16,13 @@ export default function Results({ near, list, providers, from, sort, onSort, lim
   const [rows, setRows] = useState(false);
 
   const byRule = useMemo(() => sortTariffs(list, sort), [list, sort]);
-  const top = useMemo(() => sort === 'recommended' ? topPerPartner(byRule, providers) : [], [sort, byRule, providers]);
-  const local = useMemo(() => sort === 'recommended' && near
-    ? near.flatMap(x => byRule.filter(t => t.provider === x.key).slice(0, 1)) : [], [near, sort, byRule]);
-  const pinned = new Set([...local, ...top].map((t) => t.id));
-  const rec = !local.length && top[0] && cost24(top[0]) != null ? top[0].id : '';
-  const sorted = useMemo(() => [...local, ...top.filter(t => !local.includes(t)), ...byRule.filter((t) => !pinned.has(t.id))], [byRule, top, local]);
+  const top = useMemo(() => sort === 'recommended' ? topPerPartner([...byRule].sort(byCompleteCost), providers) : [], [sort, byRule, providers]);
+  const recommended = sort === 'recommended';
+  const {best, count, providers:compared} = localChoice(list,near?.map(x=>x.key) ?? []);
+  const winner = recommended ? best : undefined;
+  const local = recommended && near ? near.flatMap(x => list.filter(t=>t.provider===x.key).sort(byCompleteCost).slice(0,1)) : [];
+  const sorted = [...new Set([...(winner?[winner]:[]), ...local, ...top, ...byRule])];
+  const rec = winner?.id || (!near && top[0] && cost24(top[0]) != null ? top[0].id : '');
   const priced = sorted.filter((t) => cost24(t) != null);
   const cheapest = priced.length ? priced.reduce((a, b) => (cost24(a)! <= cost24(b)! ? a : b)).id : '';
   const fast = priced.filter((t) => (t.down ?? 0) >= 500);
@@ -38,7 +41,7 @@ export default function Results({ near, list, providers, from, sort, onSort, lim
           <p aria-live="polite">
             {sorted.length ? (
               <>Našli jsme <b>{sorted.length} {plural(sorted.length, 'tarif', 'tarify', 'tarifů')}</b> od <b>{provCount} {plural(provCount, 'poskytovatele', 'poskytovatelů', 'poskytovatelů')}</b>
-                {Number.isFinite(minNow) && <>, nejlevněji od <b>{kc(minNow)}</b> měsíčně</>}.</>
+                {Number.isFinite(minNow) && <>, samotný tarif od <b>{kc(minNow)}</b> měsíčně</>}.</>
             ) : <>Takové kombinaci teď nic neodpovídá.</>}
           </p>
           <div class="row">
@@ -46,6 +49,7 @@ export default function Results({ near, list, providers, from, sort, onSort, lim
               <label class="sort">Řadit
                 <select value={sort} onChange={(e) => onSort((e.target as HTMLSelectElement).value as Sort)}>
                   <option value="recommended">doporučené nabídky</option>
+                  {list.some(t=>t.tech!=='iptv') && <option value="complete">průměr se zařízením a instalací</option>}
                   <option value="total">cena tarifu za 2 roky</option>
                   <option value="now">nejnižší cena teď</option>
                   <option value="speed">nejrychlejší</option>
@@ -61,12 +65,30 @@ export default function Results({ near, list, providers, from, sort, onSort, lim
         </div>
       )}
 
-      {local.length > 0 ? <p class="small muted">Nejprve jeden tarif z každé naměřené sítě podle počtu měření v okolí, pak další nabídky včetně <a href="/jak-srovnavame/#provize">partnerských tarifů</a>.</p> : top.length > 0 && <p class="small muted">Nejprve nabízíme jeden odpovídající tarif od každého našeho partnera. <a href="/jak-srovnavame/#provize">Jak nabídky vybíráme</a></p>}
+      {winner && <section class="local-choice" aria-live="polite">
+        <div><span class="choice-label">{count===1?'Jediný tarif s úplnou cenou':compared>1?'Nejvýhodnější podle celkové ceny':'Nejnižší doložená cena v okolí'}</span>
+          <h3>{winner.name.startsWith(providers[winner.provider].name+' ')?winner.name:providers[winner.provider].name+' · '+winner.name}</h3>
+          <p>Do výběru jsme zahrnuli {count} {plural(count,'tarif','tarify','tarifů')} s úplnou cenou od {compared} {compared===1?'sítě':'sítí'} v okolí adresy. Dostupnost v domě potvrdí operátor.</p>
+          <a href="/jak-srovnavame/#naklady">Jak nabídku vybíráme</a>
+        </div>
+        <div><b>{kc(monthly24(winner)!)} / měs.</b><p>{kc(fullCost24(winner)!)} za 24 měsíců včetně zařízení a instalace</p>
+          <a class="btn btn-primary" href={'/go/'+winner.provider+'/?t='+winner.id+'&f='+encodeURIComponent(from+'-mistni-vyber')} data-rec={providers[winner.provider].aff?'1':undefined} target="_blank" rel="sponsored nofollow noopener">Ověřit dostupnost</a>
+          {providers[winner.provider].aff && <small>Partnerská nabídka</small>}
+        </div>
+      </section>}
+      {town && recommended && top.length>0 && <details class="city-partners" open={!!near}>
+        <summary>Partnerské nabídky {town.v} ({top.length})</summary>
+        <p>Pořadí vychází z měření v okolí adresy a v obci. Průměr zahrnuje zařízení a instalaci za 24 měsíců. Za objednávku můžeme získat provizi.</p>
+        <Partners town={town} near={near} tariffs={list} providers={providers} from={from+'-partneri'}/>
+      </details>}
+      {recommended && near?.length && !winner ? <p class="note">U naměřených sítí s tímto výběrem neznáme úplnou cenu za dva roky. Nejvýhodnější tarif proto neurčujeme.</p> : null}
+      {sort==='complete' && <p class="small muted">Tarify s neúplnými poplatky uvádíme až za nabídkami s úplnou cenou.</p>}
+      {local.length>0 ? <p class="small muted">Z každé místně naměřené sítě vybíráme nejprve jeden tarif. Následují ostatní nabídky včetně <a href="/jak-srovnavame/#provize">partnerských tarifů</a>.</p> : top.length>0 && <p class="small muted">Nejprve jeden odpovídající tarif od každého partnera. <a href="/jak-srovnavame/#provize">Jak nabídky vybíráme</a></p>}
       <div class={`cmp-list${rows ? ' as-rows' : ''}`}>
         {shown.map((t) => (
           <TariffCard key={t.id} t={t} p={providers[t.provider]} from={from} compare={picked.includes(t.id)} onCompare={togglePick}
             partner={!!providers[t.provider]?.aff} rec={t.id === rec}
-            featured={near?.some(x => x.key === t.provider) ? 'Síť naměřená v okolí' : t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější za 2 roky' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
+            featured={t.id === winner?.id ? 'Nejnižší doložený průměr' : near?.some(x => x.key === t.provider) ? 'Síť naměřená v okolí' : t.id === rec ? 'Doporučujeme' : t.id === cheapest ? 'Nejlevnější samotný tarif' : t.id === fastestValue ? 'Nejvíc rychlosti za korunu' : undefined} />
         ))}
       </div>
       {!sorted.length && (empty ?? <div class="note">Zkuste povolit vyšší cenu, nižší rychlost nebo jiný typ připojení.</div>)}
@@ -110,6 +132,7 @@ export default function Results({ near, list, providers, from, sort, onSort, lim
                   {pickedT.some(t => t.tech !== 'iptv') && <>
                     <tr><th>Modem za 24 měsíců</th>{pickedT.map(t => <td>{modem24(t)==null ? 'neznámá cena' : kc(modem24(t)!)}</td>)}</tr>
                     <tr><th>Instalace</th>{pickedT.map(t => <td>{t.installFee == null ? t.install || 'neznámá cena' : kc(t.installFee) + ' (' + t.install + ')'}</td>)}</tr>
+                    <Row label="Průměr měsíčně včetně zařízení a instalace" vals={pickedT.map(monthly24)} fmt={v=>v==null?'chybí údaje':kc(v)} best="min" />
                     <tr><th>Celkem s modemem a instalací</th>{pickedT.map(t => <td><b>{fullCost24(t)==null ? 'Chybí údaje' : kc(fullCost24(t)!)}</b><br/><a href={'/kalkulacka-ceny-internetu/?tarif=' + t.id}>Upravit poplatky</a></td>)}</tr>
                   </>}
                   <tr><th>Akce</th>{pickedT.map((t) => <td>{t.promo ? `${t.promo.months} měsíců za ${kc(t.promo.price)}` : 'bez akce'}</td>)}</tr>

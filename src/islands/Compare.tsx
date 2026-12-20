@@ -1,10 +1,11 @@
+import { usePrices } from './usePrices';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Tariff } from '../lib/data';
 import { BrandTile, kc, mbps, type P } from './TariffCard';
 import Results from './Results';
 import { DEF, TECHS, applyFilters, type Filters, type Sort } from './logic';
 
-const MINS = [0, 100, 250, 500, 1000];
+const MINS = [0, 50, 100, 250, 500, 1000];
 const MAXS = [0, 300, 400, 500, 700];
 
 export function readUrl(base: Filters): Filters {
@@ -17,7 +18,7 @@ export function readUrl(base: Filters): Filters {
   if (q.has('tech')) s.tech = (q.get('tech') || '').split(',').filter(Boolean);
   if (q.has('tv')) s.tv = q.get('tv') === '1';
   const sort = q.get('sort');
-  if (sort && ['recommended', 'total', 'now', 'speed', 'value'].includes(sort)) s.sort = sort as Sort;
+  if (sort && ['recommended', 'total', 'complete', 'now', 'speed', 'value'].includes(sort)) s.sort = sort as Sort;
   return s;
 }
 
@@ -35,9 +36,10 @@ export function writeUrl(s: Filters, base: Filters, extra: Record<string, string
   history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : '') + location.hash);
 }
 
-export default function Compare({ tariffs, providers, from, init = {}, filters = true, syncUrl = true, limit = 0, summary = true }: {
+export default function Compare({ tariffs:initial, providers, from, init = {}, filters = true, syncUrl = true, limit = 0, summary = true }: {
   tariffs: Tariff[]; providers: Record<string, P>; from: string; init?: Partial<Filters>; filters?: boolean; syncUrl?: boolean; limit?: number; summary?: boolean;
 }) {
+  const tariffs=usePrices(initial);
   const base = { ...DEF, ...init };
   const [s, setS] = useState<Filters>(base);
   useEffect(() => { if (syncUrl) setS(readUrl(base)); }, []);

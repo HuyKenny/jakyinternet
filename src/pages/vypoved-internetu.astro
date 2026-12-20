@@ -1,0 +1,97 @@
+---
+import Tool from '../layouts/Tool.astro';
+---
+<Tool title="Generátor výpovědi smlouvy na internet" description="Připravte si výpověď smlouvy na domácí internet, stáhněte text nebo ho vytiskněte do PDF. Údaje z formuláře zůstávají v prohlížeči.">
+  <div class="tool-duo">
+    <form id="termination" autocomplete="off">
+      <h2>Údaje podle smlouvy</h2>
+      <p>Vzor pro domácnosti. Web údaje neukládá a výpověď za vás neodesílá.</p>
+      <div class="tool-inputs">
+        <label>Jméno a příjmení účastníka<input id="subscriber" maxlength="100" required/></label>
+        <label>Adresa účastníka včetně PSČ<input id="subscriberAddress" maxlength="180" required/></label>
+        <label>Celý název poskytovatele<input id="operator" maxlength="150" required/></label>
+        <label>Doručovací adresa poskytovatele<input id="delivery" maxlength="180" required/></label>
+        <label>Číslo smlouvy nebo služby<input id="contract" maxlength="90" required/></label>
+        <label>Adresa připojení<input id="installation" maxlength="180" required/></label>
+        <label>Místo podpisu<input id="town" maxlength="90" required/></label>
+        <label>Datum podpisu<input type="date" id="signed" required/></label>
+      </div>
+      <label>Požadované ukončení
+        <select id="when"><option value="first">K nejbližšímu možnému dni</option><option value="fixed">Ke konci sjednané doby určité</option></select>
+      </label>
+      <div class="tool-buttons"><button class="btn btn-primary" type="submit">Připravit výpověď</button>
+        <button type="reset" class="btn btn-ghost">Vymazat údaje</button></div>
+      <noscript>Příprava dopisu vyžaduje zapnutý JavaScript.</noscript>
+    </form>
+    <div class="tool-output" id="letter-preview">
+      <h2>Náhled dopisu</h2>
+      <p id="prompt">Po vyplnění formuláře zde zkontrolujte dopis. Uložte si ho před zavřením stránky.</p>
+      <div id="actions" hidden>
+        <div id="letter" tabindex="-1"></div>
+        <div class="tool-buttons">
+          <button type="button" class="btn btn-primary" id="print-letter">Tisk nebo uložení do PDF</button>
+          <a class="btn btn-ghost" download="vypoved-internetu.txt" id="download-letter">Stáhnout TXT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="narrow prose">
+    <h2>Než dopis odešlete</h2>
+    <p>Pokud měníte poskytovatele na stejné adrese, domluvte postup nejprve s novým operátorem. Při převodu služby může ukončení vyřídit za vás. Ověřte si to před podáním samostatné výpovědi.</p>
+    <p>Ve smlouvě zkontrolujte způsob doručení, lhůtu, podmínky závazku a vrácení nebo doplacení zařízení. Vzor neurčuje konkrétní den ukončení ani případné náklady. Dopis zkontrolujte, případně upravte, podepište a doručte podle podmínek poskytovatele. Uschovejte si doklad o doručení.</p>
+    <p><a href="https://ctu.gov.cz/ukonceni-smlouvy" rel="noreferrer">Pokyny ČTÚ k ukončení smlouvy</a> · <a href="/kalkulacka-uspory-internetu/">Vyplatí se změna?</a></p>
+  </div>
+</Tool>
+<script>
+  import {pragueDay} from '../lib/costs';
+  const form=document.querySelector<HTMLFormElement>('#termination')!;
+  const field=(id:string)=>document.getElementById(id) as HTMLInputElement;
+  const value=(id:string)=>field(id).value.trim();
+  const letter=document.getElementById('letter')!;
+  const actions=document.getElementById('actions')!;
+  const prompt=document.getElementById('prompt')!;
+  const link=document.querySelector<HTMLAnchorElement>('#download-letter')!;
+  field('signed').defaultValue=pragueDay();
+  function clear(){
+    if(link.hasAttribute('href')) URL.revokeObjectURL(link.href);
+    link.removeAttribute('href');
+    letter.textContent='';
+    actions.hidden=true;
+    prompt.hidden=false;
+  }
+  for(const input of form.querySelectorAll('input:not([type=date])')) input.setAttribute('pattern', '.*\\S.*');
+  form.addEventListener('input',clear);
+  form.addEventListener('reset',clear);
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    clear();
+    const date=field('signed').valueAsDate!.toLocaleDateString('cs-CZ',{timeZone:'UTC'});
+    const when=value('when')==='fixed'?'ke konci sjednané doby určité':'k nejbližšímu možnému dni v souladu se smlouvou';
+    const body=[
+      'Odesílatel', value('subscriber'), value('subscriberAddress'),'',
+      'Adresát',value('operator'),value('delivery'),'',
+      'Místo a datum podpisu: '+value('town')+', '+date,'',
+      'Výpověď smlouvy o poskytování přístupu k internetu','',
+      'Vážení,','',
+      'tímto vypovídám smlouvu o poskytování přístupu k internetu '+when+'.','',
+      'Číslo smlouvy nebo služby: '+value('contract'),
+      'Adresa připojení: '+value('installation'),'',
+      'Prosím o písemné potvrzení přijetí výpovědi a sdělení přesného dne ukončení služby. Prosím také o konečné vyúčtování a případné pokyny k vrácení zapůjčeného zařízení.','',
+      'S pozdravem','','','................................................',value('subscriber')
+    ].join('\n');
+    letter.textContent=body;
+    link.href=URL.createObjectURL(new Blob(['\uFEFF',body],{type:'text/plain;charset=utf-8'}));
+    actions.hidden=false;
+    prompt.hidden=true;
+    letter.focus();
+  });
+  document.getElementById('print-letter')!.addEventListener('click',()=>window.print());
+</script>
+<style>
+  #letter {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.96rem;line-height:1.42;background:#fff;padding:1.2em}
+  @media print {
+    :global(body:has(#actions:not([hidden])) *:not(:has(#letter)):not(#letter)) {display:none!important}
+    :global(body:has(#actions:not([hidden])) *:has(#letter)) {display:block!important;max-width:none!important;margin:0!important;padding:0!important;border:none!important;background:white!important}
+    #letter {color:black;font:11pt/1.35 Arial,sans-serif;outline:0;padding:0}
+  }
+</style>

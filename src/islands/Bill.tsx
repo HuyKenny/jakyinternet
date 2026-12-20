@@ -1,3 +1,4 @@
+import { usePrices } from './usePrices';
 import { useState, useEffect } from 'preact/hooks';
 import type { Tariff } from '../lib/data';
 import { payments24 } from '../lib/costs';
@@ -16,7 +17,8 @@ const labels:Record<Key,string> = {
   modem:'Modem za měsíc', modemIntro:'Modem v akci za měsíc', modemMonths:'Délka akce na modem',
   install:'Instalace a aktivace', other:'Další jednorázové náklady'
 };
-export default function Bill({tariffs, names}:{tariffs:Tariff[]; names:Record<string,string>}) {
+export default function Bill({tariffs:initial, names}:{tariffs:Tariff[]; names:Record<string,string>}) {
+  const tariffs=usePrices(initial);
   const [id, setId] = useState('');
   const [v,setV] = useState(values());
   const current = tariffs.find(t=>t.id===id);
@@ -25,7 +27,7 @@ export default function Bill({tariffs, names}:{tariffs:Tariff[]; names:Record<st
     setId(t?.id ?? '');
     setV(values(t));
   }
-  useEffect(()=>choose(new URLSearchParams(location.search).get('tarif')||''),[]);
+  useEffect(()=>choose(new URLSearchParams(location.search).get('tarif')||''),[tariffs]);
   function value(k:Key) {
     const n=Number(v[k]);
     return v[k]!=='' && Number.isFinite(n) && n>=0 && n<=1000000 && Math.abs(Math.round(n*100)-n*100)<0.00001 ? n : null;

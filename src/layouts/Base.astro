@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/offers.css';
 import Logo from '../components/Logo.astro';
 import figtreeUrl from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 
@@ -17,8 +18,9 @@ const { title, description, noindex = false, jsonld, ogImage = '/og.png', brand 
 const site = 'https://jakyinternet.cz';
 const canonical = new URL(Astro.url.pathname, site).toString();
 const fullTitle = title.includes('Jaký internet') || !brand || title.length + 16 > 60 ? title : `${title} | Jaký internet`;
-const ga = import.meta.env.PUBLIC_GA_ID || '';
-const gtm = import.meta.env.PUBLIC_GTM_ID || 'GTM-M8ZS2MKG';
+const letter = Astro.url.pathname.replace(/\/$/, "") === "/vypoved-internetu";
+const ga = letter ? "" : import.meta.env.PUBLIC_GA_ID || '';
+const gtm = letter ? "" : import.meta.env.PUBLIC_GTM_ID || 'GTM-M8ZS2MKG';
 const path = Astro.url.pathname;
 const nav = [
   { href: '/srovnani/', label: 'Srovnání tarifů' },
@@ -93,6 +95,7 @@ const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(
       </div>
     </header>
     <main id="obsah"><slot /></main>
+    <a class="mobile-check" href="/dostupnost-internetu/#najit" hidden>Ověřit dostupnost <span aria-hidden="true">→</span></a>
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
@@ -206,6 +209,18 @@ const ld = [...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []), ...(
       t?.addEventListener('click', () => {
         const open = n?.classList.toggle('open');
         t.setAttribute('aria-expanded', String(!!open));
+      });
+      const floating=document.querySelector<HTMLAnchorElement>('.mobile-check')!;
+      const finder=document.querySelector<HTMLElement>('#najit');
+      if(finder) floating.href='#najit';
+      const updateFloating=()=>{floating.hidden=window.scrollY<240 || !!(finder && finder.getBoundingClientRect().bottom>=75 && finder.getBoundingClientRect().top<innerHeight)};
+      addEventListener('scroll',updateFloating,{passive:true});
+      addEventListener('resize',updateFloating);
+      updateFloating();
+      floating.addEventListener('click',()=>{
+        if(!finder)return;
+        finder.querySelector<HTMLButtonElement>('.finder-steps button')?.click();
+        requestAnimationFrame(()=>finder.querySelector<HTMLInputElement>('input[type=text]')?.focus({preventScroll:true}));
       });
       const bar = document.getElementById('consent');
       if (bar) {

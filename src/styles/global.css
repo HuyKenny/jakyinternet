@@ -661,3 +661,22 @@ button, input, select { font: inherit; color: inherit; }
   .card .stack .row {overflow-wrap:anywhere}
   .local-networks {padding:14px}
 }
+.tools .tool-links {display:flex;flex-wrap:wrap;gap:8px 18px;margin-block:12px}
+.tools .tool-links a {font-weight:660}
+.tools .tool-choice {padding:14px 16px;background:var(--bg-2);margin:14px 0;border-radius:6px}
+.tools .tool-choice label {font-weight:550}
+.tools select {text-overflow:ellipsis}
+.tools .outcome {font-weight:750;color:#00653d}
+.tools .over {font-weight:750;color:#934409}
+.tools .tool-output small {display:block;margin-top:10px;color:var(--ink-2)}
+.tools .tool-output :is(h3,p) {overflow-wrap:anywhere}
+.tools .table th {white-space:normal}
+.tool-inputs label>small {display:block;font-weight:450}
+.tools :is(.tool-buttons,.tool-search-row) {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:14px}
+.tools .tool-search-row>.osearch-wrap {flex:1;min-width:min(100%,290px)}
+.tools .tool-search-row>.osearch-wrap input{min-height:44px;width:50%;min-width:0;padding:4px;margin:0;border:0}
+.tools .tool-search-row>.osearch-wrap .osearch-box {box-shadow:none}
+.tools .tool-search-row>.osearch-wrap .search-label {margin-bottom:6px}
+@media(max-width:520px){.tools .tool-inputs {grid-template-columns:1fr}.tools .tool-inputs .btn {white-space:normal}}
+
+@media(max-width:620px){.tools .tool-search-row>.osearch-wrap input{width:100%;flex:1}}

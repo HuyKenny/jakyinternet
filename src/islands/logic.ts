@@ -1,7 +1,7 @@
 import type { Tariff } from '../lib/data';
-import { cost24 } from './TariffCard';
+import { cost24, byCompleteCost } from '../lib/costs';
 
-export type Sort = 'recommended' | 'total' | 'now' | 'speed' | 'value';
+export type Sort = 'recommended' | 'total' | 'complete' | 'now' | 'speed' | 'value';
 export interface Filters { prov: string[]; min: number; max: number; tech: string[]; tv: boolean; priced: boolean; sort: Sort }
 export const DEF: Filters = { prov: [], min: 0, max: 0, tech: [], tv: false, priced: false, sort: 'recommended' };
 
@@ -10,6 +10,7 @@ export const NATIONAL = ['o2', 'tmobile', 'vodafone', 'nejpripojeni'];
 
 export const SPEEDS: { v: number; label: string; hint: string }[] = [
   { v: 0, label: 'Je mi to jedno', hint: 'ukážu všechny rychlosti' },
+  { v: 50, label: 'aspoň 50 Mb/s', hint: 'běžné používání a video' },
   { v: 100, label: 'aspoň 100 Mb/s', hint: '1–2 lidé, filmy, e-maily, videohovory' },
   { v: 250, label: 'aspoň 250 Mb/s', hint: 'rodina, home office, víc obrazovek' },
   { v: 500, label: 'aspoň 500 Mb/s', hint: 'víc lidí najednou, 4K, hraní' },
@@ -32,13 +33,14 @@ export function applyFilters(ts: Tariff[], s: Filters, skip?: keyof Filters): Ta
     (skip === 'min' || !s.min || (t.down ?? 0) >= s.min) &&
     (skip === 'max' || !s.max || (nowPrice(t) ?? Infinity) <= s.max) &&
     (skip === 'tech' || !s.tech.length || s.tech.includes(t.tech)) &&
-    (skip === 'tv' || !s.tv || !!t.tv) &&
+    (skip === 'tv' || !s.tv || !!t.tv?.included) &&
     (!s.priced || t.price != null));
 }
 
 export function sortTariffs(ts: Tariff[], sort: Sort): Tariff[] {
   const inf = (v: number | null) => (v == null ? Infinity : v);
   const cmp: Record<Exclude<Sort, 'recommended'>, (a: Tariff, b: Tariff) => number> = {
+    complete: byCompleteCost,
     now: (a, b) => inf(nowPrice(a)) - inf(nowPrice(b)) || (b.down ?? 0) - (a.down ?? 0),
     total: (a, b) => inf(cost24(a)) - inf(cost24(b)) || (b.down ?? 0) - (a.down ?? 0),
     speed: (a, b) => (b.down ?? 0) - (a.down ?? 0) || inf(cost24(a)) - inf(cost24(b)),
@@ -64,7 +66,7 @@ export function topPerPartner(sorted: Tariff[], providers: Record<string, { aff:
 }
 
 /** Location known to the client: from /data/obec.json or server props. p = [id, name, n, down, up]. */
-export interface Loc { kod: string; nazev: string; v: string; slug?: string; hasPage?: boolean; pop: number; n: number; down: number; p: [string, string, number, number, number][]; x?: number; y?: number; addr?: string }
+export interface Loc { kod: string; okres?: string; nazev: string; v: string; slug?: string; hasPage?: boolean; pop: number; n: number; down: number; p: [string, string, number, number, number][]; x?: number; y?: number; addr?: string }
 
 export type Why = 'mereni' | 'pokryti' | 'celostatni';
 

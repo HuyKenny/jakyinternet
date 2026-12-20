@@ -18,19 +18,6 @@
 .home h2 {font-size:clamp(1.7rem,2.7vw,2.25rem);font-weight:780;letter-spacing:-.035em;margin:0}
 .home-title {display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:30px}
 .home-title a {white-space:nowrap}
-.home-offers {display:grid;grid-template-columns:repeat(4,1fr)}
-.home-offers article {display:grid;gap:15px;align-content:space-between;padding-inline:clamp(14px,2.25vw,34px);border-left:1px solid #d5deeb}
-.home-offers article:first-child {padding-left:0;border:0}
-.home-offers article:last-child {padding-right:0}
-.offer-id h3 {display:flex;align-items:center;gap:10px;font-size:clamp(1.07rem,1.54vw,1.35rem);letter-spacing:-.03em;margin:0 0 8px}
-.offer-id img {object-fit:contain;flex:none;border-radius:5px}
-.home-offers p {margin:0;color:var(--ink-2);line-height:1.4}
-.offer-cost b {font-weight:800;font-size:clamp(1.7rem,2.2vw,2rem);line-height:1.15;letter-spacing:-.03em}
-.offer-cost small {font-size:1rem;font-weight:600;letter-spacing:0}
-.offer-cost .ask-price {font-size:clamp(1.2rem,1.85vw,1.55rem);line-height:1.45}
-.offer-cost p {font-size:.87rem;margin-top:4px}
-.home-offers .btn {color:var(--blue);border:1.5px solid var(--blue);height:44px;padding:0 14px;justify-content:space-between}
-.home-offers .btn:hover {background:var(--blue);color:white;text-decoration:none}
 .home-note {margin:22px 0 0;color:var(--ink-2);font-size:.86rem}
 .home-places {background:#edf5ff}
 .home-places>.wrap {display:grid;grid-template-columns:1.25fr 1fr;align-items:center;padding-block:32px;gap:32px}
@@ -54,9 +41,6 @@
 .home-faq summary::after {background-color:transparent;background-size:19px}
 @media(max-width:1040px){
   .home-search .osearch-box .btn {font-size:.95rem;padding-inline:14px}
-  .home-offers {grid-template-columns:1fr 1fr;row-gap:30px}
-  .home-offers article:nth-child(odd){padding-left:0;border:0}
-  .home-offers article:nth-child(even){padding-right:0}
   .home-search{width:55%}.home-intro>img{width:45%}
 }
 @media(max-width:800px){
@@ -83,16 +67,6 @@
   .home-search .osearch-box:focus-within{box-shadow:none}
   .home-search .osearch-list{top:54px;max-height:236px}
   .home-search>a{margin-top:12px}
-  .home-offers {grid-template-columns:1fr;gap:0}
-  .home-offers article:nth-child(n){border:0;border-bottom:1px solid var(--line-2);padding:16px 0;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
-  .home-offers article:first-child {padding-top:0}
-  .home-offers .btn {grid-column:1/-1;height:39px}
-  .offer-id h3 {font-size:1rem;gap:6px;margin-bottom:3px}
-  .offer-id img{width:30px;height:30px}
-  .offer-cost{text-align:right}
-  .offer-cost b{font-size:1.36rem}
-  .offer-cost .ask-price{font-size:1.06rem}
-  .offer-cost small,.home-offers p{font-size:.8rem;text-wrap:pretty}
   .home-towns a{padding:5px 10px}
   .home-places>.wrap{padding-block:24px}
   .home-faq{padding-top:24px}
