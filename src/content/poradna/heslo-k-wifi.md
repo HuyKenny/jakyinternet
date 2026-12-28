@@ -43,7 +43,7 @@ Od iOS 16 otevřete **Nastavení → Wi-Fi**, klepněte na ikonu (i) u sítě a 
 
 ## V administraci routeru
 
-Heslo vidíte i měníte v administraci routeru. Do prohlížeče na zařízení připojeném k síti zadejte adresu routeru, nejčastěji **192.168.0.1** nebo **192.168.1.1** (přesná adresa bývá na štítku). Přihlašovací údaje do administrace jsou také na štítku, nebo je máte od poskytovatele. Heslo k Wi-Fi bývá v sekci **Wi-Fi / Bezdrátová síť / Zabezpečení**.
+Heslo vidíte i měníte v administraci routeru. Do prohlížeče na zařízení připojeném k síti zadejte adresu routeru, nejčastěji **192.168.0.1** nebo **192.168.1.1** (přesná adresa bývá na štítku, nebo ji zjistíte podle návodu [jak zjistit IP adresu](/poradna/jak-zjistit-ip-adresu/)). Přihlašovací údaje do administrace jsou také na štítku, nebo je máte od poskytovatele. Heslo k Wi-Fi bývá v sekci **Wi-Fi / Bezdrátová síť / Zabezpečení**.
 
 Některé routery operátorů se spravují přes aplikaci poskytovatele místo webové administrace. Když si nevíte rady, poradí zákaznická linka.
 

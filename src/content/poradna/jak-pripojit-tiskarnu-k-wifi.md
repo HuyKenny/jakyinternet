@@ -32,7 +32,7 @@ Většina výrobců (HP, Canon, Epson, Brother a další) nabízí aplikaci, kte
 
 ## Přidání do počítače
 
-**Windows:** Nastavení → Bluetooth a zařízení → Tiskárny a skenery → Přidat zařízení. Pokud se tiskárna nenajde, přidejte ji ručně přes IP adresu (najdete ji v nabídce tiskárny nebo na vytištěné stránce sítě).
+**Windows:** Nastavení → Bluetooth a zařízení → Tiskárny a skenery → Přidat zařízení. Pokud se tiskárna nenajde, přidejte ji ručně přes [IP adresu](/poradna/jak-zjistit-ip-adresu/) (najdete ji v nabídce tiskárny nebo na vytištěné stránce sítě).
 
 **Mac:** Nastavení systému → Tiskárny a skenery → Přidat tiskárnu. Mac většinou tiskárnu s podporou AirPrint najde sám.
 

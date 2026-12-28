@@ -46,7 +46,7 @@ DNS server překládá adresy webů na čísla. Rodinné DNS servery navíc odm�
 | Cloudflare for Families | 1.1.1.3 | 1.0.0.3 | malware a obsah pro dospělé |
 | OpenDNS FamilyShield | 208.67.222.123 | 208.67.220.123 | obsah pro dospělé, phishing |
 
-Filtr není neprůstřelný. Obejde ho prohlížeč se zapnutým zabezpečeným DNS (DNS over HTTPS), VPN aplikace nebo mobilní data. U menších dětí ale spolehlivě zachytí většinu toho, na co by narazily omylem.
+Filtr není neprůstřelný. Obejde ho prohlížeč se zapnutým zabezpečeným DNS (DNS over HTTPS), [VPN](/poradna/co-je-vpn/) nebo mobilní data. U menších dětí ale spolehlivě zachytí většinu toho, na co by narazily omylem.
 
 ## Nastavení v tabletu a mobilu
 
