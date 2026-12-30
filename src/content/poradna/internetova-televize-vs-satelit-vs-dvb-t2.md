@@ -31,7 +31,7 @@ Hodí se na chaty, venkov a místa, kde není dobrý internet. Satelitní Skylin
 
 ## DVB-T2
 
-Pozemní vysílání v ČR přešlo na DVB-T2 v říjnu 2020. Potřebujete anténu a televizi nebo box s podporou DVB-T2 s kodekem HEVC. Nabídka zdarma je užší než u placených služeb, ale pro zprávy a hlavní stanice často stačí. Kvalita signálu závisí na poloze, anténě a překážkách. Jak dlouho bude vysílání v této podobě fungovat, ověřte si u [ČTÚ](https://ctu.gov.cz/) a u vysílatelů, plán se může měnit.
+Pozemní vysílání v ČR přešlo na DVB-T2 v říjnu 2020. Potřebujete anténu a televizi nebo box s podporou DVB-T2 s kodekem HEVC. Programy pak najde automatické ladění, postup je v návodu [jak naladit televizi](/poradna/jak-naladit-televizi/). Nabídka zdarma je užší než u placených služeb, ale pro zprávy a hlavní stanice často stačí. Kvalita signálu závisí na poloze, anténě a překážkách. Jak dlouho bude vysílání v této podobě fungovat, ověřte si u [ČTÚ](https://ctu.gov.cz/) a u vysílatelů, plán se může měnit.
 
 ## Co zvolit
 

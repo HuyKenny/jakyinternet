@@ -39,7 +39,7 @@ Některé routery dovolí zapnout druhou síť, typicky síť pro hosty, a dát 
 
 ## Rodinný DNS filtr: nejlevnější ochrana pro celou domácnost
 
-DNS server překládá adresy webů na čísla. Rodinné DNS servery navíc odmítnou přeložit weby s obsahem pro dospělé nebo s malwarem, takže se nenačtou. Nastavují se jednou v routeru a platí pro všechna zařízení v domácí síti. Bezplatné varianty:
+[DNS server](/poradna/dns-server/) překládá adresy webů na čísla. Rodinné DNS servery navíc odmítnou přeložit weby s obsahem pro dospělé nebo s malwarem, takže se nenačtou. Nastavují se jednou v routeru a platí pro všechna zařízení v domácí síti. Bezplatné varianty:
 
 | Služba | Primární DNS | Sekundární DNS | Co blokuje |
 |---|---|---|---|
