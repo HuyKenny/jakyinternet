@@ -1,14 +1,15 @@
 ---
 title: "CANAL+ ceník: balíčky Start, Relax, Cinema, Sport, Total"
-description: "CANAL+ ceník (dříve Skylink): Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč, Total 699 Kč. Kanály, doplňky a akce do konce roku 2026."
+description: "CANAL+ ceník (dříve Skylink): Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč, Total 699 Kč. Kanály, doplňky a sleva na prvních 6 měsíců, ověřeno v lednu 2027."
 date: 2026-12-08
+updated: 2027-01-01
 category: tv
 image: "/img/poradna/canal-plus-balicky-a-cena.webp"
 imageAlt: "Střechy domů s komíny a satelitními anténami"
 imageCredit: "hans middendorp / Pexels"
 faq:
   - q: "Kolik stojí CANAL+?"
-    a: "Start 209 Kč (úvodní cena 156 Kč), Relax 349 Kč, Cinema 419 Kč (úvodní 314 Kč), Sport 499 Kč a Total 699 Kč (úvodní 524 Kč). Údaje jsou z tisku z října 2026, ceny a podmínky ověřte u poskytovatele."
+    a: "Start 209 Kč (úvodní cena 156 Kč), Relax 349 Kč (261 Kč), Cinema 419 Kč (314 Kč), Sport 499 Kč (374 Kč) a Total 699 Kč (524 Kč). Nižší cena v závorce platí prvních 6 měsíců. Ceny jsou z webu CANAL+ k 1. 1. 2027."
   - q: "Je CANAL+ to samé co Skylink?"
     a: "CANAL+ je nový název Skylinku. Stávající zákazníci mají dosavadní balíčky a ceny beze změny, přechod je dobrovolný. Viz <a href=\"/poradna/skylink-se-meni-na-canal-plus/\">Skylink se mění na CANAL+</a>."
   - q: "Kolik stojí doplňky CANAL+?"
@@ -19,21 +20,21 @@ faq:
     a: "Délku závazku jsme v tisku u nových balíčků nenašli. Před objednávkou si přečtěte podmínky na webu poskytovatele."
 ---
 
-CANAL+ (dříve Skylink) nabízí od října 2026 pět balíčků: **Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč a Total 699 Kč měsíčně**. U vybraných balíčků platí úvodní sleva 25 % na prvních šest měsíců do konce roku 2026. Ceny pocházejí z tisku, ne z oficiálního ceníku, který se nám nepodařilo načíst.
+CANAL+ (dříve Skylink) nabízí od října 2026 pět balíčků: **Start 209 Kč, Relax 349 Kč, Cinema 419 Kč, Sport 499 Kč a Total 699 Kč měsíčně**. Na všechny platí prvních šest měsíců sleva asi 25 %. Ceny jsme ověřili na webu CANAL+ 1. 1. 2027.
 
-*Odkazy na CANAL+ jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka CANAL+ ani Skylinku. Údaje jsou z tisku (MediaGuru, Lupa, E15) z října 2026, oficiální web se nám nepodařilo načíst. Ceny a podmínky si před objednáním ověřte.*
+*Odkazy na CANAL+ jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka CANAL+ ani Skylinku. Ceny a počty programů jsou z webu CANAL+ k 1. 1. 2027, údaje o doplňcích z tisku (MediaGuru, Lupa, E15) z října 2026. Podmínky si před objednáním ověřte.*
 
 ## Přehled balíčků
 
 | Balíček | Cena měsíčně | Úvodní cena | Kanály | Obsah |
 |---|---|---|---|---|
 | **Start** | 209 Kč | 156 Kč | 79 | základ |
-| **Relax** | 349 Kč | | 114 | víc kanálů |
+| **Relax** | 349 Kč | 261 Kč | 114 | víc kanálů |
 | **Cinema** | 419 Kč | 314 Kč | 119 | videotéka CANAL+, Apple TV, HBO Max |
-| **Sport** | 499 Kč | | podle tisku sport | viz [CANAL+ Sport](/poradna/canal-plus-sport-co-obsahuje/) |
+| **Sport** | 499 Kč | 374 Kč | 122 | viz [CANAL+ Sport](/poradna/canal-plus-sport-co-obsahuje/) |
 | **Total** | 699 Kč | 524 Kč | 130 | filmy, sport, Apple TV, HBO Max a další |
 
-U balíčků Relax a Sport jsme úvodní cenu v tisku nenašli. Sleva 25 % na prvních šest měsíců platí podle tisku u Cinema, Sport a Total do konce roku 2026. Konkrétní podmínky akce ověřte u poskytovatele.
+Úvodní cena platí prvních šest měsíců, pak naskočí plná. Všechny balíčky dovolují sledovat na dvou zařízeních najednou, další dvě přikoupíte od 99 Kč měsíčně. Kdo chce jen kanály CANAL+ (14 programů), zaplatí 239 Kč, v úvodu 179 Kč.
 
 ## Doplňky
 
@@ -60,6 +61,6 @@ Balíčky jdou podle poskytovatele využít přes satelit i přes internet. Co p
 
 ## Srovnání s jinými službami
 
-Pokud nechcete satelit, podívejte se na internetové televize ve [srovnání](/internet-a-televize/), například [Oneplay](/poradna/oneplay-cena-a-balicky/) od 199 Kč. Aktuální nabídku CANAL+ ověříte na <a href="/go/canalplus/?f=clanek-balicky" rel="sponsored nofollow">jejich webu</a>.
+Pokud nechcete satelit, podívejte se na internetové televize ve [srovnání](/internet-a-televize/), například [Oneplay](/poradna/oneplay-cena-a-balicky/) od 199 Kč (od února 2027 od 159 Kč s reklamou). Aktuální nabídku CANAL+ ověříte na <a href="/go/canalplus/?f=clanek-balicky" rel="sponsored nofollow">jejich webu</a>.
 
 Kdy se CANAL+ hodí a kdy ne, popisuje [recenze CANAL+](/recenze/canalplus/).

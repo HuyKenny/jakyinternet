@@ -31,7 +31,7 @@ const faq: [string, string][] = [
   ['Je lepší optika, nebo 5G?', 'Optika je stabilnější a rychlejší, 5G se hodí tam, kam kabel nevede, nebo když se často stěhujete. <a href="/opticky-internet-nebo-5g/">Srovnání optiky a 5G</a>'],
 ];
 ---
-<Base title="Nejlepší internet na doma 2026: levný, rychlý, podle situace" description="Jaký internet na doma je nejlepší a nejlevnější? Výběr pro byt, rodinu, hraní i vesnici podle ceny za 2 roky a naměřených rychlostí ČTÚ, s tabulkou nejlevnějších tarifů." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
+<Base title={`Nejlepší internet na doma ${new Date().getFullYear()}: levný, rychlý, podle situace`} description="Jaký internet na doma je nejlepší a nejlevnější? Výběr pro byt, rodinu, hraní i vesnici podle ceny za 2 roky a naměřených rychlostí ČTÚ, s tabulkou nejlevnějších tarifů." jsonld={[crumbsLd(crumbs), faqLd(faq)]}>
   <PageHead crumbs={crumbs} title="Nejlepší internet na doma" lead={`Nejlepší internet je ten, který u vás funguje a sedí na vaši domácnost. Níže je doporučení pro šest typických situací, vybrané podle pravidel, ne podle provize. Ceny ověřeny ${czDate(VERIFIED)}.`} />
   <section class="section-tight">
     <div class="wrap">

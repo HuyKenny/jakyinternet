@@ -1,7 +1,8 @@
 ---
 title: "Oneplay sport: které kanály dostanete a kolik to stojí"
-description: "Jaké sportovní kanály má Oneplay v balíčcích Komfort, Extra Zábava, Extra Sport a Maximum. Premier League, Nova Sport, Eurosport a cena sportu v roce 2026."
+description: "Jaké sportovní kanály má Oneplay v balíčcích Komfort, Extra Zábava, Extra Sport a Maximum. Premier League, Nova Sport, Eurosport a cena sportu v roce 2027."
 date: 2026-12-08
+updated: 2027-01-01
 category: tv
 image: "/img/poradna/oneplay-sport-kanaly-a-cena.webp"
 imageAlt: "Skupina přátel společně sleduje sportovní zápas v televizi"
@@ -9,6 +10,8 @@ imageCredit: "Vitaly Gariev / Pexels"
 ---
 
 Sport na Oneplay se kupuje **výběrem balíčku**, samostatný sportovní doplněk jsme na oficiálních stránkách nenašli. Základní sport (Nova Sport, ČT Sport, Prima Sport) je už v **Komfortu za 199 Kč** (všechny stanice balíčků v přehledu [programy a kanály Oneplay](/poradna/oneplay-programy-a-kanaly/)), víc kanálů přináší **Extra Sport za 599 Kč** a nejširší nabídku **Maximum za 799 Kč**. Údaje jsou ze 8. 12. 2026.
+
+**Pozor na změnu ceny:** Od 1. února 2027 Oneplay zdražuje: Komfort na 249 Kč, Extra Zábava na 449 Kč, Extra Sport na 649 Kč a Maximum na 879 Kč. Nově přibude Komfort s reklamou za 159 Kč, víc v [ceníku Oneplay](/poradna/oneplay-cena-a-balicky/).
 
 *Odkazy na Oneplay jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka Oneplay. Údaje jsou ze 8. 12. 2026 (oneplay.cz, o2.cz), ceny a kanály se mění.*
 

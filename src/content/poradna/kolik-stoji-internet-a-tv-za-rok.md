@@ -5,7 +5,7 @@ date: 2026-12-09
 image: "/img/poradna/kolik-stoji-internet-a-tv-za-rok.webp"
 imageAlt: "Pár u kuchyňského stolu spolu kontroluje domácí vyúčtování s kalkulačkou a notebookem"
 imageCredit: "Mikhail Nilov / Pexels"
-updated: 2026-12-09
+updated: 2027-01-01
 category: vyber
 ---
 
@@ -35,7 +35,7 @@ Televize se dnes většinou nekupuje se satelitem nebo kabelem, ale jako služba
 | Služba | Měsíčně | Za 12 měsíců |
 |---|---|---|
 | Lepší.TV Mini | 149 Kč | 1 788 Kč |
-| Oneplay Komfort | 199 Kč | 2 388 Kč |
+| Oneplay Komfort (od 1. 2. 2027) | 249 Kč | 2 988 Kč |
 
 Chcete-li platit méně nebo nic, podívejte se, jestli televizi nedostanete v balíčku: O2 přidává k internetu [Oneplay Mini zdarma](/poradna/oneplay-zdarma-k-o2-internetu/). Přehled je v článku [internetová televize zdarma](/poradna/internetova-televize-zdarma/) a podrobné ceny v průvodci [Oneplay: cena a balíčky](/poradna/oneplay-cena-a-balicky/). Všechny televizní tarify seřazené vedle sebe jsou na stránce [internet a televize](/internet-a-televize/).
 
@@ -46,8 +46,8 @@ Seriály a filmy bez živého vysílání stojí zvlášť. SkyShowtime Standard
 ## Příklad tří domácností
 
 - **Skromná:** kabel 299 Kč + Lepší.TV Mini 149 Kč = 448 Kč měsíčně, **5 376 Kč ročně**.
-- **Střední:** optika 250 Mbit/s (v prvním roce 299 Kč) + Oneplay Komfort 199 Kč = 498 Kč měsíčně, **5 976 Kč v prvním roce**.
-- **Náročná:** 5G internet 599 Kč + Oneplay Komfort 199 Kč + SkyShowtime 259 Kč = 1 057 Kč měsíčně, **12 684 Kč ročně**.
+- **Střední:** optika 250 Mbit/s (v prvním roce 299 Kč) + Oneplay Komfort 249 Kč = 548 Kč měsíčně, **6 576 Kč v prvním roce**.
+- **Náročná:** 5G internet 599 Kč + Oneplay Komfort 249 Kč + SkyShowtime 259 Kč = 1 107 Kč měsíčně, **13 284 Kč ročně**.
 
 Rozdíl mezi první a třetí domácností je víc než 7 000 Kč ročně. Nejde o to, že by dražší varianta byla špatná, ale o to, jestli za ni skutečně využijete, co platíte.
 

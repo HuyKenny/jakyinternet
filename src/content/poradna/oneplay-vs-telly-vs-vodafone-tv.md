@@ -2,6 +2,7 @@
 title: "Oneplay, Telly, Lepší.TV, Vodafone a T-Mobile TV"
 description: "Srovnání internetových televizí Oneplay, Telly, Lepší.TV, Vodafone TV+ a T-Mobile MAGENTA TV. Ceny od 149 Kč, rozdíly v kanálech a sportu a komu se co hodí."
 date: 2026-12-08
+updated: 2027-01-01
 category: tv
 image: "/img/poradna/oneplay-vs-telly-vs-vodafone-tv.webp"
 imageAlt: "Šťastná rodina sedí na pohovce a sleduje televizi"
@@ -17,7 +18,7 @@ Internetových televizí je v Česku víc a ceny začínají zhruba na **149 Kč
 | Služba | Základní cena měsíčně | Co nabízí |
 |---|---|---|
 | **Lepší.TV** | od 149 Kč (Mini), 259 Kč Klasik, 309 Kč Top | nejlevnější vstup |
-| **Oneplay** | 199 Kč Komfort, 399 Kč Extra Zábava, 599 Kč Extra Sport, 799 Kč Maximum | velká nabídka filmů a sportu |
+| **Oneplay** | 199 Kč Komfort, 399 Kč Extra Zábava, 599 Kč Extra Sport, 799 Kč Maximum (od 1. 2. 2027: 249, 449, 649 a 879 Kč) | velká nabídka filmů a sportu |
 | **Telly** | 290 Kč Malý, 490 Kč Střední, 690 Kč Velký (první měsíce akční) | akční ceny na začátek |
 | **Vodafone TV+** | od 299 Kč (promo 258 Kč) | televize od operátora |
 | **T-Mobile MAGENTA TV** | od 399 Kč (promo 199 Kč) | televize od operátora |
@@ -63,4 +64,4 @@ Internetová televize potřebuje internet, anténa a satelit ne. Rozhodnutí roz
 
 ## Nejrychlejší cesta
 
-Zkusit zdarma 7 dní Oneplay nic nestojí. Pokud po týdnu nezrušíte, přejde na Komfort za 199 Kč. <a href="/go/oneplay/?f=clanek-oneplay-srovnani" rel="sponsored nofollow">Začněte zkouškou</a>.
+Zkusit zdarma 7 dní Oneplay nic nestojí. Pokud po týdnu nezrušíte, přejde na Komfort za 199 Kč (od února 249 Kč). <a href="/go/oneplay/?f=clanek-oneplay-srovnani" rel="sponsored nofollow">Začněte zkouškou</a>.

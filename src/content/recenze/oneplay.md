@@ -2,9 +2,10 @@
 provider: "oneplay"
 title: "Oneplay recenze: co je v balíčcích, kolik stojí a pro koho se hodí"
 seoTitle: "Oneplay recenze: balíčky, ceny a pro koho se hodí"
-description: "Recenze Oneplay: Komfort 199 Kč s 68 kanály, Extra Zábava 399 Kč, Maximum 799 Kč, zkouška 7 dní zdarma a Mini zdarma k O2. Zařízení, sport, zrušení a háčky."
+description: "Recenze Oneplay: Komfort 199 Kč s 68 kanály, Extra Zábava 399 Kč, Maximum 799 Kč, od února dražší, zkouška 7 dní zdarma a Mini zdarma k O2. Zařízení, sport, zrušení a háčky."
 date: "2026-12-14"
-verdict: "Oneplay je široká česká televize se sportem a videotékou, nejlevněji od 199 Kč měsíčně. Dobrý základ, ale u sportu a více zařízení se cena rychle zvedá a Mini zdarma platí jen s internetem O2."
+updated: 2027-01-01
+verdict: "Oneplay je široká česká televize se sportem a videotékou, nejlevněji od 199 Kč měsíčně, od 1. února 2027 od 159 Kč s reklamou. Dobrý základ, ale u sportu a více zařízení se cena rychle zvedá a Mini zdarma platí jen s internetem O2."
 image: "/img/recenze/oneplay.webp"
 imageAlt: "Rodina sledující film v televizi na pohovce"
 imageCredit: "Ketut Subiyanto / Pexels"
@@ -40,6 +41,8 @@ faq:
     a: "V sekci Správa služeb a platby na oneplay.cz. Změna a zrušení se projeví až po konci zaplaceného období. Postup je v článku <a href=\"/poradna/jak-zrusit-oneplay/\">jak zrušit Oneplay</a>."
 ---
 ## Co Oneplay nabízí
+
+**Změna ceny:** Od 1. února 2027 Oneplay zdražuje: Komfort na 249 Kč, Extra Zábava na 449 Kč, Extra Sport na 649 Kč a Maximum na 879 Kč. Nově přibude Komfort s reklamou za 159 Kč, víc v [ceníku Oneplay](/poradna/oneplay-cena-a-balicky/).
 
 Oneplay je česká internetová televize a videotéka, do které se podle našeho přehledu spojily dřívější služby Voyo a O2 TV. Podle oficiálního webu ze 13. 12. 2026 jsou čtyři placené balíčky:
 

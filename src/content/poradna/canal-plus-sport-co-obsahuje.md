@@ -2,15 +2,16 @@
 title: "CANAL+ Sport: Premier League a další soutěže v balíčku"
 description: "Co přináší CANAL+ Sport (dříve Skylink): všech 380 zápasů Premier League do sezóny 2027/28, další soutěže, cena balíčku a doplněk HBO Sport. Co je a není ověřené."
 date: 2026-12-08
+updated: 2027-01-01
 category: tv
 image: "/img/poradna/canal-plus-sport-co-obsahuje.webp"
 imageAlt: "Přátelé společně sledují sportovní utkání v televizi"
 imageCredit: "Vitaly Gariev / Pexels"
 ---
 
-**CANAL+ má podle MediaGuru práva na všech 380 zápasů Premier League do sezóny 2027/28.** K dalším soutěžím v nabídce patří podle tisku Barclays Women's Super League, WTA tenis (do roku 2028), rugby Top 14 a Premier Padel. Sportovní balíček stojí podle tisku **499 Kč měsíčně**. Údaje jsou z tisku z října 2026 a oficiální web jsme nenačetli.
+**CANAL+ má podle MediaGuru práva na všech 380 zápasů Premier League do sezóny 2027/28.** K dalším soutěžím v nabídce patří podle tisku Barclays Women's Super League, WTA tenis (do roku 2028), rugby Top 14 a Premier Padel. Sportovní balíček stojí **499 Kč měsíčně**, prvních šest měsíců 374 Kč (web CANAL+, 1. 1. 2027).
 
-*Odkazy na CANAL+ jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka CANAL+ ani Skylinku. Údaje jsou z tisku (MediaGuru, Lupa, E15) z října 2026, oficiální web se nám nepodařilo načíst. Ceny a podmínky si před objednáním ověřte.*
+*Odkazy na CANAL+ jsou partnerské: když si přes ně službu objednáte, web dostane provizi, cena se vám nezmění. Nejsme oficiální stránka CANAL+ ani Skylinku. Ceny jsou z webu CANAL+ k 1. 1. 2027, údaje o soutěžích z tisku (MediaGuru, Lupa, E15) z října 2026. Podmínky si před objednáním ověřte.*
 
 ## Co je v nabídce
 
@@ -30,7 +31,7 @@ Podle jednoho článku má balíček Sport obsahovat také Ligu mistrů, La Ligu
 - **Total:** 699 Kč, zahrnuje filmy i sport.
 - **HBO Sport** jako doplněk: 199 Kč, sport v aplikaci HBO Max a oba Eurosporty.
 
-Úvodní sleva 25 % na prvních šest měsíců platí podle tisku u balíčků Cinema, Sport a Total do konce roku 2026. Celý přehled najdete v článku [CANAL+ balíčky a ceny](/poradna/canal-plus-balicky-a-cena/).
+Úvodní sleva asi 25 % na prvních šest měsíců platila na webu CANAL+ i 1. 1. 2027: Sport vychází na 374 Kč a Total na 524 Kč měsíčně. Celý přehled najdete v článku [CANAL+ balíčky a ceny](/poradna/canal-plus-balicky-a-cena/).
 
 ## Jak sledovat
 
@@ -40,7 +41,7 @@ Přes satelit s přijímačem, nebo v aplikaci CANAL+ na chytré televizi a mobi
 
 | Služba | Poznámka |
 |---|---|
-| Oneplay Extra Sport / Maximum | 599 Kč a 799 Kč, další soutěže a Premier League 2 zápasy týdně u Extra Sportu ([sport na Oneplay](/poradna/oneplay-sport-kanaly-a-cena/)) |
+| Oneplay Extra Sport / Maximum | 599 Kč a 799 Kč (od 1. 2. 2027 649 a 879 Kč), další soutěže a Premier League 2 zápasy týdně u Extra Sportu ([sport na Oneplay](/poradna/oneplay-sport-kanaly-a-cena/)) |
 | CANAL+ Sport | 499 Kč, Premier League celá |
 | Vodafone TV+ Sport | 539 Kč |
 
